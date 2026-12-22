@@ -2,7 +2,7 @@ name: Sync jobs and deploy to GitHub Pages
 
 on:
   schedule:
-    - cron: '0 6,18 * * *'
+    - cron: '*/30 * * * *'
   push:
     branches: [main]
   workflow_dispatch:

@@ -1542,6 +1542,23 @@ def fetch_micro1_jobs() -> list[dict[str, str]]:
     return micro1_rows_to_raw(rows)
 
 
+NEXT_FLIGHT_PUSH_RE = re.compile(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', re.DOTALL)
+
+
+def decode_next_flight(page_html: str) -> str:
+    chunks: list[str] = []
+    for match in NEXT_FLIGHT_PUSH_RE.finditer(page_html):
+        try:
+            chunk = json.loads(match.group(1))
+        except Exception:
+            continue
+        if isinstance(chunk, str):
+            chunks.append(chunk)
+    if chunks:
+        return "".join(chunks)
+    return page_html.replace('\\"', '"')
+
+
 def extract_embedded_field(text: str, key: str) -> Any:
     marker = f'"{key}":'
     index = text.find(marker)
@@ -1558,8 +1575,8 @@ def extract_embedded_field(text: str, key: str) -> Any:
 
 
 def micro1_page_to_raw(url: str, page_html: str) -> dict[str, str] | None:
-    unescaped = page_html.replace('\\"', '"')
-    title_value = extract_embedded_field(unescaped, "job_role_name")
+    flight = decode_next_flight(page_html)
+    title_value = extract_embedded_field(flight, "job_role_name")
     title = title_value if isinstance(title_value, str) else ""
     if not title:
         match = re.search(r"<title>(.*?)</title>", page_html, re.S | re.IGNORECASE)
@@ -1568,27 +1585,27 @@ def micro1_page_to_raw(url: str, page_html: str) -> dict[str, str] | None:
     title = clean_title(title)
     if not title:
         return None
-    status = extract_embedded_field(unescaped, "job_status")
+    status = extract_embedded_field(flight, "job_status")
     if isinstance(status, str) and status.strip() and status.strip().lower() not in ("open", "active", "published"):
         return None
     pay = format_micro1_pay(
         {
-            "ideal_hourly_rate": extract_embedded_field(unescaped, "ideal_hourly_rate"),
-            "ideal_monthly_salary_min": extract_embedded_field(unescaped, "ideal_monthly_salary_min"),
-            "ideal_monthly_salary_max": extract_embedded_field(unescaped, "ideal_monthly_salary_max"),
-            "ideal_yearly_compensation": extract_embedded_field(unescaped, "ideal_yearly_compensation"),
-            "job_tags": extract_embedded_field(unescaped, "job_tags") or [],
+            "ideal_hourly_rate": extract_embedded_field(flight, "ideal_hourly_rate"),
+            "ideal_monthly_salary_min": extract_embedded_field(flight, "ideal_monthly_salary_min"),
+            "ideal_monthly_salary_max": extract_embedded_field(flight, "ideal_monthly_salary_max"),
+            "ideal_yearly_compensation": extract_embedded_field(flight, "ideal_yearly_compensation"),
+            "job_tags": extract_embedded_field(flight, "job_tags") or [],
         }
     )
-    skills_value = extract_embedded_field(unescaped, "required_skills")
-    tags_value = extract_embedded_field(unescaped, "job_tags")
+    skills_value = extract_embedded_field(flight, "required_skills")
+    tags_value = extract_embedded_field(flight, "job_tags")
     if isinstance(tags_value, list) and any(str(tag).strip().lower() == "core team" for tag in tags_value):
         return None
     skills = " ".join(str(skill) for skill in skills_value if skill) if isinstance(skills_value, list) else ""
     tags = " ".join(str(tag) for tag in tags_value if tag) if isinstance(tags_value, list) else ""
-    description_value = extract_embedded_field(unescaped, "description")
+    description_value = extract_embedded_field(flight, "description")
     lead = strip_html(description_value)[:400] if isinstance(description_value, str) else ""
-    domain = normalize_text(extract_embedded_field(unescaped, "domain_slug")).replace("-", " ")
+    domain = normalize_text(extract_embedded_field(flight, "domain_slug")).replace("-", " ")
     parts: list[str] = []
     if lead:
         parts.append(lead)
@@ -2472,10 +2489,11 @@ def build_readme_top_block(jobs: list[dict[str, Any]], web_url: str, raw_jobs_ur
         README_TOP_MARKER_START,
         f"[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-{total}-indigo)]({safe_web}) "
         f"[![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)]({safe_web}) "
-        f"[![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)]({safe_feed})",
+        f"[![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)]({safe_feed}) "
+        f"[![README Refresh Every 30m](https://img.shields.io/badge/README%20Refresh-Every%2030m-orange)]({safe_web})",
         "",
         "A zero-cost, fully automated job board for remote AI training, data annotation, and model evaluation roles. "
-        "Listings refresh every 12 hours and every apply link uses tracked referrals at no extra cost to you.",
+        "README badges, job feeds, and listings refresh every 30 minutes, and every apply link uses tracked referrals at no extra cost to you.",
         "",
         "## Platform Pay Rates & Quick Apply",
         "",
@@ -2553,7 +2571,7 @@ def build_readme_block(jobs: list[dict[str, Any]], web_url: str) -> str:
             )
         else:
             lines.append(
-                f"{total} open {category_label} {role_word}, ranked by pay. Listings refresh automatically every 12 hours."
+                f"{total} open {category_label} {role_word}, ranked by pay. Listings refresh automatically every 30 minutes."
             )
     else:
         lines.append(
