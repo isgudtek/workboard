@@ -106,6 +106,8 @@ See `scraper/config.py` for API URLs, page sizes, sample counts, and timeouts.
 
 ## Freshness rules
 
+- The sync job runs on a `macos-latest` GitHub-hosted runner because Micro1 rejects GitHub's Ubuntu/Windows runner IP ranges; the Pages build and deploy still run on `ubuntu-latest`. GitHub Actions minutes are free for public repositories.
+
 - Every job that is successfully fetched gets `updated_at` set to the current UTC run time.
 - If a platform fails or returns nothing, its previously stored jobs are carried forward only if they pass the current URL rules and are not older than 72 hours (`JOB_MAX_AGE_HOURS`).
 - If all platforms fail, `src/data/jobs.json` is left untouched and the README link is still refreshed.
