@@ -18,9 +18,8 @@ concurrency:
 
 jobs:
   sync:
-    # Micro1's API and sitemap reject GitHub's Linux/Windows runner IP ranges,
-    # while macOS runners are accepted. Public-repo macOS minutes are free.
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -41,12 +40,7 @@ jobs:
           pip install -r scraper/requirements.txt
 
       - name: Install Playwright Chromium
-        shell: bash
-        run: |
-          python -m playwright install chromium
-          if [ "$RUNNER_OS" = "Linux" ]; then
-            python -m playwright install-deps chromium
-          fi
+        run: python -m playwright install chromium --with-deps
 
       - name: Scrape and normalize jobs
         run: python scraper/scraper.py

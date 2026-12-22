@@ -38,10 +38,14 @@ PLAYWRIGHT_CHANNEL = os.environ.get("PLAYWRIGHT_CHANNEL", "").strip()
 # Public endpoints used by the scrapers.
 MICRO1_API_URL = "https://prod-api.micro1.ai/api/v1/job/portal"
 MICRO1_SITEMAP_URL = "https://jobs.micro1.ai/sitemap.xml"
+MICRO1_PROXY_BASE = "https://jobs-micro1-ai.translate.goog"
+MICRO1_PROXY_QUERY = "?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=en"
+MICRO1_WAYBACK_SAVE_PREFIX = "https://web.archive.org/save/"
+MICRO1_WAYBACK_LATEST_PREFIX = "https://web.archive.org/web/2id_/"
 MICRO1_PAGE_SIZE = 100
 MICRO1_MAX_PAGES = 10
 MICRO1_SITEMAP_LIMIT = 500
-MICRO1_SITEMAP_WORKERS = 12
+MICRO1_SITEMAP_WORKERS = 8
 
 BEGUN_FEATURED_URL = "https://pollen.begun.com/agent/opportunities/featured"
 BEGUN_SAMPLE_REQUESTS = 20

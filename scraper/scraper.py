@@ -33,9 +33,13 @@ try:
         MICRO1_API_URL,
         MICRO1_MAX_PAGES,
         MICRO1_PAGE_SIZE,
+        MICRO1_PROXY_BASE,
+        MICRO1_PROXY_QUERY,
         MICRO1_SITEMAP_LIMIT,
         MICRO1_SITEMAP_URL,
         MICRO1_SITEMAP_WORKERS,
+        MICRO1_WAYBACK_LATEST_PREFIX,
+        MICRO1_WAYBACK_SAVE_PREFIX,
         NAVIGATION_TIMEOUT_MS,
         OUTPUT_PATH,
         PLATFORM_ORDER,
@@ -70,9 +74,13 @@ except ImportError:  # pragma: no cover - allows `python -m scraper.scraper`
         MICRO1_API_URL,
         MICRO1_MAX_PAGES,
         MICRO1_PAGE_SIZE,
+        MICRO1_PROXY_BASE,
+        MICRO1_PROXY_QUERY,
         MICRO1_SITEMAP_LIMIT,
         MICRO1_SITEMAP_URL,
         MICRO1_SITEMAP_WORKERS,
+        MICRO1_WAYBACK_LATEST_PREFIX,
+        MICRO1_WAYBACK_SAVE_PREFIX,
         NAVIGATION_TIMEOUT_MS,
         OUTPUT_PATH,
         PLATFORM_ORDER,
@@ -1573,7 +1581,17 @@ def micro1_page_to_raw(url: str, page_html: str) -> dict[str, str] | None:
     return {"title": title, "url": url, "pay": pay, "description": description}
 
 
-def fetch_micro1_from_sitemap() -> list[dict[str, str]]:
+def micro1_proxy_url(url: str) -> str:
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return ""
+    if parts.hostname != "jobs.micro1.ai":
+        return ""
+    return f"{MICRO1_PROXY_BASE}{parts.path}{MICRO1_PROXY_QUERY}"
+
+
+def fetch_micro1_sitemap_urls() -> list[str]:
     try:
         import requests
     except Exception as exc:  # pragma: no cover
@@ -1581,27 +1599,65 @@ def fetch_micro1_from_sitemap() -> list[dict[str, str]]:
         return []
     headers = {
         "User-Agent": USER_AGENT,
+        "Accept": "application/xml,text/xml,text/html,application/xhtml+xml,*/*;q=0.8",
+    }
+    candidates = [
+        MICRO1_SITEMAP_URL,
+        f"{MICRO1_WAYBACK_SAVE_PREFIX}{MICRO1_SITEMAP_URL}",
+        f"{MICRO1_WAYBACK_LATEST_PREFIX}{MICRO1_SITEMAP_URL}",
+    ]
+    for candidate in candidates:
+        try:
+            response = requests.get(candidate, headers=headers, timeout=40)
+            response.raise_for_status()
+            locations = re.findall(r"<loc>\s*([^<]+?)\s*</loc>", response.text)
+            post_urls = [location.strip() for location in locations if "/post/" in location]
+            if post_urls:
+                LOGGER.info("Micro1: sitemap fetched via %s (%d posts)", candidate, len(post_urls))
+                return post_urls[:MICRO1_SITEMAP_LIMIT]
+            LOGGER.warning("Micro1: sitemap source %s returned no post URLs", candidate)
+        except Exception as exc:
+            LOGGER.warning("Micro1: sitemap source %s failed: %s", candidate, exc)
+    return []
+
+
+def fetch_micro1_from_sitemap() -> list[dict[str, str]]:
+    try:
+        import requests
+    except Exception as exc:  # pragma: no cover
+        LOGGER.warning("Micro1: requests unavailable for sitemap fallback: %s", exc)
+        return []
+    post_urls = fetch_micro1_sitemap_urls()
+    if not post_urls:
+        return []
+    headers = {
+        "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     }
+
+    use_proxy = False
     try:
-        response = requests.get(MICRO1_SITEMAP_URL, headers=headers, timeout=REQUEST_TIMEOUT)
-        response.raise_for_status()
-        locations = re.findall(r"<loc>\s*([^<]+?)\s*</loc>", response.text)
-    except Exception as exc:
-        LOGGER.warning("Micro1: sitemap fetch failed: %s", exc)
-        return []
-    post_urls = [location.strip() for location in locations if "/post/" in location][:MICRO1_SITEMAP_LIMIT]
-    if not post_urls:
-        LOGGER.warning("Micro1: sitemap contained no job page URLs")
-        return []
+        probe = requests.get(post_urls[0], headers=headers, timeout=REQUEST_TIMEOUT)
+        probe.raise_for_status()
+    except Exception:
+        use_proxy = True
+        LOGGER.info("Micro1: direct job pages blocked; using translate proxy for %d pages", len(post_urls))
 
     def fetch_one(url: str) -> dict[str, str] | None:
-        try:
-            page_response = requests.get(url, headers=headers, timeout=REQUEST_TIMEOUT)
-            page_response.raise_for_status()
-            return micro1_page_to_raw(url, page_response.text)
-        except Exception:
+        target = micro1_proxy_url(url) if use_proxy else url
+        if not target:
             return None
+        for attempt in range(2):
+            try:
+                page_response = requests.get(target, headers=headers, timeout=REQUEST_TIMEOUT)
+                page_response.raise_for_status()
+                parsed = micro1_page_to_raw(url, page_response.text)
+                if parsed:
+                    return parsed
+            except Exception:
+                if attempt == 0:
+                    time.sleep(0.4)
+        return None
 
     raw: list[dict[str, str]] = []
     workers = max(1, MICRO1_SITEMAP_WORKERS)
@@ -1609,7 +1665,7 @@ def fetch_micro1_from_sitemap() -> list[dict[str, str]]:
         for item in executor.map(fetch_one, post_urls):
             if item:
                 raw.append(item)
-    LOGGER.info("Micro1: sitemap fallback parsed %d jobs from %d pages", len(raw), len(post_urls))
+    LOGGER.info("Micro1: sitemap fallback parsed %d jobs from %d pages (proxy=%s)", len(raw), len(post_urls), use_proxy)
     return raw
 
 

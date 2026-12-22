@@ -91,7 +91,7 @@ All affiliate settings live in `AFFILIATE_CONFIG` inside `scraper/config.py`. Pl
 | Platform | Source |
 | --- | --- |
 | Mercor | Next.js data payloads from `www.mercor.com` (`latestJobs`, `talentNetworkJobs`, `latestRoles`) fetched through Playwright. Corporate Ashby roles are no longer included. |
-| Micro1 | Public expert jobs API at `prod-api.micro1.ai/api/v1/job/portal` with pagination, a sitemap-driven job-page fallback (`jobs.micro1.ai/sitemap.xml`, used when the API is blocked), and Playwright fallback. |
+| Micro1 | Public expert jobs API at `prod-api.micro1.ai/api/v1/job/portal` with pagination, plus a sitemap-driven job-page fallback (`jobs.micro1.ai/sitemap.xml`) that can route through the Internet Archive and Google Translate proxy when GitHub runner IPs are blocked, and a Playwright fallback. |
 | Begun | Public featured opportunities API at `pollen.begun.com/agent/opportunities/featured`, sampled across multiple requests to collect rotating listings, Playwright fallback. |
 | Terac | Public tRPC endpoints `opportunityListing.listPublicListings` and `opportunityListing.getAdvertisedRates`, Playwright fallback. |
 
@@ -105,7 +105,7 @@ See `scraper/config.py` for API URLs, page sizes, sample counts, and timeouts.
 
 ## Freshness rules
 
-- The sync job runs on a `macos-latest` GitHub-hosted runner because Micro1 rejects GitHub's Ubuntu/Windows runner IP ranges; the Pages build and deploy still run on `ubuntu-latest`. GitHub Actions minutes are free for public repositories.
+- Micro1 rejects GitHub-hosted runner IPs on its API and sitemap. When direct access is blocked, the scraper fetches the live sitemap through the Internet Archive save endpoint and reads each job page through the Google Translate proxy as a fallback. If every route fails, the previous listings are carried forward until they expire.
 
 - Every job that is successfully fetched gets `updated_at` set to the current UTC run time.
 - If a platform fails or returns nothing, its previously stored jobs are carried forward only if they pass the current URL rules and are not older than 72 hours (`JOB_MAX_AGE_HOURS`).
