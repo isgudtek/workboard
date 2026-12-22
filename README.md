@@ -1,7 +1,7 @@
 # AI Training Jobs
 
 <!-- README:TOP:START -->
-[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-508-indigo)](https://isgudtek.github.io/workboard/) [![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)](https://isgudtek.github.io/workboard/) [![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)](https://isgudtek.github.io/workboard/feed.xml)
+[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-507-indigo)](https://isgudtek.github.io/workboard/) [![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)](https://isgudtek.github.io/workboard/) [![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)](https://isgudtek.github.io/workboard/feed.xml)
 
 A zero-cost, fully automated job board for remote AI training, data annotation, and model evaluation roles. Listings refresh every 12 hours and every apply link uses tracked referrals at no extra cost to you.
 
@@ -10,8 +10,8 @@ A zero-cost, fully automated job board for remote AI training, data annotation, 
 | Platform | Typical pay | Open roles | Company hub |
 | --- | --- | --- | --- |
 | **Mercor** | $20–$100+/hr | 18 | [View Mercor roles →](https://isgudtek.github.io/workboard/company/mercor/) |
-| **Micro1** | $15–$80/hr | 376 | [View Micro1 roles →](https://isgudtek.github.io/workboard/company/micro1/) |
-| **Begun** | $18–$75/hr | 65 | [View Begun roles →](https://isgudtek.github.io/workboard/company/begun/) |
+| **Micro1** | $15–$80/hr | 381 | [View Micro1 roles →](https://isgudtek.github.io/workboard/company/micro1/) |
+| **Begun** | $18–$75/hr | 59 | [View Begun roles →](https://isgudtek.github.io/workboard/company/begun/) |
 | **Terac** | $20–$200/hr | 49 | [View Terac roles →](https://isgudtek.github.io/workboard/company/terac/) |
 
 ## Free Developer JSON & RSS Feeds
@@ -32,7 +32,7 @@ curl -s https://isgudtek.github.io/workboard/feed.xml
 
 _Each job includes `title`, `platform`, `category`, `region`, `pay`, `description`, a tracked `apply_url`, `source_url`, and `updated_at`._
 
-Last sync: Dec 22, 2026 04:42 UTC · 508 active jobs across 4 platforms.
+Last sync: Dec 22, 2026 04:46 UTC · 507 active jobs across 4 platforms.
 <!-- README:TOP:END -->
 
 <!-- JOBS:START -->
@@ -61,16 +61,16 @@ Ranked by hourly-equivalent pay. Apply links go directly to each platform with t
 | [Mechanical Design Engineer — Semiconductor & Vacuum Hardware](https://jobs.micro1.ai/post/02be2f29-8914-413c-ac06-201f1b5b8909?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $90–$155/hr | [Apply →](https://jobs.micro1.ai/post/02be2f29-8914-413c-ac06-201f1b5b8909?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 | [Mechanical Design Engineer — Robotics CNC Parts (Remote)](https://jobs.micro1.ai/post/b7a0623b-f333-4183-a744-9879576aa933?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $90–$155/hr | [Apply →](https://jobs.micro1.ai/post/b7a0623b-f333-4183-a744-9879576aa933?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 | [Mechanical Design Engineer — Aerospace CNC Parts](https://jobs.micro1.ai/post/fa161b1d-6445-4a93-8f54-4b0cdd2771ca?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $90–$155/hr | [Apply →](https://jobs.micro1.ai/post/fa161b1d-6445-4a93-8f54-4b0cdd2771ca?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Software Engineering Recruiter](https://jobs.micro1.ai/post/f8a26c82-1526-4939-aaa2-bc94a321c16f?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $1,000–$3,000 per placement | [Apply →](https://jobs.micro1.ai/post/f8a26c82-1526-4939-aaa2-bc94a321c16f?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 | [Platform and Infrastructure Engineer](https://app.begun.com/opportunities/expert-opportunity-platform-and-infrastructure-engineer-150-175-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-platform-and-infrastructure-engineer-150-175-hr?ref=4pwfp1djufvv) |
-| [Engineering Leader and Architect](https://app.begun.com/opportunities/expert-opportunity-engineering-leader-and-architect-150-175-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-engineering-leader-and-architect-150-175-hr?ref=4pwfp1djufvv) |
-| [Design Engineer and Creative Developer](https://app.begun.com/opportunities/expert-opportunity-design-engineer-and-creative-developer-150-175-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-design-engineer-and-creative-developer-150-175-hr?ref=4pwfp1djufvv) |
-| [Data Scientist](https://app.begun.com/opportunities/expert-opportunity-data-scientist-100-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-data-scientist-100-hr?ref=4pwfp1djufvv) |
-| [Backend Engineer](https://app.begun.com/opportunities/expert-opportunity-software-engineer-100-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-software-engineer-100-hr?ref=4pwfp1djufvv) |
-| [Applied Scientist](https://app.begun.com/opportunities/expert-opportunity-applied-scientist-150-175-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-applied-scientist-150-175-hr?ref=4pwfp1djufvv) |
-| [Analytics Leader](https://app.begun.com/opportunities/expert-opportunity-analytics-leader-150-175-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-analytics-leader-150-175-hr?ref=4pwfp1djufvv) |
+| [Engineering and Manufacturing Recruiter](https://jobs.micro1.ai/post/c1d5df60-1832-4527-9241-9fa9503030bf?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $1,000–$3,000 per placement | [Apply →](https://jobs.micro1.ai/post/c1d5df60-1832-4527-9241-9fa9503030bf?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 | [Workflows and Integrations (SWE)](https://jobs.micro1.ai/post/eaee6e74-1609-46df-ad41-8ac0bf5f7bd7?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/eaee6e74-1609-46df-ad41-8ac0bf5f7bd7?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Sr. GPU Programmer](https://jobs.micro1.ai/post/82a6e637-08cb-400e-ae95-f1b9f17c5d4b?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/82a6e637-08cb-400e-ae95-f1b9f17c5d4b?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Senior Software Engineer](https://jobs.micro1.ai/post/4576465c-1e27-4f52-b18b-be3c85a9fc10?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $80–$120/hr | [Apply →](https://jobs.micro1.ai/post/4576465c-1e27-4f52-b18b-be3c85a9fc10?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Puzzle Solver (Coding)](https://jobs.micro1.ai/post/1fdcfc88-24fa-4378-9e5a-2ca0ac983f8e?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/1fdcfc88-24fa-4378-9e5a-2ca0ac983f8e?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [ML Engineer](https://jobs.micro1.ai/post/cf351411-3ea6-400b-ae57-369d9b2884c5?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/cf351411-3ea6-400b-ae57-369d9b2884c5?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 
-Showing the 25 highest-paying of 85 open engineering & coding roles. [See all 85 roles →](https://isgudtek.github.io/workboard/#jobs)
+Showing the 25 highest-paying of 95 open engineering & coding roles. [See all 95 roles →](https://isgudtek.github.io/workboard/#jobs)
 
 _Apply links may be affiliate links. They cost you nothing extra and help keep this board free._
 <!-- JOBS:END -->
