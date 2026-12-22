@@ -82,8 +82,11 @@ AFFILIATE_CONFIG = {
         },
     },
     "begun": {
-        "mode": "gateway",
-        "url": "https://app.begun.com/refer/4pwfp1djufvv",
+        "mode": "append_param",
+        "params": {
+            "ref": "4pwfp1djufvv",
+        },
+        "gateway": "https://app.begun.com/refer/4pwfp1djufvv",
     },
     "terac": {
         "mode": "append_param",
@@ -122,4 +125,6 @@ PLATFORMS = {
     },
 }
 
-PLATFORM_ORDER = ["mercor", "micro1", "begun", "turing", "terac"]
+# Active platforms shown on the site. Turing is temporarily hidden while its
+# affiliate attribution is being fixed; its config and scraper code remain below.
+PLATFORM_ORDER = ["mercor", "micro1", "begun", "terac"]

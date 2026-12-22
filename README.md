@@ -1,6 +1,6 @@
 # AI Training Jobs
 
-A zero-cost, fully automated job board for remote AI training, data annotation, and model evaluation roles. The scraper collects live listings from Mercor, Micro1, Begun, Turing, and Terac, normalizes them into a single JSON file, and GitHub Actions rebuilds and deploys the Astro site to GitHub Pages twice a day.
+A zero-cost, fully automated job board for remote AI training, data annotation, and model evaluation roles. The scraper collects live listings from Mercor, Micro1, Begun, and Terac, normalizes them into a single JSON file, and GitHub Actions rebuilds and deploys the Astro site to GitHub Pages twice a day.
 
 <!-- JOBS:START -->
 ### Latest Engineering & Coding jobs
@@ -37,14 +37,14 @@ Search every open role and filter by platform, role category, and region on GitH
 | [Data Science Specialist](https://jobs.micro1.ai/post/e159f047-4fe1-4298-bac0-5c9da1a9c755?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $150–$300/hr | [Apply →](https://jobs.micro1.ai/post/e159f047-4fe1-4298-bac0-5c9da1a9c755?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 | [Data Scientist](https://jobs.micro1.ai/post/a1730c95-d49f-4274-8121-68d1f63c3a57?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $240–$280/hr | [Apply →](https://jobs.micro1.ai/post/a1730c95-d49f-4274-8121-68d1f63c3a57?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 
-Showing the 25 most recently updated of 215 open engineering & coding roles. [See all 215 roles →](https://isgudtek.github.io/workboard/#jobs)
+Showing the 25 most recently updated of 86 open engineering & coding roles. [See all 86 roles →](https://isgudtek.github.io/workboard/#jobs)
 
 _Apply links may be affiliate links. They cost you nothing extra and help keep this board free._
 <!-- JOBS:END -->
 
 ## What this project does
 
-- Scrapes five AI data platforms using public APIs and Playwright where a browser is required.
+- Scrapes four AI data platforms using public APIs and Playwright where a browser is required.
 - Deduplicates listings, auto-tags each role into a category and region, captures a brief plain-text offer description, and bundles affiliate tracking into every apply URL.
 - Stores all listings in `src/data/jobs.json` with no database or paid infrastructure.
 - Drops listings that have not been re-verified for 72 hours so stale jobs do not linger.
@@ -77,14 +77,14 @@ All affiliate settings live in `AFFILIATE_CONFIG` inside `scraper/config.py`. Pl
 | --- | --- | --- | --- |
 | Mercor | `append_param` | `referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4`, `utm_campaign=platform`, `utm_medium=info_modal`, `utm_source=referral` | Each Mercor job URL |
 | Micro1 | `append_param` | `referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984`, `utm_source=referral`, `utm_medium=share`, `utm_campaign=job_referral` | Each Micro1 job URL |
-| Begun | `gateway` | `https://app.begun.com/refer/4pwfp1djufvv` | Begun referral gateway |
-| Turing | `gateway` + inner-page param | `https://work.turing.com/r/EFXGo4N5hT`, plus `r=EFXGo4N5hT` baked into stored job URLs | Turing referral gateway |
-| Terac | `append_param` | `ref=56cf2446` appended to each job URL; site link uses `https://terac.com/refer/56cf2446` | Each Terac job URL |
+| Begun | `append_param` | `ref=4pwfp1djufvv` appended to each Begun opportunity URL; site links use `https://app.begun.com/refer/4pwfp1djufvv` | Each Begun opportunity page (sets the `ethos_ref` cookie and lands directly on the offer) |
+| Terac | `append_param` | `ref=56cf2446` appended to each Terac job URL; site links use `https://terac.com/refer/56cf2446` | Each Terac opportunity page |
 
 - `append_param` keeps the destination path and existing query string, then adds or replaces the configured parameters.
-- `gateway` sends Apply clicks through a tracked landing URL while the original listing URL is preserved in `source_url`. For Turing, `r=EFXGo4N5hT` is also stored on the job URL as a belt-and-braces fallback.
+- `gateway` sends Apply clicks through a tracked landing URL while the original listing URL is preserved in `source_url`. Turing (currently hidden) also supports inner-page params baked into `source_url` as a fallback.
 - Tracking codes are only ever applied to their own platform domains.
-- Platforms removed from the scraper are automatically hidden from platform metadata, jobs, and generated pages.
+- Turing is temporarily hidden from the active platform list, jobs feed, filters, and generated pages while its affiliate attribution is being fixed; its config, affiliate settings, and scraper code remain in the repo for re-enabling.
+- Platforms removed from `PLATFORM_ORDER` are automatically hidden from platform metadata, jobs, and generated pages.
 
 ## Scraper sources
 
@@ -93,7 +93,6 @@ All affiliate settings live in `AFFILIATE_CONFIG` inside `scraper/config.py`. Pl
 | Mercor | Next.js data payloads from `www.mercor.com` (`latestJobs`, `talentNetworkJobs`, `latestRoles`) fetched through Playwright. Corporate Ashby roles are no longer included. |
 | Micro1 | Public expert jobs API at `prod-api.micro1.ai/api/v1/job/portal` with pagination, a sitemap-driven job-page fallback (`jobs.micro1.ai/sitemap.xml`, used when the API is blocked), and Playwright fallback. |
 | Begun | Public featured opportunities API at `pollen.begun.com/agent/opportunities/featured`, sampled across multiple requests to collect rotating listings, Playwright fallback. |
-| Turing | Public jobs API at `work.turing.com/api/jobs/all` with pagination (`pageSize=100`), Playwright fallback. |
 | Terac | Public tRPC endpoints `opportunityListing.listPublicListings` and `opportunityListing.getAdvertisedRates`, Playwright fallback. |
 
 See `scraper/config.py` for API URLs, page sizes, sample counts, and timeouts.

@@ -28,7 +28,7 @@ const activeSearches = getActiveSearchKeywords(jobs);
 const relatedSearches = activeSearches.filter((item) => item.slug !== search.slug);
 const platformsHiring = new Set(search.jobs.map((job) => job.platform_slug)).size;
 const metaTitle = `Remote ${search.label} AI Training Jobs – ${search.count} Open Roles`;
-const metaDescription = `Find ${search.count} remote ${search.label} AI training and data annotation jobs across Mercor, Micro1, Begun, Turing, and Terac. Compare pay, platforms, and apply in minutes.`;
+const metaDescription = `Find ${search.count} remote ${search.label} AI training and data annotation jobs across Mercor, Micro1, Begun, and Terac. Compare pay, platforms, and apply in minutes.`;
 const liveSearchUrl = `${withBase('/')}?q=${encodeURIComponent(search.query)}#jobs`;
 ---
 

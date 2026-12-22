@@ -99,21 +99,6 @@ export const PLATFORMS: PlatformMeta[] = [
     softClass: 'bg-amber-50/70 border-amber-100',
   },
   {
-    slug: 'turing',
-    name: 'Turing',
-    monogram: 'T',
-    tagline: 'Remote developer & AI training jobs',
-    payRange: '$15–$60/hr',
-    website: 'https://work.turing.com/r/EFXGo4N5hT',
-    description:
-      'Turing offers remote developer roles and AI training projects for coders, data specialists, and technical evaluators.',
-    longDescription:
-      'Turing is a remote talent platform that places engineers and technical specialists with AI companies and enterprise clients. Alongside software development work, Turing runs data annotation, code review, LLM evaluation, and prompt-writing projects for model builders. Roles are remote, often long-term, and usually require a coding assessment or technical screening before placement.',
-    badgeClass: 'bg-sky-50 text-sky-700 ring-sky-200',
-    monogramClass: 'bg-sky-600 text-white',
-    softClass: 'bg-sky-50/70 border-sky-100',
-  },
-  {
     slug: 'terac',
     name: 'Terac',
     monogram: 'T',
