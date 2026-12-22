@@ -24,24 +24,24 @@ Ranked by hourly-equivalent pay. Apply links go directly to each platform with t
 | [Infrastructure / Site Reliability Engineer (SRE)](https://work.mercor.com/jobs/list_AAABoRePE1qiY1-aJqFLRrSi?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $200/hr | [Apply →](https://work.mercor.com/jobs/list_AAABoRePE1qiY1-aJqFLRrSi?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
 | [Full Stack Engineer](https://app.begun.com/opportunities/full-stack-engineer-200-hr?ref=4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/opportunities/full-stack-engineer-200-hr?ref=4pwfp1djufvv) |
 | [AI-Native Software Engineer, Paid Expert Panel](https://app.begun.com/opportunities/ai-native-software-engineer-paid-expert-panel-200-hr?ref=4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/opportunities/ai-native-software-engineer-paid-expert-panel-200-hr?ref=4pwfp1djufvv) |
+| [AI Engineer](https://app.begun.com/opportunities/ai-engineer-200-hr?ref=4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/opportunities/ai-engineer-200-hr?ref=4pwfp1djufvv) |
 | [Mechanical Design Engineer — Semiconductor & Vacuum Hardware](https://jobs.micro1.ai/post/02be2f29-8914-413c-ac06-201f1b5b8909?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $90–$155/hr | [Apply →](https://jobs.micro1.ai/post/02be2f29-8914-413c-ac06-201f1b5b8909?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 | [Mechanical Design Engineer — Robotics CNC Parts (Remote)](https://jobs.micro1.ai/post/b7a0623b-f333-4183-a744-9879576aa933?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $90–$155/hr | [Apply →](https://jobs.micro1.ai/post/b7a0623b-f333-4183-a744-9879576aa933?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 | [Mechanical Design Engineer — Aerospace CNC Parts](https://jobs.micro1.ai/post/fa161b1d-6445-4a93-8f54-4b0cdd2771ca?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $90–$155/hr | [Apply →](https://jobs.micro1.ai/post/fa161b1d-6445-4a93-8f54-4b0cdd2771ca?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Product Data Scientist](https://app.begun.com/opportunities/expert-opportunity-product-data-scientist-150-hr?ref=4pwfp1djufvv) | Begun | $150/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-product-data-scientist-150-hr?ref=4pwfp1djufvv) |
+| [Platform and Infrastructure Engineer](https://app.begun.com/opportunities/expert-opportunity-platform-and-infrastructure-engineer-150-175-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-platform-and-infrastructure-engineer-150-175-hr?ref=4pwfp1djufvv) |
 | [Machine Learning Engineer](https://app.begun.com/opportunities/expert-opportunity-machine-learning-engineer-150-175-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-machine-learning-engineer-150-175-hr?ref=4pwfp1djufvv) |
-| [Engineering Leader and Architect](https://app.begun.com/opportunities/expert-opportunity-engineering-leader-and-architect-150-175-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-engineering-leader-and-architect-150-175-hr?ref=4pwfp1djufvv) |
 | [Design Engineer and Creative Developer](https://app.begun.com/opportunities/expert-opportunity-design-engineer-and-creative-developer-150-175-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-design-engineer-and-creative-developer-150-175-hr?ref=4pwfp1djufvv) |
 | [Analytics Leader](https://app.begun.com/opportunities/expert-opportunity-analytics-leader-150-175-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-analytics-leader-150-175-hr?ref=4pwfp1djufvv) |
-| [Freight Data Engineer](https://app.begun.com/opportunities/expert-opportunity-freight-data-engineer-125-hr?ref=4pwfp1djufvv) | Begun | $125/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-freight-data-engineer-125-hr?ref=4pwfp1djufvv) |
 | [Workflows and Integrations (SWE)](https://jobs.micro1.ai/post/eaee6e74-1609-46df-ad41-8ac0bf5f7bd7?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/eaee6e74-1609-46df-ad41-8ac0bf5f7bd7?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
-| [Sr. GPU Programmer](https://jobs.micro1.ai/post/82a6e637-08cb-400e-ae95-f1b9f17c5d4b?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/82a6e637-08cb-400e-ae95-f1b9f17c5d4b?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 
-Showing the 25 highest-paying of 104 open engineering & coding roles. [See all 104 roles →](https://isgudtek.github.io/workboard/#jobs)
+Showing the 25 highest-paying of 105 open engineering & coding roles. [See all 105 roles →](https://isgudtek.github.io/workboard/#jobs)
 
 _Apply links may be affiliate links. They cost you nothing extra and help keep this board free._
 <!-- JOBS:END -->
 
 <!-- README:TOP:START -->
-[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-516-indigo)](https://isgudtek.github.io/workboard/) [![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)](https://isgudtek.github.io/workboard/) [![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)](https://isgudtek.github.io/workboard/feed.xml) [![README Refresh Every 30m](https://img.shields.io/badge/README%20Refresh-Every%2030m-orange)](https://isgudtek.github.io/workboard/)
+[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-515-indigo)](https://isgudtek.github.io/workboard/) [![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)](https://isgudtek.github.io/workboard/) [![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)](https://isgudtek.github.io/workboard/feed.xml) [![README Refresh Every 30m](https://img.shields.io/badge/README%20Refresh-Every%2030m-orange)](https://isgudtek.github.io/workboard/)
 
 A zero-cost, fully automated job board for remote AI training, data annotation, and model evaluation roles. README badges, job feeds, and listings refresh every 30 minutes, and every apply link uses tracked referrals at no extra cost to you.
 
@@ -51,7 +51,7 @@ A zero-cost, fully automated job board for remote AI training, data annotation, 
 | --- | --- | --- | --- |
 | **Mercor** | $20–$100+/hr | 18 | [View Mercor roles →](https://isgudtek.github.io/workboard/company/mercor/) |
 | **Micro1** | $15–$80/hr | 385 | [View Micro1 roles →](https://isgudtek.github.io/workboard/company/micro1/) |
-| **Begun** | $18–$75/hr | 64 | [View Begun roles →](https://isgudtek.github.io/workboard/company/begun/) |
+| **Begun** | $18–$75/hr | 63 | [View Begun roles →](https://isgudtek.github.io/workboard/company/begun/) |
 | **Terac** | $20–$200/hr | 49 | [View Terac roles →](https://isgudtek.github.io/workboard/company/terac/) |
 
 ## Free Developer JSON & RSS Feeds
@@ -72,7 +72,7 @@ curl -s https://isgudtek.github.io/workboard/feed.xml
 
 _Each job includes `title`, `platform`, `category`, `region`, `pay`, `description`, a tracked `apply_url`, `source_url`, and `updated_at`._
 
-Last sync: Dec 22, 2026 05:35 UTC · 516 active jobs across 4 platforms.
+Last sync: Dec 22, 2026 05:47 UTC · 515 active jobs across 4 platforms.
 <!-- README:TOP:END -->
 
 ## What this project does
