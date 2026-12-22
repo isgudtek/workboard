@@ -8,6 +8,7 @@ error on one site never prevents the rest from being collected.
 
 from __future__ import annotations
 
+import collections
 import concurrent.futures
 import hashlib
 import html
@@ -46,6 +47,10 @@ try:
         PLATFORMS,
         PLAYWRIGHT_CHANNEL,
         PLAYWRIGHT_EXECUTABLE_PATH,
+        RAW_JOBS_URL_FALLBACK,
+        README_PLATFORM_RATES,
+        README_TOP_MARKER_END,
+        README_TOP_MARKER_START,
         README_CATEGORY_NAME,
         README_CATEGORY_SLUG,
         README_FALLBACK_URL,
@@ -87,6 +92,10 @@ except ImportError:  # pragma: no cover - allows `python -m scraper.scraper`
         PLATFORMS,
         PLAYWRIGHT_CHANNEL,
         PLAYWRIGHT_EXECUTABLE_PATH,
+        RAW_JOBS_URL_FALLBACK,
+        README_PLATFORM_RATES,
+        README_TOP_MARKER_END,
+        README_TOP_MARKER_START,
         README_CATEGORY_NAME,
         README_CATEGORY_SLUG,
         README_FALLBACK_URL,
@@ -616,7 +625,7 @@ PAY_RE = re.compile(
     + r"?\s?"
     + AMOUNT
     + r")?"
-    + r"(?:\s*(?:/|per\s+)\s*(?:hr|hour|hourly|h|mo|month|monthly|yr|year|yearly|annum|week|wk|day|task|project)\b)?",
+    + r"(?:\s*(?:/|per\s+)\s*(?:hr|hour|hourly|h|mo|month|monthly|yr|year|yearly|annum|week|wk|day|task|project|placement)\b)?",
     re.IGNORECASE,
 )
 PAY_RANGE_RE = re.compile(
@@ -1425,7 +1434,13 @@ def format_range_dict(value: Any, suffix: str) -> str:
 
 
 def format_micro1_pay(row: dict[str, Any]) -> str:
-    hourly = format_range_dict(row.get("ideal_hourly_rate"), "/hr")
+    tags = {str(tag).strip().lower() for tag in (row.get("job_tags") or []) if str(tag).strip()}
+    yearly = format_range_dict(row.get("ideal_yearly_compensation"), "/yr")
+    hourly_data = row.get("ideal_hourly_rate")
+    hourly = format_range_dict(hourly_data, "/hr")
+    hourly_high = numeric(hourly_data.get("max")) if isinstance(hourly_data, dict) else None
+    if yearly and ("core team" in tags or (hourly_high is not None and hourly_high >= 1000)):
+        return yearly
     if hourly:
         return hourly
     low = numeric(row.get("ideal_monthly_salary_min"))
@@ -1436,7 +1451,7 @@ def format_micro1_pay(row: dict[str, Any]) -> str:
         if low == high:
             return f"${format_amount(low)}/mo"
         return f"${format_amount(low)}–${format_amount(high)}/mo"
-    return format_range_dict(row.get("ideal_yearly_compensation"), "/yr")
+    return yearly
 
 
 def micro1_rows_to_raw(rows: Any) -> list[dict[str, str]]:
@@ -1445,6 +1460,9 @@ def micro1_rows_to_raw(rows: Any) -> list[dict[str, str]]:
         return raw
     for row in rows:
         if not isinstance(row, dict):
+            continue
+        raw_tags = row.get("job_tags") if isinstance(row.get("job_tags"), list) else []
+        if any(str(tag).strip().lower() == "core team" for tag in raw_tags):
             continue
         title = clean_title(row.get("job_name") or row.get("title"))
         job_id = normalize_text(row.get("job_id"))
@@ -1559,10 +1577,13 @@ def micro1_page_to_raw(url: str, page_html: str) -> dict[str, str] | None:
             "ideal_monthly_salary_min": extract_embedded_field(unescaped, "ideal_monthly_salary_min"),
             "ideal_monthly_salary_max": extract_embedded_field(unescaped, "ideal_monthly_salary_max"),
             "ideal_yearly_compensation": extract_embedded_field(unescaped, "ideal_yearly_compensation"),
+            "job_tags": extract_embedded_field(unescaped, "job_tags") or [],
         }
     )
     skills_value = extract_embedded_field(unescaped, "required_skills")
     tags_value = extract_embedded_field(unescaped, "job_tags")
+    if isinstance(tags_value, list) and any(str(tag).strip().lower() == "core team" for tag in tags_value):
+        return None
     skills = " ".join(str(skill) for skill in skills_value if skill) if isinstance(skills_value, list) else ""
     tags = " ".join(str(tag) for tag in tags_value if tag) if isinstance(tags_value, list) else ""
     description_value = extract_embedded_field(unescaped, "description")
@@ -2345,6 +2366,56 @@ def resolve_web_app_url() -> str:
     return README_FALLBACK_URL.rstrip("/") + "/"
 
 
+def resolve_raw_jobs_url() -> str:
+    repository = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if "/" in repository:
+        owner, name = repository.split("/", 1)
+        owner = owner.strip()
+        name = name.strip()
+        if owner and name:
+            return f"https://raw.githubusercontent.com/{owner}/{name}/main/src/data/jobs.json"
+    return RAW_JOBS_URL_FALLBACK
+
+
+def parse_pay_score(pay: Any) -> float:
+    """Rough hourly-equivalent pay score used to rank jobs."""
+    text = normalize_text(pay).lower()
+    if not text or text == PAY_FALLBACK.lower():
+        return 0.0
+    amounts: list[float] = []
+    for match in re.finditer(r"\$\s*(\d[\d,]*(?:\.\d+)?)\s*([km])?", text):
+        try:
+            value = float(match.group(1).replace(",", ""))
+        except ValueError:
+            continue
+        suffix = (match.group(2) or "").lower()
+        if suffix == "k":
+            value *= 1000
+        elif suffix == "m":
+            value *= 1_000_000
+        amounts.append(value)
+    if not amounts:
+        return 0.0
+    top = max(amounts)
+    if any(token in text for token in ("/yr", "/year", "per year", "annual")):
+        hourly = top / 2080.0
+    elif any(token in text for token in ("/mo", "/month", "per month", "monthly")):
+        hourly = top / 173.0
+    elif any(token in text for token in ("/wk", "/week", "per week")):
+        hourly = top / 40.0
+    elif any(token in text for token in ("/day", "per day")):
+        hourly = top / 8.0
+    elif "placement" in text:
+        hourly = top / 20.0
+    elif "/task" in text or "per task" in text:
+        hourly = top / 2.0
+    elif "one-time" in text or "one time" in text:
+        hourly = top / 4.0
+    else:
+        hourly = top
+    return round(hourly, 2)
+
+
 def markdown_escape_text(value: Any) -> str:
     text = normalize_text(value)
     text = text.replace("\\", "\\\\").replace("|", "\\|")
@@ -2370,8 +2441,80 @@ def latest_readme_jobs(jobs: list[dict[str, Any]]) -> tuple[list[dict[str, Any]]
     matching = sort_jobs(
         [job for job in jobs if isinstance(job, dict) and job.get("category_slug") == README_CATEGORY_SLUG]
     )
-    ordered = sorted(matching, key=lambda job: str(job.get("updated_at") or ""), reverse=True)
+    ordered = sorted(
+        matching,
+        key=lambda job: (
+            parse_pay_score(job.get("pay")),
+            str(job.get("updated_at") or ""),
+            str(job.get("title") or "").lower(),
+        ),
+        reverse=True,
+    )
     return ordered[:README_JOB_LIMIT], len(matching)
+
+
+def build_readme_top_block(jobs: list[dict[str, Any]], web_url: str, raw_jobs_url: str) -> str:
+    total = len(jobs)
+    counts = collections.Counter(str(job.get("platform_slug") or "") for job in jobs)
+    active_platforms = [key for key in PLATFORM_ORDER if key in PLATFORMS]
+    latest_stamp = ""
+    for job in jobs:
+        stamp = str(job.get("updated_at") or "")
+        if stamp > latest_stamp:
+            latest_stamp = stamp
+    parsed_stamp = parse_iso_datetime(latest_stamp)
+    sync_label = parsed_stamp.strftime("%b %d, %Y %H:%M UTC") if parsed_stamp else "pending"
+    safe_web = markdown_url(web_url)
+    safe_feed = markdown_url(f"{web_url}feed.xml")
+    safe_raw = markdown_url(raw_jobs_url)
+
+    lines = [
+        README_TOP_MARKER_START,
+        f"[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-{total}-indigo)]({safe_web}) "
+        f"[![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)]({safe_web}) "
+        f"[![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)]({safe_feed})",
+        "",
+        "A zero-cost, fully automated job board for remote AI training, data annotation, and model evaluation roles. "
+        "Listings refresh every 12 hours and every apply link uses tracked referrals at no extra cost to you.",
+        "",
+        "## Platform Pay Rates & Quick Apply",
+        "",
+        "| Platform | Typical pay | Open roles | Company hub |",
+        "| --- | --- | --- | --- |",
+    ]
+    for key in active_platforms:
+        platform = PLATFORMS[key]
+        name = markdown_escape_text(platform["name"])
+        rate = markdown_escape_text(README_PLATFORM_RATES.get(key, "Varies by role"))
+        hub = markdown_url(f"{web_url}company/{platform['slug']}/")
+        lines.append(f"| **{name}** | {rate} | {counts.get(key, 0)} | [View {name} roles →]({hub}) |")
+
+    lines.extend(
+        [
+            "",
+            "## Free Developer JSON & RSS Feeds",
+            "",
+            "Build on top of the board with these free, public endpoints:",
+            "",
+            f"- **Live searchable site:** [{web_url}]({safe_web})",
+            f"- **JSON feed:** [{safe_raw}]({safe_raw})",
+            f"- **RSS feed:** [{safe_feed}]({safe_feed})",
+            "",
+            "```bash",
+            "# Pull the latest jobs and inspect the first three",
+            f"curl -s {safe_raw} | jq '.[0:3]'",
+            "",
+            "# Or subscribe to the RSS feed",
+            f"curl -s {safe_feed}",
+            "```",
+            "",
+            "_Each job includes `title`, `platform`, `category`, `region`, `pay`, `description`, a tracked `apply_url`, `source_url`, and `updated_at`._",
+            "",
+            f"Last sync: {sync_label} · {total} active jobs across {len(active_platforms)} platforms.",
+            README_TOP_MARKER_END,
+        ]
+    )
+    return "\n".join(lines)
 
 
 def build_readme_block(jobs: list[dict[str, Any]], web_url: str) -> str:
@@ -2380,11 +2523,11 @@ def build_readme_block(jobs: list[dict[str, Any]], web_url: str) -> str:
     category_label = README_CATEGORY_NAME.lower()
     lines = [
         README_MARKER_START,
-        f"### Latest {README_CATEGORY_NAME} jobs",
+        f"### Top {README_JOB_LIMIT} Highest-Paying Remote {README_CATEGORY_NAME} Jobs",
         "",
         f"**[Open the full searchable job board →]({safe_web_url})**",
         "",
-        "Search every open role and filter by platform, role category, and region on GitHub Pages.",
+        "Ranked by hourly-equivalent pay. Apply links go directly to each platform with tracking applied.",
         "",
     ]
 
@@ -2405,12 +2548,12 @@ def build_readme_block(jobs: list[dict[str, Any]], web_url: str) -> str:
         role_word = "role" if total == 1 else "roles"
         if total > len(latest):
             lines.append(
-                f"Showing the {len(latest)} most recently updated of {total} open {category_label} {role_word}. "
+                f"Showing the {len(latest)} highest-paying of {total} open {category_label} {role_word}. "
                 f"[See all {total} roles →]({markdown_url(web_url + '#jobs')})"
             )
         else:
             lines.append(
-                f"{total} open {category_label} {role_word}. Listings refresh automatically twice a day."
+                f"{total} open {category_label} {role_word}, ranked by pay. Listings refresh automatically every 12 hours."
             )
     else:
         lines.append(
@@ -2428,8 +2571,18 @@ def build_readme_block(jobs: list[dict[str, Any]], web_url: str) -> str:
     return "\n".join(lines)
 
 
+def replace_marked_block(text: str, start_marker: str, end_marker: str, block: str) -> str | None:
+    start_index = text.find(start_marker)
+    end_index = text.find(end_marker)
+    if start_index == -1 or end_index == -1 or end_index <= start_index:
+        return None
+    return text[:start_index] + block + text[end_index + len(end_marker) :]
+
+
 def update_readme(readme_path: Any, jobs: list[dict[str, Any]], web_url: str) -> bool:
-    block = build_readme_block(jobs, web_url)
+    raw_jobs_url = resolve_raw_jobs_url()
+    top_block = build_readme_top_block(jobs, web_url, raw_jobs_url)
+    job_block = build_readme_block(jobs, web_url)
     try:
         existing = readme_path.read_text(encoding="utf-8")
     except FileNotFoundError:
@@ -2438,19 +2591,24 @@ def update_readme(readme_path: Any, jobs: list[dict[str, Any]], web_url: str) ->
         LOGGER.warning("Could not read %s: %s", readme_path, exc)
         existing = ""
 
-    start_index = existing.find(README_MARKER_START)
-    end_index = existing.find(README_MARKER_END)
-    if start_index != -1 and end_index != -1 and end_index > start_index:
-        updated = existing[:start_index] + block + existing[end_index + len(README_MARKER_END) :]
-    elif existing.strip():
-        updated = existing.rstrip() + "\n\n" + block + "\n"
+    if existing.strip():
+        updated = existing
+        replaced_top = replace_marked_block(updated, README_TOP_MARKER_START, README_TOP_MARKER_END, top_block)
+        if replaced_top is not None:
+            updated = replaced_top
+        else:
+            heading = re.search(r"^# .*$", updated, flags=re.MULTILINE)
+            if heading:
+                updated = updated[: heading.end()] + "\n\n" + top_block + updated[heading.end() :]
+            else:
+                updated = top_block + "\n\n" + updated
+        replaced_jobs = replace_marked_block(updated, README_MARKER_START, README_MARKER_END, job_block)
+        if replaced_jobs is not None:
+            updated = replaced_jobs
+        else:
+            updated = updated.rstrip() + "\n\n" + job_block + "\n"
     else:
-        updated = (
-            "# AI Training Jobs\n\n"
-            "A free, automated job board for remote AI training, data annotation, and model evaluation roles.\n\n"
-            + block
-            + "\n"
-        )
+        updated = "# AI Training Jobs\n\n" + top_block + "\n\n" + job_block + "\n"
 
     if updated == existing:
         LOGGER.info("%s is already up to date", readme_path)
@@ -2458,7 +2616,7 @@ def update_readme(readme_path: Any, jobs: list[dict[str, Any]], web_url: str) ->
     try:
         readme_path.parent.mkdir(parents=True, exist_ok=True)
         readme_path.write_text(updated, encoding="utf-8")
-        LOGGER.info("Updated README job table in %s", readme_path)
+        LOGGER.info("Updated README top section and job table in %s", readme_path)
         return True
     except Exception as exc:
         LOGGER.warning("Could not write %s: %s", readme_path, exc)

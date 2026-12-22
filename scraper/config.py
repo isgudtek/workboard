@@ -12,11 +12,22 @@ OUTPUT_PATH = PROJECT_ROOT / "src" / "data" / "jobs.json"
 README_PATH = PROJECT_ROOT / "README.md"
 README_MARKER_START = "<!-- JOBS:START -->"
 README_MARKER_END = "<!-- JOBS:END -->"
+README_TOP_MARKER_START = "<!-- README:TOP:START -->"
+README_TOP_MARKER_END = "<!-- README:TOP:END -->"
 README_JOB_LIMIT = 25
 README_CATEGORY_SLUG = "engineering-coding"
 README_CATEGORY_NAME = "Engineering & Coding"
 # Used when neither WEB_APP_URL nor GITHUB_REPOSITORY is available (e.g. local runs).
 README_FALLBACK_URL = "https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO/"
+RAW_JOBS_URL_FALLBACK = "https://raw.githubusercontent.com/isgudtek/workboard/main/src/data/jobs.json"
+
+README_PLATFORM_RATES = {
+    "mercor": "$20–$100+/hr",
+    "micro1": "$15–$80/hr",
+    "begun": "$18–$75/hr",
+    "turing": "$15–$60/hr",
+    "terac": "$20–$200/hr",
+}
 
 USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
