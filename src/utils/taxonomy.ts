@@ -8,6 +8,7 @@ export interface Job {
   region: string;
   region_slug: string;
   pay: string;
+  description?: string;
   apply_url: string;
   source_url?: string;
   updated_at: string;
@@ -88,7 +89,7 @@ export const PLATFORMS: PlatformMeta[] = [
     monogram: 'B',
     tagline: 'Expert AI data work (formerly Ethos)',
     payRange: '$18–$75/hr',
-    website: 'https://begun.com',
+    website: 'https://app.begun.com/refer/4pwfp1djufvv',
     description:
       'Begun, formerly Ethos, hires subject-matter experts for AI training, data labeling, and model evaluation tasks.',
     longDescription:
@@ -279,6 +280,86 @@ export const REGIONS: RegionMeta[] = [
   },
 ];
 
+export interface SearchKeyword {
+  slug: string;
+  label: string;
+  query: string;
+  aliases?: string[];
+}
+
+export interface ActiveSearchKeyword extends SearchKeyword {
+  jobs: Job[];
+  count: number;
+}
+
+export const SEARCH_KEYWORDS: SearchKeyword[] = [
+  { slug: 'python', label: 'Python', query: 'python' },
+  { slug: 'javascript', label: 'JavaScript', query: 'javascript', aliases: ['js'] },
+  { slug: 'typescript', label: 'TypeScript', query: 'typescript' },
+  { slug: 'rust', label: 'Rust', query: 'rust' },
+  { slug: 'java', label: 'Java', query: 'java' },
+  { slug: 'sql', label: 'SQL', query: 'sql' },
+  { slug: 'react', label: 'React', query: 'react', aliases: ['reactjs', 'react js'] },
+  {
+    slug: 'software-engineer',
+    label: 'Software Engineer',
+    query: 'software engineer',
+    aliases: ['software developer', 'software engineering'],
+  },
+  { slug: 'data-scientist', label: 'Data Scientist', query: 'data scientist', aliases: ['data science'] },
+  {
+    slug: 'machine-learning',
+    label: 'Machine Learning',
+    query: 'machine learning',
+    aliases: ['ml engineer', 'ai engineer'],
+  },
+  { slug: 'llm', label: 'LLM', query: 'llm', aliases: ['llms', 'large language model'] },
+  {
+    slug: 'prompt-engineer',
+    label: 'Prompt Engineer',
+    query: 'prompt engineer',
+    aliases: ['prompt engineering'],
+  },
+  { slug: 'coding', label: 'Coding', query: 'coding', aliases: ['code', 'coder', 'programming', 'programmer'] },
+  {
+    slug: 'translator',
+    label: 'Translator',
+    query: 'translator',
+    aliases: ['translation', 'translate', 'linguist'],
+  },
+  { slug: 'japanese', label: 'Japanese', query: 'japanese', aliases: ['japan'] },
+  { slug: 'spanish', label: 'Spanish', query: 'spanish' },
+  { slug: 'french', label: 'French', query: 'french' },
+  { slug: 'german', label: 'German', query: 'german' },
+  { slug: 'korean', label: 'Korean', query: 'korean', aliases: ['korea'] },
+  {
+    slug: 'medical',
+    label: 'Medical',
+    query: 'medical',
+    aliases: ['medicine', 'clinical', 'physician', 'doctor'],
+  },
+  { slug: 'healthcare', label: 'Healthcare', query: 'healthcare', aliases: ['health care', 'health'] },
+  { slug: 'nurse', label: 'Nurse', query: 'nurse', aliases: ['nurses', 'nursing'] },
+  { slug: 'legal', label: 'Legal', query: 'legal', aliases: ['lawyer', 'attorney', 'paralegal', 'law'] },
+  {
+    slug: 'finance',
+    label: 'Finance',
+    query: 'finance',
+    aliases: ['financial', 'fintech', 'investment', 'banking'],
+  },
+  {
+    slug: 'accounting',
+    label: 'Accounting',
+    query: 'accounting',
+    aliases: ['accountant', 'bookkeeping', 'audit', 'tax'],
+  },
+  { slug: 'tax', label: 'Tax', query: 'tax', aliases: ['taxes', 'taxation'] },
+  { slug: 'audio', label: 'Audio', query: 'audio', aliases: ['voice', 'music', 'sound'] },
+  { slug: 'video', label: 'Video', query: 'video', aliases: ['film', 'editing'] },
+  { slug: 'design', label: 'Design', query: 'design', aliases: ['designer', 'graphic', 'ux', 'ui'] },
+  { slug: 'photography', label: 'Photography', query: 'photography', aliases: ['photographer', 'photo'] },
+];
+
 export function slugify(value: string): string {
   const slug = String(value || '')
     .toLowerCase()
@@ -408,7 +489,59 @@ export function jobSearchText(job: Job): string {
   const platform = getPlatform(job.platform_slug);
   const category = getCategory(job.category_slug);
   const region = getRegion(job.region_slug);
-  return [job.title, job.pay, platform.name, category.name, region.name, job.category, job.region]
+  return [
+    job.title,
+    job.description || '',
+    job.pay,
+    platform.name,
+    category.name,
+    region.name,
+    job.category,
+    job.region,
+  ]
     .join(' ')
     .toLowerCase();
+}
+
+export function normalizeSearchText(value: string): string {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/[-_]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const keywordPatternCache = new Map<string, RegExp>();
+
+function keywordTermPattern(term: string): RegExp | null {
+  const normalized = normalizeSearchText(term);
+  if (!normalized) return null;
+  const cached = keywordPatternCache.get(normalized);
+  if (cached) return cached;
+  const escaped = normalized.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp(`(^|[^a-z0-9])${escaped}(?:s|es|ing|ed)?([^a-z0-9]|$)`, 'i');
+  keywordPatternCache.set(normalized, pattern);
+  return pattern;
+}
+
+export function jobMatchesKeyword(job: Job, keyword: SearchKeyword): boolean {
+  const haystack = normalizeSearchText(
+    [job.title, job.description || '', job.category, job.category_slug, job.platform, job.region].join(' '),
+  );
+  const terms = [keyword.query, ...(keyword.aliases || [])];
+  return terms.some((term) => {
+    const pattern = keywordTermPattern(term);
+    return pattern ? pattern.test(haystack) : false;
+  });
+}
+
+export function getKeywordJobs(jobs: Job[], keyword: SearchKeyword): Job[] {
+  return sortJobs(jobs.filter((job) => jobMatchesKeyword(job, keyword)));
+}
+
+export function getActiveSearchKeywords(jobs: Job[]): ActiveSearchKeyword[] {
+  return SEARCH_KEYWORDS.map((keyword) => {
+    const matched = getKeywordJobs(jobs, keyword);
+    return { ...keyword, jobs: matched, count: matched.length };
+  }).filter((entry) => entry.count >= 3);
 }

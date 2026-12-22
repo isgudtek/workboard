@@ -8,6 +8,7 @@ error on one site never prevents the rest from being collected.
 
 from __future__ import annotations
 
+import concurrent.futures
 import hashlib
 import html
 import json
@@ -32,6 +33,9 @@ try:
         MICRO1_API_URL,
         MICRO1_MAX_PAGES,
         MICRO1_PAGE_SIZE,
+        MICRO1_SITEMAP_LIMIT,
+        MICRO1_SITEMAP_URL,
+        MICRO1_SITEMAP_WORKERS,
         NAVIGATION_TIMEOUT_MS,
         OUTPUT_PATH,
         PLATFORM_ORDER,
@@ -66,6 +70,9 @@ except ImportError:  # pragma: no cover - allows `python -m scraper.scraper`
         MICRO1_API_URL,
         MICRO1_MAX_PAGES,
         MICRO1_PAGE_SIZE,
+        MICRO1_SITEMAP_LIMIT,
+        MICRO1_SITEMAP_URL,
+        MICRO1_SITEMAP_WORKERS,
         NAVIGATION_TIMEOUT_MS,
         OUTPUT_PATH,
         PLATFORM_ORDER,
@@ -733,6 +740,18 @@ def normalize_pay(value: Any) -> str:
     return pay.strip(" ,.;|·•")[:80]
 
 
+def brief_description(text: Any, limit: int = 240) -> str:
+    cleaned = strip_html(text)
+    cleaned = re.sub(r"[*_`#>]+", " ", cleaned)
+    cleaned = normalize_text(cleaned)
+    if len(cleaned) <= limit:
+        return cleaned
+    shortened = cleaned[:limit].rstrip()
+    if " " in shortened:
+        shortened = shortened[: shortened.rfind(" ")]
+    return shortened.rstrip(" ,.;:-") + "…"
+
+
 def extract_pay(text: Any) -> str:
     if not text:
         return ""
@@ -1297,7 +1316,10 @@ def mercor_item_to_raw(item: Any) -> dict[str, str] | None:
     pay = format_range_pay(item.get("rateMin"), item.get("rateMax"), suffix_for_frequency(item.get("payRateFrequency")))
     if not pay:
         pay = extract_pay(item.get("title"))
-    description = normalize_text(f"{title} {pay} {item.get('payRateFrequency') or ''}")
+    frequency = normalize_text(item.get("payRateFrequency")).replace("_", " ").replace("-", " ")
+    description = normalize_text(f"{title}. Pay: {pay}." if pay else f"{title}.")
+    if frequency:
+        description = normalize_text(f"{description} Pay period: {frequency}.")
     return {
         "title": title,
         "url": f"https://work.mercor.com/jobs/{listing_id}",
@@ -1425,16 +1447,19 @@ def micro1_rows_to_raw(rows: Any) -> list[dict[str, str]]:
             continue
         skills = " ".join(str(skill) for skill in row.get("skills") or [] if skill)
         tags = " ".join(str(tag) for tag in row.get("job_tags") or [] if tag)
-        parts = [
-            row.get("domain_slug") or "",
-            row.get("job_type") or "",
-            row.get("location_type") or "",
-            row.get("engagement_type") or "",
-            row.get("role_type") or "",
-            skills,
-            tags,
-        ]
-        description = normalize_text(" ".join(str(part) for part in parts if part))[:1200]
+        domain = normalize_text(row.get("domain_slug")).replace("-", " ")
+        parts: list[str] = []
+        if domain:
+            parts.append(f"Domain: {domain}.")
+        if skills:
+            parts.append(f"Skills: {skills}.")
+        if tags:
+            parts.append(f"Tags: {tags}.")
+        for label, key in (("Job type", "job_type"), ("Location", "location_type"), ("Engagement", "engagement_type")):
+            value = normalize_text(row.get(key))
+            if value:
+                parts.append(f"{label}: {value.replace('_', ' ')}.")
+        description = normalize_text(" ".join(parts))[:1200]
         raw.append(
             {
                 "title": title,
@@ -1491,11 +1516,112 @@ def fetch_micro1_jobs() -> list[dict[str, str]]:
     return micro1_rows_to_raw(rows)
 
 
+def extract_embedded_field(text: str, key: str) -> Any:
+    marker = f'"{key}":'
+    index = text.find(marker)
+    if index == -1:
+        return None
+    start = index + len(marker)
+    while start < len(text) and text[start] in " \t\r\n":
+        start += 1
+    try:
+        value, _ = json.JSONDecoder().raw_decode(text, start)
+        return value
+    except Exception:
+        return None
+
+
+def micro1_page_to_raw(url: str, page_html: str) -> dict[str, str] | None:
+    unescaped = page_html.replace('\\"', '"')
+    title_value = extract_embedded_field(unescaped, "job_role_name")
+    title = title_value if isinstance(title_value, str) else ""
+    if not title:
+        match = re.search(r"<title>(.*?)</title>", page_html, re.S | re.IGNORECASE)
+        if match:
+            title = html.unescape(match.group(1)).split("| Apply on Job")[0]
+    title = clean_title(title)
+    if not title:
+        return None
+    status = extract_embedded_field(unescaped, "job_status")
+    if isinstance(status, str) and status.strip() and status.strip().lower() not in ("open", "active", "published"):
+        return None
+    pay = format_micro1_pay(
+        {
+            "ideal_hourly_rate": extract_embedded_field(unescaped, "ideal_hourly_rate"),
+            "ideal_monthly_salary_min": extract_embedded_field(unescaped, "ideal_monthly_salary_min"),
+            "ideal_monthly_salary_max": extract_embedded_field(unescaped, "ideal_monthly_salary_max"),
+            "ideal_yearly_compensation": extract_embedded_field(unescaped, "ideal_yearly_compensation"),
+        }
+    )
+    skills_value = extract_embedded_field(unescaped, "required_skills")
+    tags_value = extract_embedded_field(unescaped, "job_tags")
+    skills = " ".join(str(skill) for skill in skills_value if skill) if isinstance(skills_value, list) else ""
+    tags = " ".join(str(tag) for tag in tags_value if tag) if isinstance(tags_value, list) else ""
+    description_value = extract_embedded_field(unescaped, "description")
+    lead = strip_html(description_value)[:400] if isinstance(description_value, str) else ""
+    domain = normalize_text(extract_embedded_field(unescaped, "domain_slug")).replace("-", " ")
+    parts: list[str] = []
+    if lead:
+        parts.append(lead)
+    if domain:
+        parts.append(f"Domain: {domain}.")
+    if skills:
+        parts.append(f"Skills: {skills}.")
+    if tags:
+        parts.append(f"Tags: {tags}.")
+    description = normalize_text(" ".join(parts))[:1200]
+    return {"title": title, "url": url, "pay": pay, "description": description}
+
+
+def fetch_micro1_from_sitemap() -> list[dict[str, str]]:
+    try:
+        import requests
+    except Exception as exc:  # pragma: no cover
+        LOGGER.warning("Micro1: requests unavailable for sitemap fallback: %s", exc)
+        return []
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    }
+    try:
+        response = requests.get(MICRO1_SITEMAP_URL, headers=headers, timeout=REQUEST_TIMEOUT)
+        response.raise_for_status()
+        locations = re.findall(r"<loc>\s*([^<]+?)\s*</loc>", response.text)
+    except Exception as exc:
+        LOGGER.warning("Micro1: sitemap fetch failed: %s", exc)
+        return []
+    post_urls = [location.strip() for location in locations if "/post/" in location][:MICRO1_SITEMAP_LIMIT]
+    if not post_urls:
+        LOGGER.warning("Micro1: sitemap contained no job page URLs")
+        return []
+
+    def fetch_one(url: str) -> dict[str, str] | None:
+        try:
+            page_response = requests.get(url, headers=headers, timeout=REQUEST_TIMEOUT)
+            page_response.raise_for_status()
+            return micro1_page_to_raw(url, page_response.text)
+        except Exception:
+            return None
+
+    raw: list[dict[str, str]] = []
+    workers = max(1, MICRO1_SITEMAP_WORKERS)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:
+        for item in executor.map(fetch_one, post_urls):
+            if item:
+                raw.append(item)
+    LOGGER.info("Micro1: sitemap fallback parsed %d jobs from %d pages", len(raw), len(post_urls))
+    return raw
+
+
 def scrape_micro1(context: Any) -> list[dict[str, str]]:
     raw = fetch_micro1_jobs()
     if raw:
         return raw
-    LOGGER.warning("Micro1: API unavailable or empty; trying Playwright fallback")
+    LOGGER.warning("Micro1: API unavailable or empty; trying sitemap fallback")
+    raw = fetch_micro1_from_sitemap()
+    if raw:
+        return raw
+    LOGGER.warning("Micro1: sitemap unavailable or empty; trying Playwright fallback")
     raw = []
     captured_rows: list[dict[str, Any]] = []
     page = new_page(context)
@@ -1987,6 +2113,7 @@ def build_job(platform_key: str, raw: dict[str, Any], now: str) -> tuple[dict[st
     category_slug = detect_category_for_job(title, text_for_tags)
     region_slug = detect_region(text_for_tags)
     pay = normalize_pay(raw.get("pay")) or extract_pay(description) or PAY_FALLBACK
+    brief = brief_description(description)
     apply_url, stored_source_url = apply_affiliate(source_url, platform_key)
 
     platform = PLATFORMS[platform_key]
@@ -2000,6 +2127,7 @@ def build_job(platform_key: str, raw: dict[str, Any], now: str) -> tuple[dict[st
         "region": REGIONS[region_slug],
         "region_slug": region_slug,
         "pay": pay,
+        "description": brief,
         "apply_url": apply_url,
         "source_url": stored_source_url,
         "updated_at": now,

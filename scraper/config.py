@@ -37,8 +37,11 @@ PLAYWRIGHT_CHANNEL = os.environ.get("PLAYWRIGHT_CHANNEL", "").strip()
 
 # Public endpoints used by the scrapers.
 MICRO1_API_URL = "https://prod-api.micro1.ai/api/v1/job/portal"
+MICRO1_SITEMAP_URL = "https://jobs.micro1.ai/sitemap.xml"
 MICRO1_PAGE_SIZE = 100
 MICRO1_MAX_PAGES = 10
+MICRO1_SITEMAP_LIMIT = 500
+MICRO1_SITEMAP_WORKERS = 12
 
 BEGUN_FEATURED_URL = "https://pollen.begun.com/agent/opportunities/featured"
 BEGUN_SAMPLE_REQUESTS = 20
@@ -80,7 +83,7 @@ AFFILIATE_CONFIG = {
     },
     "begun": {
         "mode": "gateway",
-        "url": "https://begun.com",
+        "url": "https://app.begun.com/refer/4pwfp1djufvv",
     },
     "terac": {
         "mode": "append_param",
