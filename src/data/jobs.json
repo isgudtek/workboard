@@ -1,0 +1,72 @@
+[
+  {
+    "id": "mercor-7f3a1c9e2b10",
+    "title": "Software Engineer – AI Coding Trainer",
+    "platform": "Mercor",
+    "platform_slug": "mercor",
+    "category": "Engineering & Coding",
+    "category_slug": "engineering-coding",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$35–$70/hr",
+    "apply_url": "https://mercor.com/jobs/software-engineer-ai-coding-trainer",
+    "source_url": "https://mercor.com/jobs/software-engineer-ai-coding-trainer",
+    "updated_at": "2026-12-22T06:00:00Z"
+  },
+  {
+    "id": "micro1-4b8d2a6f0c31",
+    "title": "Clinical Nurse Reviewer – AI Health Evaluation",
+    "platform": "Micro1",
+    "platform_slug": "micro1",
+    "category": "Healthcare & Medical",
+    "category_slug": "healthcare-medical",
+    "region": "North America",
+    "region_slug": "north-america",
+    "pay": "$45–$75/hr",
+    "apply_url": "https://jobs.micro1.ai/post/clinical-nurse-reviewer-ai-health-evaluation",
+    "source_url": "https://jobs.micro1.ai/post/clinical-nurse-reviewer-ai-health-evaluation",
+    "updated_at": "2026-12-22T06:00:00Z"
+  },
+  {
+    "id": "begun-9c2e5d7a1f84",
+    "title": "Spanish Localization Reviewer",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Latin America",
+    "region_slug": "latin-america",
+    "pay": "$18–$30/hr",
+    "apply_url": "https://begun.com/jobs/spanish-localization-reviewer",
+    "source_url": "https://begun.com/jobs/spanish-localization-reviewer",
+    "updated_at": "2026-12-22T06:00:00Z"
+  },
+  {
+    "id": "turing-2d6f8b3c9a47",
+    "title": "Financial Analyst – LLM Evaluation",
+    "platform": "Turing",
+    "platform_slug": "turing",
+    "category": "Finance & Accounting",
+    "category_slug": "finance-accounting",
+    "region": "Asia",
+    "region_slug": "asia",
+    "pay": "$20–$40/hr",
+    "apply_url": "https://www.turing.com/jobs/financial-analyst-llm-evaluation",
+    "source_url": "https://www.turing.com/jobs/financial-analyst-llm-evaluation",
+    "updated_at": "2026-12-22T06:00:00Z"
+  },
+  {
+    "id": "outlier-5e1a4f7d3b92",
+    "title": "Video & Audio Annotation Specialist",
+    "platform": "Outlier",
+    "platform_slug": "outlier",
+    "category": "Design, Creative & Media",
+    "category_slug": "design-creative-media",
+    "region": "Europe",
+    "region_slug": "europe",
+    "pay": "$15–$28/hr",
+    "apply_url": "https://outlier.ai/opportunities/video-audio-annotation-specialist",
+    "source_url": "https://outlier.ai/opportunities/video-audio-annotation-specialist",
+    "updated_at": "2026-12-22T06:00:00Z"
+  }
+]
