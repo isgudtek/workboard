@@ -1,4 +1,4 @@
-# WorkBoard
+# AIworkboard
 
 <!-- JOBS:START -->
 ### Top 25 Highest-Paying Remote Engineering & Coding Jobs

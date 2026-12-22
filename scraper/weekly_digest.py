@@ -31,7 +31,7 @@ def main() -> int:
     today = datetime.now(timezone.utc).strftime("%B %d, %Y")
 
     lines = [
-        f"# Weekly WorkBoard Digest — {today}",
+        f"# Weekly AIworkboard Digest — {today}",
         "",
         f"**{len(jobs)} active remote roles** across {len(PLATFORM_ORDER)} platforms. "
         "Here are the 15 highest-paying opportunities on the board right now.",

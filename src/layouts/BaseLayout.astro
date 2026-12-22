@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const pageTitle = title.includes('WorkBoard') ? title : `${title} | WorkBoard`;
+const pageTitle = title.includes('AIworkboard') ? title : `${title} | AIworkboard`;
 const site = Astro.site ?? new URL('https://example.github.io');
 const canonical = new URL(Astro.url.pathname, site).href;
 const year = new Date().getFullYear();
@@ -35,11 +35,11 @@ const disclosure = 'Affiliate disclosure: Apply buttons use referral links. We m
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" type="application/rss+xml" title="WorkBoard RSS Feed" href={withBase('/feed.xml')} />
+    <link rel="alternate" type="application/rss+xml" title="AIworkboard RSS Feed" href={withBase('/feed.xml')} />
     <meta name="theme-color" content="#b91c1c" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="WorkBoard" />
+    <meta property="og:site_name" content="AIworkboard" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -61,7 +61,7 @@ const disclosure = 'Affiliate disclosure: Apply buttons use referral links. We m
 
     <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
       <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <a href={withBase('/')} class="flex shrink-0 items-center gap-2.5" aria-label="WorkBoard home">
+        <a href={withBase('/')} class="flex shrink-0 items-center gap-2.5" aria-label="AIworkboard home">
           <span class="grid h-9 w-9 place-items-center rounded-xl bg-slate-950 shadow-sm shadow-red-950/30 ring-1 ring-red-600/60">
             <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" aria-hidden="true">
               <path d="M5 13.2a7 7 0 0114 0v.8H5v-.8z" fill="#ef4444" />
@@ -72,7 +72,7 @@ const disclosure = 'Affiliate disclosure: Apply buttons use referral links. We m
             </svg>
           </span>
           <span class="font-heading text-[17px] font-bold tracking-tight text-slate-900">
-            Work<span class="text-red-600">Board</span>
+            AI<span class="text-red-600">workboard</span>
           </span>
         </a>
 
@@ -280,7 +280,7 @@ const disclosure = 'Affiliate disclosure: Apply buttons use referral links. We m
 
         <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <a href={withBase('/')} class="flex items-center gap-2.5" aria-label="WorkBoard home">
+            <a href={withBase('/')} class="flex items-center gap-2.5" aria-label="AIworkboard home">
               <span class="grid h-9 w-9 place-items-center rounded-xl bg-slate-950 shadow-sm shadow-red-950/30 ring-1 ring-red-600/60">
                 <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" aria-hidden="true">
                   <path d="M5 13.2a7 7 0 0114 0v.8H5v-.8z" fill="#ef4444" />
@@ -291,7 +291,7 @@ const disclosure = 'Affiliate disclosure: Apply buttons use referral links. We m
                 </svg>
               </span>
               <span class="font-heading text-[17px] font-bold tracking-tight text-slate-900">
-                Work<span class="text-red-600">Board</span>
+                AI<span class="text-red-600">workboard</span>
               </span>
             </a>
             <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-600">
@@ -361,7 +361,7 @@ const disclosure = 'Affiliate disclosure: Apply buttons use referral links. We m
         )}
 
         <div class="mt-8 flex flex-col gap-3 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} WorkBoard. All rights reserved.</p>
+          <p>© {year} AIworkboard. All rights reserved.</p>
           <p>Independent job board — always verify role details on the platform before applying.</p>
         </div>
       </div>

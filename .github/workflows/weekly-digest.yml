@@ -35,7 +35,7 @@ jobs:
         run: |
           DATE=$(date -u +%F)
           TAG="weekly-digest-${DATE}"
-          TITLE="Weekly WorkBoard Digest - ${DATE}"
+          TITLE="Weekly AIworkboard Digest - ${DATE}"
           if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --title "$TITLE" --notes-file /tmp/weekly-digest.md
             echo "Updated existing release $TAG"

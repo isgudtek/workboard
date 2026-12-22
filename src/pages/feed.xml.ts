@@ -42,7 +42,7 @@ export const GET: APIRoute = ({ site }) => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>WorkBoard</title>
+    <title>AIworkboard</title>
     <link>${escapeXml(boardUrl)}</link>
     <atom:link href="${escapeXml(`${boardUrl}feed.xml`)}" rel="self" type="application/rss+xml" />
     <description>Remote AI training, data annotation, and model evaluation jobs, refreshed every 30 minutes.</description>

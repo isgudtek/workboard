@@ -2643,7 +2643,7 @@ def update_readme(readme_path: Any, jobs: list[dict[str, Any]], web_url: str) ->
         else:
             updated = updated.rstrip() + "\n\n" + job_block + "\n"
     else:
-        updated = "# WorkBoard\n\n" + top_block + "\n\n" + job_block + "\n"
+        updated = "# AIworkboard\n\n" + top_block + "\n\n" + job_block + "\n"
 
     if updated == existing:
         LOGGER.info("%s is already up to date", readme_path)

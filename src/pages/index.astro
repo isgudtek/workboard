@@ -23,7 +23,7 @@ const totalJobs = jobs.length;
 ---
 
 <BaseLayout
-  title="WorkBoard – Remote AI Training & Data Annotation Jobs"
+  title="AIworkboard – Remote AI Training & Data Annotation Jobs"
   description="Find remote AI training, data annotation, and model evaluation jobs from Mercor, Micro1, Begun, and Terac. Search and filter open roles, updated twice daily."
 >
   <section class="relative overflow-hidden border-b border-slate-200/70 bg-gradient-to-b from-indigo-50/80 via-white to-slate-50">
@@ -48,7 +48,7 @@ const totalJobs = jobs.length;
         </p>
       </div>
 
-      <div class="mx-auto mt-6 max-w-5xl rounded-3xl border border-slate-200 bg-white p-4 shadow-xl shadow-indigo-900/[0.06] sm:p-6">
+      <div id="search-panel" class="mx-auto mt-6 max-w-5xl rounded-3xl border border-slate-200 bg-white p-4 shadow-xl shadow-indigo-900/[0.06] sm:p-6">
         <div class="grid gap-4">
           <div>
             <label for="job-search" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -63,7 +63,7 @@ const totalJobs = jobs.length;
                 id="job-search"
                 type="search"
                 autocomplete="off"
-                placeholder="Try “python”, “translator”, “nurse”, or “mercor”"
+                placeholder="Try “generalist”, “python”, “nurse”, or “mercor”"
                 class="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100"
               />
             </div>
@@ -298,6 +298,7 @@ const totalJobs = jobs.length;
     const PAGE_SIZE = 12;
     const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-job-card]'));
     const grid = document.getElementById('jobs-grid');
+    const searchPanel = document.getElementById('search-panel');
     const searchInput = document.getElementById('job-search') as HTMLInputElement | null;
     const platformSelect = document.getElementById('filter-platform') as HTMLSelectElement | null;
     const categorySelect = document.getElementById('filter-category') as HTMLSelectElement | null;
@@ -343,6 +344,15 @@ const totalJobs = jobs.length;
       if (!jobsSection) return;
       const rect = jobsSection.getBoundingClientRect();
       if (rect.top > window.innerHeight - 180) scrollToJobs();
+    }
+
+    function anchorSearchPanel(): void {
+      if (!searchPanel) return;
+      const rect = searchPanel.getBoundingClientRect();
+      if (rect.top > 110 || rect.top < 64) {
+        const target = rect.top + window.scrollY - 80;
+        window.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+      }
     }
 
     function renderPagination(totalPages: number): void {
@@ -496,6 +506,7 @@ const totalJobs = jobs.length;
       ensureResultsVisible();
     };
 
+    searchInput?.addEventListener('focus', anchorSearchPanel);
     searchInput?.addEventListener('input', handleFilterChange);
     platformSelect?.addEventListener('change', handleFilterChange);
     categorySelect?.addEventListener('change', handleFilterChange);
