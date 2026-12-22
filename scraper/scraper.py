@@ -912,7 +912,8 @@ def append_query_params(source_url: str, params: dict[str, Any]) -> str:
 def apply_affiliate(source_url: str, platform_key: str) -> tuple[str, str]:
     """Return (apply_url, stored_source_url) for a platform.
 
-    - append_param: tracking params are appended to the job URL for Apply.
+    - append_param: tracking params are appended to the job URL for both the
+      apply URL and the stored source URL, so no vanilla platform links remain.
     - gateway: Apply goes through the configured gateway URL. If the config
       also defines append_params (Turing), those params are still baked into
       the stored source URL as a belt-and-braces fallback.
@@ -928,7 +929,8 @@ def apply_affiliate(source_url: str, platform_key: str) -> tuple[str, str]:
         params = config.get("params") if isinstance(config.get("params"), dict) else {}
         if not params and config.get("param"):
             params = {str(config.get("param")): config.get("id")}
-        return append_query_params(source_url, params), source_url
+        tracked = append_query_params(source_url, params)
+        return tracked, tracked
     return source_url, source_url
 
 
