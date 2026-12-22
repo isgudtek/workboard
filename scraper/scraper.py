@@ -2458,6 +2458,11 @@ def resolve_raw_jobs_url() -> str:
     return RAW_JOBS_URL_FALLBACK
 
 
+def resolve_repository_slug() -> str:
+    match = re.search(r"raw\.githubusercontent\.com/([^/]+/[^/]+)/", resolve_raw_jobs_url())
+    return match.group(1) if match else "isgudtek/workboard"
+
+
 def parse_pay_score(pay: Any) -> float:
     """Rough hourly-equivalent pay score used to rank jobs."""
     text = normalize_text(pay).lower()
@@ -2548,13 +2553,16 @@ def build_readme_top_block(jobs: list[dict[str, Any]], web_url: str, raw_jobs_ur
     safe_web = markdown_url(web_url)
     safe_feed = markdown_url(f"{web_url}feed.xml")
     safe_raw = markdown_url(raw_jobs_url)
+    repo_slug = resolve_repository_slug()
 
     lines = [
         README_TOP_MARKER_START,
         f"[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-{total}-indigo)]({safe_web}) "
         f"[![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)]({safe_web}) "
         f"[![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)]({safe_feed}) "
-        f"[![README Refresh Every 60m](https://img.shields.io/badge/README%20Refresh-Every%2060m-orange)]({safe_web})",
+        f"[![README Refresh Every 60m](https://img.shields.io/badge/README%20Refresh-Every%2060m-orange)]({safe_web}) "
+        f"[![Sync and deploy](https://github.com/{repo_slug}/actions/workflows/sync-and-deploy.yml/badge.svg)](https://github.com/{repo_slug}/actions/workflows/sync-and-deploy.yml) "
+        f"[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/{repo_slug}/blob/main/LICENSE)",
         "",
         "A zero-cost, fully automated job board for remote AI training, data annotation, and model evaluation roles. "
         "README badges, job feeds, and listings refresh every 60 minutes, and every apply link uses tracked referrals at no extra cost to you.",

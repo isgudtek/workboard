@@ -41,7 +41,7 @@ _Apply links may be affiliate links. They cost you nothing extra and help keep t
 <!-- JOBS:END -->
 
 <!-- README:TOP:START -->
-[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-513-indigo)](https://isgudtek.github.io/workboard/) [![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)](https://isgudtek.github.io/workboard/) [![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)](https://isgudtek.github.io/workboard/feed.xml) [![README Refresh Every 60m](https://img.shields.io/badge/README%20Refresh-Every%2060m-orange)](https://isgudtek.github.io/workboard/)
+[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-513-indigo)](https://isgudtek.github.io/workboard/) [![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)](https://isgudtek.github.io/workboard/) [![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)](https://isgudtek.github.io/workboard/feed.xml) [![README Refresh Every 60m](https://img.shields.io/badge/README%20Refresh-Every%2060m-orange)](https://isgudtek.github.io/workboard/) [![Sync and deploy](https://github.com/isgudtek/workboard/actions/workflows/sync-and-deploy.yml/badge.svg)](https://github.com/isgudtek/workboard/actions/workflows/sync-and-deploy.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/isgudtek/workboard/blob/main/LICENSE)
 
 A zero-cost, fully automated job board for remote AI training, data annotation, and model evaluation roles. README badges, job feeds, and listings refresh every 60 minutes, and every apply link uses tracked referrals at no extra cost to you.
 
@@ -84,6 +84,7 @@ Last sync: Dec 22, 2026 06:46 UTC · 513 active jobs across 4 platforms.
 - Publishes the newest jobs to Bluesky at every update (when new listings exist) with clickable short links on the site (`/j/<code>/`) that redirect to the tracked affiliate apply URL.
 - Follows up to 25 new relevant AI-work experts on Bluesky per 60-minute run (configurable, skips already-followed/noise accounts, and saves progress in `src/data/bsky_follow_state.json`).
 - Builds a static Astro + Tailwind CSS site with live client-side search, shareable search URLs (`?q=&platform=&role=&region=`), the results grid directly under the search box, filtering, pagination, programmatic SEO pages for roles, locations, companies and popular search keywords, plus an RSS feed at `/feed.xml`.
+- Generates indexable job detail pages with schema.org `JobPosting` JSON-LD, a dynamic `sitemap.xml`, `robots.txt`, and automatically pings IndexNow after every deployment for faster search discovery. MIT licensed.
 - Regenerates the README fresh job table first (Top 25 Highest-Paying Engineering & Coding roles), followed by the live badges, platform pay/hub table, and developer feed section on every 60-minute sync.
 - Publishes a weekly GitHub Release digest of the top 15 highest-paying jobs every Monday at 09:00 UTC.
 - Runs on GitHub Actions on a `52 * * * *` schedule (every 60 minutes), commits refreshed data and README, and deploys `dist/` to GitHub Pages.
@@ -107,7 +108,11 @@ src/data/bsky_follow_state.json         Bluesky follow progress and attempted DI
 src/layouts/BaseLayout.astro            Shared navigation, SEO, affiliate disclosure, footer
 src/pages/index.astro                   Homepage with search, filters, and quick browse
 src/pages/feed.xml.ts                   Static RSS 2.0 feed of the latest jobs
+src/pages/jobs/[id].astro               Indexable job detail page with JobPosting JSON-LD
 src/pages/j/[code].astro                Short redirect links to tracked affiliate apply URLs
+src/pages/sitemap.xml.ts                Dynamic sitemap (home, roles, locations, companies, keywords, jobs)
+src/pages/robots.txt.ts                 Robots.txt with sitemap + redirect-page rules
+scraper/indexnow_ping.py                Automatic IndexNow ping after each deploy
 src/pages/roles/[category].astro        Role category landing pages
 src/pages/location/[region].astro       Region landing pages
 src/pages/company/[platform].astro      Company profile pages
@@ -176,6 +181,14 @@ BSKY_DRY_RUN=true python3 scraper/bsky_post.py
 # Publish the newest selection immediately
 BSKY_FORCE=true python3 scraper/bsky_post.py
 ```
+
+## SEO, indexing & GitHub discovery
+
+- `/jobs/<id>/` detail pages render the full role summary, tracked Apply button, related jobs, and schema.org `JobPosting` JSON-LD (including pay, platform, category, region, `datePosted`, and `validThrough`).
+- `sitemap.xml` lists the homepage, every role/location/company hub, active keyword pages, and every job detail page; `robots.txt` points search engines to it and disallows the `/j/` redirect pages.
+- After each Pages deployment the workflow runs `scraper/indexnow_ping.py` with the site's IndexNow key (hosted at `/a7f3c9e1b5d2486fa0c4e8b2d6f1a9c3.txt`) so Bing, Yandex, Seznam, and Naver are notified automatically.
+- The `WebSite` + `SearchAction` JSON-LD is included sitewide, and the homepage search accepts `?q=`.
+- Repo metadata is set up for GitHub discovery: MIT `LICENSE`, description, homepage URL, and topics (`job-board`, `ai-training`, `data-annotation`, `remote-jobs`, `ai-jobs`, `astro`, `github-actions`, `github-pages`).
 
 ## Search features
 

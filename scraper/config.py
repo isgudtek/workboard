@@ -23,6 +23,8 @@ README_CATEGORY_NAME = "Engineering & Coding"
 README_FALLBACK_URL = "https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO/"
 RAW_JOBS_URL_FALLBACK = "https://raw.githubusercontent.com/isgudtek/workboard/main/src/data/jobs.json"
 
+INDEXNOW_KEY = "a7f3c9e1b5d2486fa0c4e8b2d6f1a9c3"
+
 README_PLATFORM_RATES = {
     "mercor": "$20–$100+/hr",
     "micro1": "$15–$80/hr",

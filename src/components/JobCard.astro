@@ -48,9 +48,7 @@ const searchText = jobSearchText(job);
 
   <h3 class="mt-4 text-[15px] font-semibold leading-snug text-slate-900">
     <a
-      href={job.apply_url}
-      target="_blank"
-      rel="nofollow sponsored noopener"
+      href={withBase(`/jobs/${job.id}/`)}
       class="transition hover:text-indigo-700 focus:outline-none focus-visible:underline"
     >
       {job.title}
