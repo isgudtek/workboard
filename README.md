@@ -1,6 +1,6 @@
 # AI Training Jobs
 
-A zero-cost, fully automated job board for remote AI training, data annotation, and model evaluation roles. The scraper collects listings from Mercor, Micro1, Begun, Turing, and Outlier, normalizes them into a single JSON file, and GitHub Actions rebuilds and deploys the Astro site to GitHub Pages twice a day.
+A zero-cost, fully automated job board for remote AI training, data annotation, and model evaluation roles. The scraper collects live listings from Mercor, Micro1, Begun, Turing, and Terac, normalizes them into a single JSON file, and GitHub Actions rebuilds and deploys the Astro site to GitHub Pages twice a day.
 
 <!-- JOBS:START -->
 ### Latest Engineering & Coding jobs
@@ -11,50 +11,51 @@ Search every open role and filter by platform, role category, and region on GitH
 
 | Role | Platform | Pay | Apply |
 | --- | --- | --- | --- |
-| [Agentic Product Engineer, Studio Platform](https://jobs.ashbyhq.com/mercor/fa580f7f-8752-428c-bb6b-439fa72c76e7?referralCode=YOUR_MERCOR_ID) | Mercor | $160K – $500K | [Apply →](https://jobs.ashbyhq.com/mercor/fa580f7f-8752-428c-bb6b-439fa72c76e7?referralCode=YOUR_MERCOR_ID) |
-| [AI Infrastructure Engineer](https://jobs.ashbyhq.com/mercor/799ecfcc-4258-4075-8b11-12fc64fb2868?referralCode=YOUR_MERCOR_ID) | Mercor | $200K – $400K | [Apply →](https://jobs.ashbyhq.com/mercor/799ecfcc-4258-4075-8b11-12fc64fb2868?referralCode=YOUR_MERCOR_ID) |
-| [Backend Software Engineer, Infrastructure](https://jobs.ashbyhq.com/mercor/9431db0b-904e-4f91-8be7-87fad304db6d?referralCode=YOUR_MERCOR_ID) | Mercor | $160K – $500K | [Apply →](https://jobs.ashbyhq.com/mercor/9431db0b-904e-4f91-8be7-87fad304db6d?referralCode=YOUR_MERCOR_ID) |
-| [Data Science Intern](https://jobs.ashbyhq.com/mercor/11516609-e54b-4087-87c2-e84a8bafbb5a?referralCode=YOUR_MERCOR_ID) | Mercor | $70 per hour | [Apply →](https://jobs.ashbyhq.com/mercor/11516609-e54b-4087-87c2-e84a8bafbb5a?referralCode=YOUR_MERCOR_ID) |
-| [Engagement Manager, Code](https://jobs.ashbyhq.com/mercor/80d93e24-45a7-454e-9010-b55cb20c210e?referralCode=YOUR_MERCOR_ID) | Mercor | $180K – $280K | [Apply →](https://jobs.ashbyhq.com/mercor/80d93e24-45a7-454e-9010-b55cb20c210e?referralCode=YOUR_MERCOR_ID) |
-| [Engineering Manager, AI Data Products](https://jobs.ashbyhq.com/mercor/cbff2229-0bf0-4ca4-a794-fb3ff358e8e6?referralCode=YOUR_MERCOR_ID) | Mercor | $300K – $500K | [Apply →](https://jobs.ashbyhq.com/mercor/cbff2229-0bf0-4ca4-a794-fb3ff358e8e6?referralCode=YOUR_MERCOR_ID) |
-| [Engineering Manager, Applied AI](https://jobs.ashbyhq.com/mercor/094e2827-9fb1-49dd-a8a6-e0d4554d4293?referralCode=YOUR_MERCOR_ID) | Mercor | $300K – $500K | [Apply →](https://jobs.ashbyhq.com/mercor/094e2827-9fb1-49dd-a8a6-e0d4554d4293?referralCode=YOUR_MERCOR_ID) |
-| [Engineering Manager, Applied AI](https://jobs.ashbyhq.com/mercor/b39b38ad-6b71-40da-854f-4a5de2657b50?referralCode=YOUR_MERCOR_ID) | Mercor | $300K – $500K | [Apply →](https://jobs.ashbyhq.com/mercor/b39b38ad-6b71-40da-854f-4a5de2657b50?referralCode=YOUR_MERCOR_ID) |
-| [Head of Fraud Engineering](https://jobs.ashbyhq.com/mercor/76a155d1-bd69-49a0-9928-c42dc8764f2d?referralCode=YOUR_MERCOR_ID) | Mercor | $250K – $520K | [Apply →](https://jobs.ashbyhq.com/mercor/76a155d1-bd69-49a0-9928-c42dc8764f2d?referralCode=YOUR_MERCOR_ID) |
-| [Head of Fraud Engineering](https://jobs.ashbyhq.com/mercor/f455b12b-7982-46d4-a46a-df018203b559?referralCode=YOUR_MERCOR_ID) | Mercor | $250K – $520K | [Apply →](https://jobs.ashbyhq.com/mercor/f455b12b-7982-46d4-a46a-df018203b559?referralCode=YOUR_MERCOR_ID) |
-| [Member of Technical Staff, Fraud Engineering](https://jobs.ashbyhq.com/mercor/4d817fa9-8860-4063-9da7-f484569ed1dc?referralCode=YOUR_MERCOR_ID) | Mercor | $200K – $500K | [Apply →](https://jobs.ashbyhq.com/mercor/4d817fa9-8860-4063-9da7-f484569ed1dc?referralCode=YOUR_MERCOR_ID) |
-| [Member of Technical Staff, Fraud Engineering](https://jobs.ashbyhq.com/mercor/da3f6d36-022d-4b64-a2cc-bbf1a424cc70?referralCode=YOUR_MERCOR_ID) | Mercor | $200K – $500K | [Apply →](https://jobs.ashbyhq.com/mercor/da3f6d36-022d-4b64-a2cc-bbf1a424cc70?referralCode=YOUR_MERCOR_ID) |
-| [Product Engineer, Talent Experience](https://jobs.ashbyhq.com/mercor/03662092-4f6b-4c82-8d6d-5e7e839c31d7?referralCode=YOUR_MERCOR_ID) | Mercor | $160K – $500K | [Apply →](https://jobs.ashbyhq.com/mercor/03662092-4f6b-4c82-8d6d-5e7e839c31d7?referralCode=YOUR_MERCOR_ID) |
-| [Production Engineer, Infrastructure](https://jobs.ashbyhq.com/mercor/0ff1a380-a976-411f-ab3d-9bf8cb2ef383?referralCode=YOUR_MERCOR_ID) | Mercor | $160K – $500K | [Apply →](https://jobs.ashbyhq.com/mercor/0ff1a380-a976-411f-ab3d-9bf8cb2ef383?referralCode=YOUR_MERCOR_ID) |
-| [Research Engineer - Environments, Data and Post-Training](https://jobs.ashbyhq.com/mercor/97b8c17e-e438-4b61-bab1-9ae18e2c3f34?referralCode=YOUR_MERCOR_ID) | Mercor | $180K – $500K | [Apply →](https://jobs.ashbyhq.com/mercor/97b8c17e-e438-4b61-bab1-9ae18e2c3f34?referralCode=YOUR_MERCOR_ID) |
-| [Research Engineer Intern - Environments, Data and Post-Training](https://jobs.ashbyhq.com/mercor/049bd532-6fb7-4ae6-85a1-788dd31a14ca?referralCode=YOUR_MERCOR_ID) | Mercor | $70 per hour | [Apply →](https://jobs.ashbyhq.com/mercor/049bd532-6fb7-4ae6-85a1-788dd31a14ca?referralCode=YOUR_MERCOR_ID) |
-| [Research Engineer – Benchmarking](https://jobs.ashbyhq.com/mercor/40cc6334-3a6c-42f8-a4ec-d490486d00e8?referralCode=YOUR_MERCOR_ID) | Mercor | $200K – $500K | [Apply →](https://jobs.ashbyhq.com/mercor/40cc6334-3a6c-42f8-a4ec-d490486d00e8?referralCode=YOUR_MERCOR_ID) |
-| [Research Engineer, Intern – Benchmarking](https://jobs.ashbyhq.com/mercor/2b1a4fd9-300d-4ae9-b5c8-eacba99bf4ae?referralCode=YOUR_MERCOR_ID) | Mercor | $70 per hour | [Apply →](https://jobs.ashbyhq.com/mercor/2b1a4fd9-300d-4ae9-b5c8-eacba99bf4ae?referralCode=YOUR_MERCOR_ID) |
-| [Research Engineer, Real Environments](https://jobs.ashbyhq.com/mercor/44cf5f07-342d-4f64-9062-3617beb88b31?referralCode=YOUR_MERCOR_ID) | Mercor | $160K – $500K | [Apply →](https://jobs.ashbyhq.com/mercor/44cf5f07-342d-4f64-9062-3617beb88b31?referralCode=YOUR_MERCOR_ID) |
-| [Research Operations, Code](https://jobs.ashbyhq.com/mercor/f87ea934-5550-48d0-aea6-eb24daf8ed4f?referralCode=YOUR_MERCOR_ID) | Mercor | $130K – $250K | [Apply →](https://jobs.ashbyhq.com/mercor/f87ea934-5550-48d0-aea6-eb24daf8ed4f?referralCode=YOUR_MERCOR_ID) |
-| [Security Engineer](https://jobs.ashbyhq.com/mercor/b8db5180-ea16-432b-a27c-35cf9554cb05?referralCode=YOUR_MERCOR_ID) | Mercor | $200K – $500K | [Apply →](https://jobs.ashbyhq.com/mercor/b8db5180-ea16-432b-a27c-35cf9554cb05?referralCode=YOUR_MERCOR_ID) |
-| [Security Engineer](https://jobs.ashbyhq.com/mercor/c942145f-bfbb-4f25-8358-8e05426c18d4?referralCode=YOUR_MERCOR_ID) | Mercor | $200K – $500K | [Apply →](https://jobs.ashbyhq.com/mercor/c942145f-bfbb-4f25-8358-8e05426c18d4?referralCode=YOUR_MERCOR_ID) |
-| [Senior HR Business Partner, Engineering & Product](https://jobs.ashbyhq.com/mercor/a855437d-639f-4a45-97c6-c1ba72b7884b?referralCode=YOUR_MERCOR_ID) | Mercor | $180K – $240K | [Apply →](https://jobs.ashbyhq.com/mercor/a855437d-639f-4a45-97c6-c1ba72b7884b?referralCode=YOUR_MERCOR_ID) |
-| [Senior Software Engineer, Discovery](https://jobs.ashbyhq.com/mercor/861df396-2508-4ede-97b8-51a85bbc98e2?referralCode=YOUR_MERCOR_ID) | Mercor | $250K – $500K | [Apply →](https://jobs.ashbyhq.com/mercor/861df396-2508-4ede-97b8-51a85bbc98e2?referralCode=YOUR_MERCOR_ID) |
-| [Software Engineer - Data Infrastructure](https://jobs.ashbyhq.com/mercor/415d2ee3-44b9-40e5-ab4b-04340faa3872?referralCode=YOUR_MERCOR_ID) | Mercor | $160K – $500K | [Apply →](https://jobs.ashbyhq.com/mercor/415d2ee3-44b9-40e5-ab4b-04340faa3872?referralCode=YOUR_MERCOR_ID) |
+| [Infrastructure / Site Reliability Engineer (SRE)](https://work.mercor.com/jobs/list_AAABoRePE1qiY1-aJqFLRrSi?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $200/hr | [Apply →](https://work.mercor.com/jobs/list_AAABoRePE1qiY1-aJqFLRrSi?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
+| [Insurance Agency Software Survey – 10 Minutes, Paid](https://work.mercor.com/jobs/list_AAABod-cr6QtycCt_RVO8K85?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $69–$118/hr | [Apply →](https://work.mercor.com/jobs/list_AAABod-cr6QtycCt_RVO8K85?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
+| [Machine Learning Engineer Talent Network](https://work.mercor.com/jobs/list_AAABnJzIt-SOsdwOeF5Ebarf?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $70–$250/hr | [Apply →](https://work.mercor.com/jobs/list_AAABnJzIt-SOsdwOeF5Ebarf?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
+| [5-Axis & Mill-Turn CAM Expert (Autodesk Fusion)](https://jobs.micro1.ai/post/daac54d5-b42f-4cc5-ae82-5a0da117e3e4?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/daac54d5-b42f-4cc5-ae82-5a0da117e3e4?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [AFSIM Engineer](https://jobs.micro1.ai/post/1bb4feaf-73ac-488a-b0ce-df0886a3eb8a?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $120–$250/hr | [Apply →](https://jobs.micro1.ai/post/1bb4feaf-73ac-488a-b0ce-df0886a3eb8a?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [AI Trainer (Earth & Environmental Sciences)](https://jobs.micro1.ai/post/68fc2230-56cf-4d7f-a4d0-037b4515b01b?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/68fc2230-56cf-4d7f-a4d0-037b4515b01b?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [AI Trainer (Engineering Sciences)](https://jobs.micro1.ai/post/0e0727e3-482b-4c4a-a26e-ef8ade369688?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/0e0727e3-482b-4c4a-a26e-ef8ade369688?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [AI Trainer (Life Sciences)](https://jobs.micro1.ai/post/897f0ed9-1fec-447a-a48a-7d188823b207?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/897f0ed9-1fec-447a-a48a-7d188823b207?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [AI Trainer (Mathematics & Statistics)](https://jobs.micro1.ai/post/36e76ca9-8c78-4508-ad3a-817e9a12dfea?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/36e76ca9-8c78-4508-ad3a-817e9a12dfea?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [AI Trainer (ML Engineering)](https://jobs.micro1.ai/post/1f738cfe-c245-4f5c-991e-eb3bedc55705?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/1f738cfe-c245-4f5c-991e-eb3bedc55705?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [AI Trainer (Physical Sciences)](https://jobs.micro1.ai/post/7d277cc0-9dff-4c17-b08e-2ae37a72c9c8?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/7d277cc0-9dff-4c17-b08e-2ae37a72c9c8?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [AI Trainer (SWE)](https://jobs.micro1.ai/post/5f4dd97e-3976-4203-b1c7-9415a9305a98?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/5f4dd97e-3976-4203-b1c7-9415a9305a98?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Astronomy/Astrophysics Expert](https://jobs.micro1.ai/post/ecb24cac-ebb3-43e1-ac83-dbe8679725de?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/ecb24cac-ebb3-43e1-ac83-dbe8679725de?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [CAM Programmer (Autodesk Fusion)](https://jobs.micro1.ai/post/9e71c046-bf91-4a80-a3a5-084703ed068b?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $80–$120/hr | [Apply →](https://jobs.micro1.ai/post/9e71c046-bf91-4a80-a3a5-084703ed068b?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [CDI Specialist](https://jobs.micro1.ai/post/1aba2345-cb93-4dc8-be45-c461a9c9c15b?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $50–$70/hr | [Apply →](https://jobs.micro1.ai/post/1aba2345-cb93-4dc8-be45-c461a9c9c15b?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Certified Inpatient Medical Coder](https://jobs.micro1.ai/post/8e9b3e88-5bdc-4bbd-92bb-09a5a36b4e40?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $50–$70/hr | [Apply →](https://jobs.micro1.ai/post/8e9b3e88-5bdc-4bbd-92bb-09a5a36b4e40?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Codeforces Problem Setter](https://jobs.micro1.ai/post/5c6ebd78-c6bc-455f-9499-62d263b697d0?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $45–$65/hr | [Apply →](https://jobs.micro1.ai/post/5c6ebd78-c6bc-455f-9499-62d263b697d0?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Coding Author](https://jobs.micro1.ai/post/68b0ec9c-7b52-4675-b05b-2aef41f54ce3?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $50–$70/hr | [Apply →](https://jobs.micro1.ai/post/68b0ec9c-7b52-4675-b05b-2aef41f54ce3?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Competitive Data Scientist (Kaggle)](https://jobs.micro1.ai/post/ef804d87-812e-4f58-ab40-768af005ae11?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/ef804d87-812e-4f58-ab40-768af005ae11?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Computational Bioscience Expert](https://jobs.micro1.ai/post/8f4f015b-1e88-4b4a-b66b-fb4a3d78b13a?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/8f4f015b-1e88-4b4a-b66b-fb4a3d78b13a?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Computational Neuroscientist](https://jobs.micro1.ai/post/d3577355-f4c1-4efa-853e-a87063455423?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/d3577355-f4c1-4efa-853e-a87063455423?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Cryptanalysis Expert](https://jobs.micro1.ai/post/0e31c42e-5173-40d6-8953-5d53ca13bf82?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | Pay not listed | [Apply →](https://jobs.micro1.ai/post/0e31c42e-5173-40d6-8953-5d53ca13bf82?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [CUDA Engineering Expert](https://jobs.micro1.ai/post/76b0e621-b4f4-4fa4-bd7b-c4fe96f96610?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/76b0e621-b4f4-4fa4-bd7b-c4fe96f96610?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Data Science Specialist](https://jobs.micro1.ai/post/e159f047-4fe1-4298-bac0-5c9da1a9c755?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $150–$300/hr | [Apply →](https://jobs.micro1.ai/post/e159f047-4fe1-4298-bac0-5c9da1a9c755?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Data Scientist](https://jobs.micro1.ai/post/a1730c95-d49f-4274-8121-68d1f63c3a57?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $240–$280/hr | [Apply →](https://jobs.micro1.ai/post/a1730c95-d49f-4274-8121-68d1f63c3a57?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 
-Showing the 25 most recently updated of 43 open engineering & coding roles. [See all 43 roles →](https://isgudtek.github.io/workboard/#jobs)
+Showing the 25 most recently updated of 215 open engineering & coding roles. [See all 215 roles →](https://isgudtek.github.io/workboard/#jobs)
 
 _Apply links may be affiliate links. They cost you nothing extra and help keep this board free._
 <!-- JOBS:END -->
 
 ## What this project does
 
-- Scrapes five AI data platforms with Python, `requests`, and Playwright (headless Chromium).
-- Deduplicates listings, auto-tags each role into a category and region, and applies affiliate tracking rules.
+- Scrapes five AI data platforms using public APIs and Playwright where a browser is required.
+- Deduplicates listings, auto-tags each role into a category and region, and bundles affiliate tracking into every apply URL.
 - Stores all listings in `src/data/jobs.json` with no database or paid infrastructure.
+- Drops listings that have not been re-verified for 72 hours so stale jobs do not linger.
 - Builds a static Astro + Tailwind CSS site with live client-side search, filtering, pagination, and programmatic SEO pages for roles, locations, and companies.
-- Runs on GitHub Actions on a `0 6,18 * * *` schedule, commits refreshed data, and deploys `dist/` to GitHub Pages.
+- Runs on GitHub Actions on a `0 6,18 * * *` schedule, commits refreshed data and README, and deploys `dist/` to GitHub Pages.
 
 ## Repository layout
 
 ```text
 .github/workflows/sync-and-deploy.yml   Scheduled scrape, commit, build, and deploy
-scraper/config.py                       Platform and affiliate configuration
+scraper/config.py                       Platform, endpoint, and affiliate configuration
 scraper/scraper.py                      Scrapers, normalization, README table generator
 scraper/requirements.txt                Python dependencies
 src/data/jobs.json                      Flat JSON job store
@@ -67,20 +68,41 @@ src/utils/taxonomy.ts                   Slugs, metadata, categories, regions, pl
 README.md                               Project docs and auto-updated job table
 ```
 
-## Affiliate configuration
+## Platforms and affiliate configuration
 
-Paste your own tracking IDs into `scraper/config.py`. Leave `append_param` IDs as-is if you do not have one yet, but replace the placeholders before publishing.
+All affiliate settings live in `AFFILIATE_CONFIG` inside `scraper/config.py`. Platform website links in the site taxonomy use the same tracked destinations.
 
-| Platform | Mode | Configuration |
-| --- | --- | --- |
-| Mercor | `append_param` | `param: "referralCode"`, `id: "YOUR_MERCOR_ID"` |
-| Micro1 | `append_param` | `param: "ref"`, `id: "YOUR_MICRO1_ID"` |
-| Begun | `gateway` | `url: "https://begun.com"` |
-| Turing | `gateway` | `url: "https://turing.com"` |
-| Outlier | `gateway` | `url: "https://outlier.ai"` |
+| Platform | Mode | Tracking | Destination |
+| --- | --- | --- | --- |
+| Mercor | `append_param` | `referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4`, `utm_campaign=platform`, `utm_medium=info_modal`, `utm_source=referral` | Each Mercor job URL |
+| Micro1 | `append_param` | `referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984`, `utm_source=referral`, `utm_medium=share`, `utm_campaign=job_referral` | Each Micro1 job URL |
+| Begun | `gateway` | `https://begun.com` | Begun gateway |
+| Turing | `gateway` + inner-page param | `https://work.turing.com/r/EFXGo4N5hT`, plus `r=EFXGo4N5hT` baked into stored job URLs | Turing referral gateway |
+| Terac | `append_param` | `ref=56cf2446` appended to each job URL; site link uses `https://terac.com/refer/56cf2446` | Each Terac job URL |
 
-- `append_param` keeps the destination URL and its existing query string, then adds or replaces the configured parameter.
-- `gateway` routes every Apply click through the configured URL while the original listing URL is preserved in `source_url`.
+- `append_param` keeps the destination path and existing query string, then adds or replaces the configured parameters.
+- `gateway` sends Apply clicks through a tracked landing URL while the original listing URL is preserved in `source_url`. For Turing, `r=EFXGo4N5hT` is also stored on the job URL as a belt-and-braces fallback.
+- Tracking codes are only ever applied to their own platform domains.
+- Platforms removed from the scraper are automatically hidden from platform metadata, jobs, and generated pages.
+
+## Scraper sources
+
+| Platform | Source |
+| --- | --- |
+| Mercor | Next.js data payloads from `www.mercor.com` (`latestJobs`, `talentNetworkJobs`, `latestRoles`) fetched through Playwright. Corporate Ashby roles are no longer included. |
+| Micro1 | Public expert jobs API at `prod-api.micro1.ai/api/v1/job/portal` with pagination, Playwright fallback. |
+| Begun | Public featured opportunities API at `pollen.begun.com/agent/opportunities/featured`, sampled across multiple requests to collect rotating listings, Playwright fallback. |
+| Turing | Public jobs API at `work.turing.com/api/jobs/all` with pagination (`pageSize=100`), Playwright fallback. |
+| Terac | Public tRPC endpoints `opportunityListing.listPublicListings` and `opportunityListing.getAdvertisedRates`, Playwright fallback. |
+
+See `scraper/config.py` for API URLs, page sizes, sample counts, and timeouts.
+
+## Freshness rules
+
+- Every job that is successfully fetched gets `updated_at` set to the current UTC run time.
+- If a platform fails or returns nothing, its previously stored jobs are carried forward only if they pass the current URL rules and are not older than 72 hours (`JOB_MAX_AGE_HOURS`).
+- If all platforms fail, `src/data/jobs.json` is left untouched and the README link is still refreshed.
+- Jobs tied to removed platforms or removed URL patterns are dropped automatically.
 
 ## Auto-tagging
 
@@ -109,8 +131,8 @@ Rules are keyword-based and live in `scraper/scraper.py`. Jobs are deduplicated 
   "region": "Open Worldwide",
   "region_slug": "open-worldwide",
   "pay": "$35–$70/hr",
-  "apply_url": "https://mercor.com/jobs/software-engineer-ai-coding-trainer?referralCode=YOUR_MERCOR_ID",
-  "source_url": "https://mercor.com/jobs/software-engineer-ai-coding-trainer",
+  "apply_url": "https://work.mercor.com/jobs/list_example?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
+  "source_url": "https://work.mercor.com/jobs/list_example",
   "updated_at": "2026-12-22T06:00:00Z"
 }
 ```
@@ -138,7 +160,13 @@ python -m playwright install chromium --with-deps
 python scraper/scraper.py
 ```
 
-Each platform runs in its own error boundary. If a platform fails or returns no listings, the scraper logs the error and carries forward that platform's existing jobs from `src/data/jobs.json` so a transient failure never wipes the board.
+If you want to reuse a locally installed Chrome instead of Playwright's bundled browser:
+
+```bash
+PLAYWRIGHT_CHANNEL=chrome python scraper/scraper.py
+# or
+PLAYWRIGHT_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" python scraper/scraper.py
+```
 
 ### Run the site locally
 
@@ -171,6 +199,6 @@ If you use a custom domain, set a repository variable or workflow environment ov
 ## Notes
 
 - Apply buttons open in a new tab with `rel="nofollow sponsored noopener"`.
-- The header and footer display an affiliate disclosure so visitors know apply links may be referral links.
-- Each platform's rules, timeouts, and scroll depth are configurable in `scraper/config.py`.
+- The header and footer display an affiliate disclosure so visitors know apply links use referral links.
+- Each platform's endpoints, timeouts, sample counts, and tracking params are configurable in `scraper/config.py`.
 - No paid services, databases, or API keys are required.

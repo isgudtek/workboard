@@ -1,8 +1,9 @@
 """Configuration for the AI training job scraper.
 
-Replace the placeholder affiliate IDs with your own tracking IDs.
+Affiliate tracking IDs are configured in AFFILIATE_CONFIG below.
 """
 
+import os
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -27,55 +28,95 @@ NAVIGATION_TIMEOUT_MS = 45_000
 RENDER_WAIT_MS = 3_000
 MAX_SCROLL_STEPS = 8
 
+# Jobs that are not seen again expire after this many hours.
+JOB_MAX_AGE_HOURS = 72
+
+# Optional local overrides. Leave empty in CI so Playwright uses its bundled Chromium.
+PLAYWRIGHT_EXECUTABLE_PATH = os.environ.get("PLAYWRIGHT_EXECUTABLE_PATH", "").strip()
+PLAYWRIGHT_CHANNEL = os.environ.get("PLAYWRIGHT_CHANNEL", "").strip()
+
+# Public endpoints used by the scrapers.
+MICRO1_API_URL = "https://prod-api.micro1.ai/api/v1/job/portal"
+MICRO1_PAGE_SIZE = 100
+MICRO1_MAX_PAGES = 10
+
+BEGUN_FEATURED_URL = "https://pollen.begun.com/agent/opportunities/featured"
+BEGUN_SAMPLE_REQUESTS = 20
+BEGUN_SAMPLE_LIMIT = 5
+BEGUN_REQUEST_DELAY = 0.15
+
+TURING_JOBS_API_URL = "https://work.turing.com/api/jobs/all"
+TURING_PAGE_SIZE = 100
+TURING_MAX_PAGES = 6
+
+TERAC_API_BASE = "https://terac.com/api/trpc"
+TERAC_LIST_LIMIT = 200
+
+AFFILIATE_CONFIG = {
+    "mercor": {
+        "mode": "append_param",
+        "params": {
+            "referralCode": "6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4",
+            "utm_campaign": "platform",
+            "utm_medium": "info_modal",
+            "utm_source": "referral",
+        },
+    },
+    "micro1": {
+        "mode": "append_param",
+        "params": {
+            "referralCode": "a7d4d7e6-57c8-4769-a0f8-1355bb8e6984",
+            "utm_source": "referral",
+            "utm_medium": "share",
+            "utm_campaign": "job_referral",
+        },
+    },
+    "turing": {
+        "mode": "gateway",
+        "url": "https://work.turing.com/r/EFXGo4N5hT",
+        "append_params": {
+            "r": "EFXGo4N5hT",
+        },
+    },
+    "begun": {
+        "mode": "gateway",
+        "url": "https://begun.com",
+    },
+    "terac": {
+        "mode": "append_param",
+        "params": {
+            "ref": "56cf2446",
+        },
+        "gateway": "https://terac.com/refer/56cf2446",
+    },
+}
+
 PLATFORMS = {
     "mercor": {
         "name": "Mercor",
         "slug": "mercor",
         "homepage": "https://mercor.com",
-        "ashby_org": "mercor",
-        "affiliate": {
-            "mode": "append_param",
-            "param": "referralCode",
-            "id": "YOUR_MERCOR_ID",
-        },
     },
     "micro1": {
         "name": "Micro1",
         "slug": "micro1",
         "homepage": "https://micro1.ai",
-        "affiliate": {
-            "mode": "append_param",
-            "param": "ref",
-            "id": "YOUR_MICRO1_ID",
-        },
     },
     "begun": {
         "name": "Begun",
         "slug": "begun",
         "homepage": "https://begun.com",
-        "affiliate": {
-            "mode": "gateway",
-            "url": "https://begun.com",
-        },
     },
     "turing": {
         "name": "Turing",
         "slug": "turing",
         "homepage": "https://turing.com",
-        "affiliate": {
-            "mode": "gateway",
-            "url": "https://turing.com",
-        },
     },
-    "outlier": {
-        "name": "Outlier",
-        "slug": "outlier",
-        "homepage": "https://outlier.ai",
-        "affiliate": {
-            "mode": "gateway",
-            "url": "https://outlier.ai",
-        },
+    "terac": {
+        "name": "Terac",
+        "slug": "terac",
+        "homepage": "https://terac.com",
     },
 }
 
-PLATFORM_ORDER = ["mercor", "micro1", "begun", "turing", "outlier"]
+PLATFORM_ORDER = ["mercor", "micro1", "begun", "turing", "terac"]

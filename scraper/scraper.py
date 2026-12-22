@@ -1,30 +1,43 @@
 #!/usr/bin/env python3
-"""Scrape, normalize and rank AI training / data annotation jobs.
+"""Scrape, normalize and publish AI training / data annotation jobs.
 
-The scraper is intentionally defensive: every platform runs inside its own
-try/except block, so a layout change, timeout or network error on one site
-never prevents the remaining platforms from being collected.
+Every platform runs inside its own try/except block and has an HTTP-first path
+with a Playwright fallback where useful, so a layout change, timeout or network
+error on one site never prevents the rest from being collected.
 """
 
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import logging
 import os
 import re
 import sys
-from datetime import datetime, timezone
+import time
+from datetime import datetime, timedelta, timezone
 from typing import Any, Callable, Iterator
-from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
 
 try:
     from config import (
+        AFFILIATE_CONFIG,
+        BEGUN_FEATURED_URL,
+        BEGUN_REQUEST_DELAY,
+        BEGUN_SAMPLE_LIMIT,
+        BEGUN_SAMPLE_REQUESTS,
+        JOB_MAX_AGE_HOURS,
         MAX_SCROLL_STEPS,
+        MICRO1_API_URL,
+        MICRO1_MAX_PAGES,
+        MICRO1_PAGE_SIZE,
         NAVIGATION_TIMEOUT_MS,
         OUTPUT_PATH,
         PLATFORM_ORDER,
         PLATFORMS,
+        PLAYWRIGHT_CHANNEL,
+        PLAYWRIGHT_EXECUTABLE_PATH,
         README_CATEGORY_NAME,
         README_CATEGORY_SLUG,
         README_FALLBACK_URL,
@@ -34,15 +47,31 @@ try:
         README_PATH,
         RENDER_WAIT_MS,
         REQUEST_TIMEOUT,
+        TERAC_API_BASE,
+        TERAC_LIST_LIMIT,
+        TURING_JOBS_API_URL,
+        TURING_MAX_PAGES,
+        TURING_PAGE_SIZE,
         USER_AGENT,
     )
 except ImportError:  # pragma: no cover - allows `python -m scraper.scraper`
     from scraper.config import (  # type: ignore
+        AFFILIATE_CONFIG,
+        BEGUN_FEATURED_URL,
+        BEGUN_REQUEST_DELAY,
+        BEGUN_SAMPLE_LIMIT,
+        BEGUN_SAMPLE_REQUESTS,
+        JOB_MAX_AGE_HOURS,
         MAX_SCROLL_STEPS,
+        MICRO1_API_URL,
+        MICRO1_MAX_PAGES,
+        MICRO1_PAGE_SIZE,
         NAVIGATION_TIMEOUT_MS,
         OUTPUT_PATH,
         PLATFORM_ORDER,
         PLATFORMS,
+        PLAYWRIGHT_CHANNEL,
+        PLAYWRIGHT_EXECUTABLE_PATH,
         README_CATEGORY_NAME,
         README_CATEGORY_SLUG,
         README_FALLBACK_URL,
@@ -52,6 +81,11 @@ except ImportError:  # pragma: no cover - allows `python -m scraper.scraper`
         README_PATH,
         RENDER_WAIT_MS,
         REQUEST_TIMEOUT,
+        TERAC_API_BASE,
+        TERAC_LIST_LIMIT,
+        TURING_JOBS_API_URL,
+        TURING_MAX_PAGES,
+        TURING_PAGE_SIZE,
         USER_AGENT,
     )
 
@@ -184,6 +218,7 @@ CATEGORY_RULES: list[tuple[str, tuple[str, ...]]] = [
             "pathology",
             "surgeon",
             "surgery",
+            "dermatolog",
         ),
     ),
     (
@@ -213,6 +248,9 @@ CATEGORY_RULES: list[tuple[str, tuple[str, ...]]] = [
             "payroll",
             "actuary",
             "actuarial",
+            "banker",
+            "trading",
+            "trader",
         ),
     ),
     (
@@ -269,6 +307,10 @@ CATEGORY_RULES: list[tuple[str, tuple[str, ...]]] = [
             "motion graphics",
             "cinematography",
             "storyboard",
+            "speechwriter",
+            "writer",
+            "copywriter",
+            "journalist",
         ),
     ),
 ]
@@ -456,13 +498,14 @@ EXCLUDE_TITLES = {
     "micro1",
     "begun",
     "turing",
-    "outlier",
+    "terac",
 }
 
 TITLE_KEYS = (
     "title",
     "jobTitle",
     "job_title",
+    "job_name",
     "roleTitle",
     "role_title",
     "roleName",
@@ -502,7 +545,15 @@ DESCRIPTION_KEYS = (
     "overview",
 )
 
-LOCATION_KEYS = ("location", "locations", "locationName", "location_name", "workplace", "city", "country")
+LOCATION_KEYS = (
+    "location",
+    "locations",
+    "locationName",
+    "location_name",
+    "workplace",
+    "city",
+    "country",
+)
 
 PAY_KEY_NAMES = {
     "pay",
@@ -532,11 +583,11 @@ PAY_KEY_NAMES = {
 }
 
 JSON_LINK_PREFIXES = {
-    "mercor": "https://mercor.com/jobs/",
+    "mercor": "https://work.mercor.com/jobs/",
     "micro1": "https://jobs.micro1.ai/post/",
-    "begun": "https://begun.com/jobs/",
-    "turing": "https://www.turing.com/jobs/",
-    "outlier": "https://outlier.ai/opportunities/",
+    "begun": "https://app.begun.com/opportunities/",
+    "turing": "https://work.turing.com/jobs?jobId=",
+    "terac": "https://terac.com/opportunities/",
 }
 
 CURRENCY = r"(?:US\s?\$|USD\s?|\$|€|£)"
@@ -562,6 +613,16 @@ US_PRONOUN_RE = re.compile(
     r"pay|pays|paying|paid|hiring|hire|meet|visit|trust|choose|use|using|work\s+with|partner\s+with)\s+us\b",
     re.IGNORECASE,
 )
+
+CONTINENT_NAMES = {
+    "africa",
+    "asia",
+    "europe",
+    "north america",
+    "south america",
+    "oceania",
+    "antarctica",
+}
 
 EXTRACT_LINKS_JS = r"""
 (args) => {
@@ -637,6 +698,16 @@ def normalize_text(value: Any) -> str:
     return re.sub(r"\s+", " ", str(value)).strip()
 
 
+def strip_html(value: Any) -> str:
+    if value is None:
+        return ""
+    text = str(value)
+    text = re.sub(r"(?i)<br\s*/?>", " ", text)
+    text = re.sub(r"(?i)</(?:p|div|li|h[1-6]|tr)>", " ", text)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return normalize_text(html.unescape(text))
+
+
 def clean_title(value: Any) -> str:
     title = normalize_text(value)
     title = title.strip(" \t\n\r\u00a0|-–—•·,:")
@@ -690,6 +761,15 @@ def detect_category(text: str) -> str:
     return "general-annotation"
 
 
+def detect_category_for_job(title: str, full_text: str) -> str:
+    """Prefer keywords in the job title; fall back to the full description."""
+    for slug, keywords in CATEGORY_RULES:
+        for keyword in keywords:
+            if keyword_in_text(title, keyword, allow_suffix=True):
+                return slug
+    return detect_category(full_text)
+
+
 def prepare_region_text(text: str) -> str:
     haystack = normalize_text(text).lower()
     haystack = haystack.replace("u.s.a.", " usa ").replace("u.s.", " us ").replace("u.k.", " uk ")
@@ -706,6 +786,10 @@ def detect_region(text: str) -> str:
     return "open-worldwide"
 
 
+def host_is(host: str, domain: str) -> bool:
+    return host == domain or host.endswith("." + domain)
+
+
 def canonicalize_url(platform_key: str, raw_url: str) -> str:
     raw_url = normalize_text(raw_url)
     if not raw_url:
@@ -717,13 +801,20 @@ def canonicalize_url(platform_key: str, raw_url: str) -> str:
     if parts.scheme not in ("http", "https") or not parts.netloc:
         return ""
     path = parts.path or "/"
+    query = parts.query
+    fragment = ""
+    host = parts.netloc.lower()
     if platform_key == "micro1" and path.startswith("/post/"):
         parts = parts._replace(scheme="https", netloc="jobs.micro1.ai", fragment="")
-    return urlunsplit((parts.scheme, parts.netloc.lower(), path, parts.query, ""))
-
-
-def host_is(host: str, domain: str) -> bool:
-    return host == domain or host.endswith("." + domain)
+        host = "jobs.micro1.ai"
+        fragment = ""
+    elif platform_key == "terac" and host_is(host, "terac.com"):
+        host = "terac.com"
+    elif platform_key == "turing" and host_is(host, "turing.com"):
+        host = "work.turing.com"
+        if not path.startswith("/jobs"):
+            path = "/jobs"
+    return urlunsplit((parts.scheme, host, path, query, fragment))
 
 
 def is_valid_job_url(platform_key: str, url: str) -> bool:
@@ -735,45 +826,63 @@ def is_valid_job_url(platform_key: str, url: str) -> bool:
         return False
     host = parts.netloc.lower().split(":")[0]
     path = parts.path.rstrip("/") or "/"
+    if platform_key == "mercor":
+        return host == "work.mercor.com" and re.search(r"^/jobs/list_[A-Za-z0-9_-]+$", path) is not None
     if platform_key == "micro1":
         return host == "jobs.micro1.ai" and path.startswith("/post/") and len(path) > len("/post/")
-    if platform_key == "mercor":
-        if host_is(host, "mercor.com"):
-            return re.search(r"/(?:jobs?|roles?|opportunit\w*|positions?|gigs?|work)/[^/]+", path) is not None
-        if host == "jobs.ashbyhq.com":
-            return path.lower().startswith("/mercor/")
-        return False
     if platform_key == "begun":
-        return host_is(host, "begun.com") and re.search(
-            r"/(?:jobs?|roles?|opportunit\w*|positions?|openings?|gigs?|careers?|work)/[^/]+", path
-        ) is not None
+        return host == "app.begun.com" and re.search(r"^/opportunities/[^/]+$", path) is not None
     if platform_key == "turing":
-        return host_is(host, "turing.com") and re.search(r"/jobs?/[^/]+", path) is not None
-    if platform_key == "outlier":
-        return host_is(host, "outlier.ai") and re.search(
-            r"/(?:jobs?|opportunit\w*|roles?|tasks?|positions?|gigs?|careers?|work)/[^/]+", path
-        ) is not None
+        if host != "work.turing.com" or path != "/jobs":
+            return False
+        query = dict(parse_qsl(parts.query, keep_blank_values=True))
+        return bool(str(query.get("jobId") or "").strip())
+    if platform_key == "terac":
+        return host_is(host, "terac.com") and re.search(r"^/opportunities/[A-Za-z0-9_-]+$", path) is not None
     return True
 
 
-def make_affiliate_url(source_url: str, platform_key: str) -> str:
-    affiliate = PLATFORMS[platform_key]["affiliate"]
-    mode = affiliate.get("mode")
+def append_query_params(source_url: str, params: dict[str, Any]) -> str:
+    if not params:
+        return source_url
+    try:
+        parts = urlsplit(source_url)
+        query = [(key, value) for key, value in parse_qsl(parts.query, keep_blank_values=True) if key not in params]
+        for key, value in params.items():
+            key = str(key or "").strip()
+            val = str(value or "").strip()
+            if key and val:
+                query.append((key, val))
+        return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
+    except ValueError:
+        return source_url
+
+
+def apply_affiliate(source_url: str, platform_key: str) -> tuple[str, str]:
+    """Return (apply_url, stored_source_url) for a platform.
+
+    - append_param: tracking params are appended to the job URL for Apply.
+    - gateway: Apply goes through the configured gateway URL. If the config
+      also defines append_params (Turing), those params are still baked into
+      the stored source URL as a belt-and-braces fallback.
+    """
+    config = AFFILIATE_CONFIG.get(platform_key) or {}
+    mode = config.get("mode")
     if mode == "gateway":
-        return str(affiliate.get("url") or source_url)
+        apply_url = str(config.get("url") or source_url)
+        extra = config.get("append_params")
+        stored_source = append_query_params(source_url, extra) if isinstance(extra, dict) else source_url
+        return apply_url, stored_source
     if mode == "append_param":
-        param = str(affiliate.get("param") or "").strip()
-        value = str(affiliate.get("id") or "").strip()
-        if not param or not value:
-            return source_url
-        try:
-            parts = urlsplit(source_url)
-            query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if k != param]
-            query.append((param, value))
-            return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
-        except ValueError:
-            return source_url
-    return source_url
+        params = config.get("params") if isinstance(config.get("params"), dict) else {}
+        if not params and config.get("param"):
+            params = {str(config.get("param")): config.get("id")}
+        return append_query_params(source_url, params), source_url
+    return source_url, source_url
+
+
+def make_affiliate_url(source_url: str, platform_key: str) -> str:
+    return apply_affiliate(source_url, platform_key)[0]
 
 
 def make_job_id(platform_key: str, title: str, source_url: str) -> str:
@@ -785,8 +894,91 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+def parse_iso_datetime(value: Any) -> datetime | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def job_is_fresh(job: dict[str, Any], now_dt: datetime) -> bool:
+    updated = parse_iso_datetime(job.get("updated_at"))
+    if updated is None:
+        return False
+    return updated >= now_dt - timedelta(hours=JOB_MAX_AGE_HOURS)
+
+
 # ---------------------------------------------------------------------------
-# JSON payload extraction helpers
+# Pay formatting helpers
+# ---------------------------------------------------------------------------
+
+
+def format_amount(value: float | int) -> str:
+    number = float(value)
+    if number.is_integer():
+        return f"{number:,.0f}"
+    return f"{number:,.2f}"
+
+
+def format_money(value: Any) -> str:
+    if value is None or isinstance(value, bool):
+        return ""
+    try:
+        number = float(str(value).replace("$", "").replace(",", "").strip())
+    except (TypeError, ValueError):
+        return ""
+    if number <= 0:
+        return ""
+    return f"${format_amount(number)}"
+
+
+def suffix_for_frequency(frequency: Any) -> str:
+    text = str(frequency or "").lower()
+    if "hour" in text or text in {"hr", "h"}:
+        return "/hr"
+    if "task" in text:
+        return "/task"
+    if "one" in text or "fixed" in text or "project" in text:
+        return " one-time"
+    if "month" in text or text in {"mo", "monthly"}:
+        return "/mo"
+    if "week" in text or text == "wk":
+        return "/wk"
+    if "day" in text:
+        return "/day"
+    if "year" in text or "annual" in text:
+        return "/yr"
+    return ""
+
+
+def format_range_pay(low: Any, high: Any, suffix: str) -> str:
+    lo = numeric(low)
+    hi = numeric(high)
+    if lo is None and hi is None:
+        return ""
+    if lo is None:
+        lo = hi
+    if hi is None:
+        hi = lo
+    if lo == hi:
+        return f"${format_amount(lo)}{suffix}"
+    return f"${format_amount(lo)}–${format_amount(hi)}{suffix}"
+
+
+def format_pay_with_frequency(amount: Any, frequency: Any) -> str:
+    money = format_money(amount)
+    if not money:
+        return ""
+    return f"{money}{suffix_for_frequency(frequency)}"
+
+
+# ---------------------------------------------------------------------------
+# JSON payload parsing helpers (kept for fallbacks and generic extraction)
 # ---------------------------------------------------------------------------
 
 
@@ -846,28 +1038,8 @@ def is_pay_key(key: Any) -> bool:
     )
 
 
-def format_amount(value: float | int) -> str:
-    number = float(value)
-    if number.is_integer():
-        return f"{number:,.0f}"
-    return f"{number:,.2f}"
-
-
 def interval_suffix(interval: Any) -> str:
-    text = str(interval or "").lower()
-    if "hour" in text or text in {"hr", "hourly", "h"}:
-        return "/hr"
-    if "month" in text or text in {"mo", "monthly"}:
-        return "/mo"
-    if "year" in text or "annual" in text or text in {"yr", "yearly"}:
-        return "/yr"
-    if "week" in text or text == "wk":
-        return "/wk"
-    if "day" in text:
-        return "/day"
-    if "task" in text:
-        return "/task"
-    return ""
+    return suffix_for_frequency(interval)
 
 
 def numeric(value: Any) -> float | None:
@@ -876,7 +1048,7 @@ def numeric(value: Any) -> float | None:
     if isinstance(value, (int, float)):
         return float(value) if value > 0 else None
     if isinstance(value, str):
-        cleaned = value.replace(",", "").strip()
+        cleaned = value.replace(",", "").replace("$", "").strip()
         if re.fullmatch(r"\d+(?:\.\d+)?", cleaned):
             parsed = float(cleaned)
             return parsed if parsed > 0 else None
@@ -953,8 +1125,8 @@ def record_to_raw(item: dict[str, Any], platform_key: str, base_url: str) -> dic
 
     link_prefix = JSON_LINK_PREFIXES.get(platform_key, "")
     raw_url = ""
+    lowered = {str(k).lower(): v for k, v in item.items()}
     for key in URL_KEYS:
-        lowered = {str(k).lower(): v for k, v in item.items()}
         value = lowered.get(key.lower())
         if isinstance(value, str):
             candidate = normalize_text(value)
@@ -965,7 +1137,6 @@ def record_to_raw(item: dict[str, Any], platform_key: str, base_url: str) -> dic
                 raw_url = urljoin(base_url, candidate)
                 break
     if not raw_url:
-        lowered = {str(k).lower(): v for k, v in item.items()}
         for key in SLUG_KEYS:
             value = lowered.get(key.lower())
             if isinstance(value, str):
@@ -990,23 +1161,19 @@ def record_to_raw(item: dict[str, Any], platform_key: str, base_url: str) -> dic
     if location:
         description = f"{description} {location}".strip()
 
-    pay = pay_from_dict(item)
     return {
         "title": title,
         "url": url,
-        "pay": pay,
+        "pay": pay_from_dict(item),
         "description": description or flatten_text(item, 800),
     }
 
 
 def jobs_from_payload(payload: Any, platform_key: str, base_url: str) -> list[dict[str, str]]:
     raw: list[dict[str, str]] = []
-    seen_nodes: set[int] = set()
     for node in iter_dicts(payload):
-        if id(node) in seen_nodes:
-            continue
-        seen_nodes.add(id(node))
-        if not any(key.lower() in {str(k).lower() for k in node.keys()} for key in TITLE_KEYS):
+        lowered_keys = {str(k).lower() for k in node.keys()}
+        if not any(key.lower() in lowered_keys for key in TITLE_KEYS):
             continue
         converted = record_to_raw(node, platform_key, base_url)
         if converted:
@@ -1046,8 +1213,7 @@ class JsonCapture:
         try:
             if len(self.payloads) >= self.max_payloads:
                 return
-            request = response.request
-            if request.resource_type not in ("xhr", "fetch"):
+            if response.request.resource_type not in ("xhr", "fetch"):
                 return
             headers = response.headers or {}
             content_type = str(headers.get("content-type", "")).lower()
@@ -1118,135 +1284,62 @@ def navigate(page: Any, url: str, wait_ms: int = RENDER_WAIT_MS) -> bool:
 # Platform scrapers
 # ---------------------------------------------------------------------------
 
+# --- Mercor -----------------------------------------------------------------
 
-def fetch_mercor_ashby_jobs() -> list[dict[str, str]]:
-    """Fetch corporate/Ashby roles directly over HTTP."""
+
+def mercor_item_to_raw(item: Any) -> dict[str, str] | None:
+    if not isinstance(item, dict):
+        return None
+    title = clean_title(item.get("title"))
+    listing_id = normalize_text(item.get("listingId") or item.get("id"))
+    if not title or not re.fullmatch(r"list_[A-Za-z0-9_-]+", listing_id):
+        return None
+    pay = format_range_pay(item.get("rateMin"), item.get("rateMax"), suffix_for_frequency(item.get("payRateFrequency")))
+    if not pay:
+        pay = extract_pay(item.get("title"))
+    description = normalize_text(f"{title} {pay} {item.get('payRateFrequency') or ''}")
+    return {
+        "title": title,
+        "url": f"https://work.mercor.com/jobs/{listing_id}",
+        "pay": pay,
+        "description": description,
+    }
+
+
+def mercor_jobs_from_payloads(payloads: list[Any]) -> list[dict[str, str]]:
+    seen_urls: set[str] = set()
     raw: list[dict[str, str]] = []
-    try:
-        import requests
-    except Exception as exc:  # pragma: no cover
-        LOGGER.warning("Mercor: requests is unavailable: %s", exc)
-        return raw
 
-    headers = {"User-Agent": USER_AGENT, "Accept": "application/json, text/html;q=0.9,*/*;q=0.8"}
-    try:
-        response = requests.get("https://ashbyhq.com", headers=headers, timeout=REQUEST_TIMEOUT)
-        LOGGER.info("Mercor: ashbyhq.com responded with HTTP %s", response.status_code)
-    except Exception as exc:
-        LOGGER.warning("Mercor: GET https://ashbyhq.com failed (continuing): %s", exc)
+    def walk(node: Any) -> None:
+        if isinstance(node, dict):
+            for key in ("latestJobs", "talentNetworkJobs", "latestRoles"):
+                value = node.get(key)
+                if isinstance(value, list):
+                    for item in value:
+                        converted = mercor_item_to_raw(item)
+                        if converted and converted["url"] not in seen_urls:
+                            seen_urls.add(converted["url"])
+                            raw.append(converted)
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
 
-    org = str(PLATFORMS["mercor"].get("ashby_org") or "mercor")
-    api_url = f"https://api.ashbyhq.com/posting-api/job-board/{org}?includeCompensation=true"
-    try:
-        response = requests.get(api_url, headers=headers, timeout=REQUEST_TIMEOUT)
-        response.raise_for_status()
-        payload = response.json()
-        for item in payload.get("jobs", []) or []:
-            if not isinstance(item, dict):
-                continue
-            if item.get("isListed") is False:
-                continue
-            title = clean_title(item.get("title"))
-            job_url = normalize_text(item.get("jobUrl") or item.get("applyUrl"))
-            if not is_plausible_title(title) or not job_url:
-                continue
-            description = normalize_text(item.get("descriptionPlain") or item.get("descriptionHtml") or "")
-            location = normalize_text(item.get("location") or "")
-            pay = pay_from_compensation(item.get("compensation")) or extract_pay(description)
-            raw.append(
-                {
-                    "title": title,
-                    "url": job_url,
-                    "pay": pay,
-                    "description": f"{description} {location}".strip()[:1400],
-                }
-            )
-        LOGGER.info("Mercor: Ashby posting API returned %d jobs", len(raw))
-    except Exception as exc:
-        LOGGER.warning("Mercor: Ashby posting API failed (continuing): %s", exc)
+    for payload in payloads:
+        walk(payload)
     return raw
 
 
 def scrape_mercor(context: Any) -> list[dict[str, str]]:
-    raw = fetch_mercor_ashby_jobs()
-    page = new_page(context)
-    capture = JsonCapture(page)
-    try:
-        if navigate(page, "https://mercor.com", wait_ms=3500):
-            auto_scroll(page, MAX_SCROLL_STEPS)
-            raw.extend(
-                collect_dom_links(
-                    page,
-                    host_pattern=r"(?:^|\.)mercor\.com$",
-                    path_pattern=r"^/(?:jobs?|roles?|opportunit\w*|positions?|gigs?|work)/[^/]+",
-                )
-            )
-            raw.extend(collect_payloads(capture.payloads, "mercor", "https://mercor.com"))
-        if len(raw) < 3:
-            if navigate(page, "https://work.mercor.com/", wait_ms=3500):
-                auto_scroll(page, MAX_SCROLL_STEPS)
-                raw.extend(
-                    collect_dom_links(
-                        page,
-                        host_pattern=r"(?:^|\.)mercor\.com$",
-                        path_pattern=r"^/(?:jobs?|roles?|opportunit\w*|positions?|gigs?|work)/[^/]+",
-                    )
-                )
-                raw.extend(collect_payloads(capture.payloads, "mercor", "https://work.mercor.com"))
-    finally:
-        page.close()
-    return raw
-
-
-def scrape_micro1(context: Any) -> list[dict[str, str]]:
     raw: list[dict[str, str]] = []
     page = new_page(context)
-    capture = JsonCapture(page)
     try:
-        if navigate(page, "https://micro1.ai", wait_ms=3000):
-            for _ in range(3):
-                auto_scroll(page, 4)
-                page.wait_for_timeout(700)
-            raw.extend(
-                collect_dom_links(
-                    page,
-                    host_pattern=r"(?:^|\.)micro1\.ai$",
-                    path_pattern=r"^/post/[^/]+",
-                )
-            )
-            raw.extend(collect_payloads(capture.payloads, "micro1", "https://micro1.ai"))
-    finally:
-        page.close()
-    return raw
-
-
-def scrape_begun(context: Any) -> list[dict[str, str]]:
-    raw: list[dict[str, str]] = []
-    page = new_page(context)
-    capture = JsonCapture(page)
-    try:
-        if navigate(page, "https://begun.com", wait_ms=3500):
-            auto_scroll(page, MAX_SCROLL_STEPS)
-            raw.extend(
-                collect_dom_links(
-                    page,
-                    host_pattern=r"(?:^|\.)begun\.com$",
-                    path_pattern=r"^/(?:jobs?|roles?|opportunit\w*|positions?|openings?|gigs?|careers?|work)/[^/]+",
-                )
-            )
-            raw.extend(collect_payloads(capture.payloads, "begun", "https://begun.com"))
-    finally:
-        page.close()
-    return raw
-
-
-def scrape_turing(context: Any) -> list[dict[str, str]]:
-    raw: list[dict[str, str]] = []
-    page = new_page(context)
-    capture = JsonCapture(page)
-    try:
-        if navigate(page, "https://turing.com", wait_ms=3500):
-            auto_scroll(page, MAX_SCROLL_STEPS)
+        if navigate(page, "https://www.mercor.com/", wait_ms=4000):
+            try:
+                page.wait_for_selector("#__NEXT_DATA__", state="attached", timeout=8000)
+            except Exception:
+                pass
             next_data = page.evaluate(
                 """() => {
                     const el = document.getElementById('__NEXT_DATA__');
@@ -1254,38 +1347,607 @@ def scrape_turing(context: Any) -> list[dict[str, str]]:
                     try { return JSON.parse(el.textContent); } catch (e) { return null; }
                 }"""
             )
-            if isinstance(next_data, (dict, list)):
-                raw.extend(collect_payloads([next_data], "turing", "https://www.turing.com"))
-            raw.extend(collect_payloads(capture.payloads, "turing", "https://www.turing.com"))
-            raw.extend(
-                collect_dom_links(
+            build_id = next_data.get("buildId") if isinstance(next_data, dict) else None
+            payloads: list[Any] = []
+            if isinstance(next_data, dict):
+                payloads.append(next_data)
+            if isinstance(build_id, str) and build_id:
+                for route in ("experts", "index"):
+                    data = page.evaluate(
+                        """async ({ buildId, route }) => {
+                            try {
+                                const res = await fetch('/_next/data/' + buildId + '/' + route + '.json', {
+                                    headers: { accept: 'application/json' }
+                                });
+                                if (!res.ok) return null;
+                                return await res.json();
+                            } catch (e) {
+                                return null;
+                            }
+                        }""",
+                        {"buildId": build_id, "route": route},
+                    )
+                    if isinstance(data, dict):
+                        payloads.append(data)
+            raw = mercor_jobs_from_payloads(payloads)
+            LOGGER.info("Mercor: parsed %d jobs from Next.js data payloads", len(raw))
+            if len(raw) < 5:
+                auto_scroll(page, MAX_SCROLL_STEPS)
+                dom_raw = collect_dom_links(
                     page,
-                    host_pattern=r"(?:^|\.)turing\.com$",
-                    path_pattern=r"^/jobs/[^/]+",
+                    host_pattern=r"(?:^|\.)mercor\.com$",
+                    path_pattern=r"^/jobs/list_[A-Za-z0-9_-]+",
                 )
-            )
+                if dom_raw:
+                    raw.extend(dom_raw)
     finally:
         page.close()
     return raw
 
 
-def scrape_outlier(context: Any) -> list[dict[str, str]]:
+# --- Micro1 -----------------------------------------------------------------
+
+
+def format_range_dict(value: Any, suffix: str) -> str:
+    if not isinstance(value, dict):
+        return ""
+    return format_range_pay(value.get("min"), value.get("max"), suffix)
+
+
+def format_micro1_pay(row: dict[str, Any]) -> str:
+    hourly = format_range_dict(row.get("ideal_hourly_rate"), "/hr")
+    if hourly:
+        return hourly
+    low = numeric(row.get("ideal_monthly_salary_min"))
+    high = numeric(row.get("ideal_monthly_salary_max"))
+    if low is not None or high is not None:
+        low = low if low is not None else high
+        high = high if high is not None else low
+        if low == high:
+            return f"${format_amount(low)}/mo"
+        return f"${format_amount(low)}–${format_amount(high)}/mo"
+    return format_range_dict(row.get("ideal_yearly_compensation"), "/yr")
+
+
+def micro1_rows_to_raw(rows: Any) -> list[dict[str, str]]:
     raw: list[dict[str, str]] = []
-    page = new_page(context)
-    capture = JsonCapture(page)
+    if not isinstance(rows, list):
+        return raw
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        title = clean_title(row.get("job_name") or row.get("title"))
+        job_id = normalize_text(row.get("job_id"))
+        url = normalize_text(row.get("apply_url"))
+        if not url and job_id:
+            url = f"https://jobs.micro1.ai/post/{job_id}"
+        if not title or not url:
+            continue
+        skills = " ".join(str(skill) for skill in row.get("skills") or [] if skill)
+        tags = " ".join(str(tag) for tag in row.get("job_tags") or [] if tag)
+        parts = [
+            row.get("domain_slug") or "",
+            row.get("job_type") or "",
+            row.get("location_type") or "",
+            row.get("engagement_type") or "",
+            row.get("role_type") or "",
+            skills,
+            tags,
+        ]
+        description = normalize_text(" ".join(str(part) for part in parts if part))[:1200]
+        raw.append(
+            {
+                "title": title,
+                "url": url,
+                "pay": format_micro1_pay(row),
+                "description": description,
+            }
+        )
+    return raw
+
+
+def fetch_micro1_jobs() -> list[dict[str, str]]:
     try:
-        if navigate(page, "https://outlier.ai", wait_ms=4000):
-            for _ in range(2):
-                auto_scroll(page, 4)
-                page.wait_for_timeout(600)
-            raw.extend(collect_payloads(capture.payloads, "outlier", "https://outlier.ai"))
-            raw.extend(
-                collect_dom_links(
-                    page,
-                    host_pattern=r"(?:^|\.)outlier\.ai$",
-                    path_pattern=r"^/(?:jobs?|opportunit\w*|roles?|tasks?|positions?|openings?|gigs?|careers?|work)/[^/]+",
-                )
+        import requests
+    except Exception as exc:  # pragma: no cover
+        LOGGER.warning("Micro1: requests unavailable: %s", exc)
+        return []
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Origin": "https://www.micro1.ai",
+        "Referer": "https://www.micro1.ai/experts/opportunities",
+    }
+    session = requests.Session()
+    rows: list[dict[str, Any]] = []
+    for page_number in range(1, MICRO1_MAX_PAGES + 1):
+        url = f"{MICRO1_API_URL}?page={page_number}&limit={MICRO1_PAGE_SIZE}&keyword="
+        try:
+            response = session.post(
+                url,
+                headers=headers,
+                json={"action": "get_all_jobs", "filters": {"type": ["EXPERT"]}},
+                timeout=REQUEST_TIMEOUT,
             )
+            response.raise_for_status()
+            payload = response.json()
+        except Exception as exc:
+            LOGGER.warning("Micro1: API page %d failed: %s", page_number, exc)
+            break
+        data = payload.get("data") if isinstance(payload, dict) else None
+        if not isinstance(data, list) or not data:
+            break
+        rows.extend(item for item in data if isinstance(item, dict))
+        try:
+            total = int(payload.get("total") or 0)
+        except (TypeError, ValueError):
+            total = 0
+        if total and len(rows) >= total:
+            break
+        if len(data) < MICRO1_PAGE_SIZE:
+            break
+    LOGGER.info("Micro1: API returned %d raw listings", len(rows))
+    return micro1_rows_to_raw(rows)
+
+
+def scrape_micro1(context: Any) -> list[dict[str, str]]:
+    raw = fetch_micro1_jobs()
+    if raw:
+        return raw
+    LOGGER.warning("Micro1: API unavailable or empty; trying Playwright fallback")
+    raw = []
+    captured_rows: list[dict[str, Any]] = []
+    page = new_page(context)
+
+    def on_response(response: Any) -> None:
+        try:
+            if "/job/portal" not in response.url or response.status != 200:
+                return
+            payload = response.json()
+            data = payload.get("data") if isinstance(payload, dict) else None
+            if isinstance(data, list):
+                captured_rows.extend(item for item in data if isinstance(item, dict))
+        except Exception:
+            return
+
+    page.on("response", on_response)
+    try:
+        if navigate(page, "https://www.micro1.ai/experts/opportunities", wait_ms=4000):
+            auto_scroll(page, MAX_SCROLL_STEPS)
+            page.wait_for_timeout(1500)
+            raw.extend(micro1_rows_to_raw(captured_rows))
+            if not raw:
+                raw.extend(
+                    collect_dom_links(
+                        page,
+                        host_pattern=r"(?:^|\.)micro1\.ai$",
+                        path_pattern=r"^/post/[^/]+",
+                    )
+                )
+    finally:
+        page.close()
+    return raw
+
+
+# --- Begun ------------------------------------------------------------------
+
+
+def begun_items_to_raw(items: Any) -> list[dict[str, str]]:
+    raw: list[dict[str, str]] = []
+    if not isinstance(items, list):
+        return raw
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        title = normalize_text(item.get("public_name") or item.get("title"))
+        title = re.sub(r"^Expert Opportunity\s*[-–—:]\s*", "", title, flags=re.IGNORECASE).strip()
+        title = re.sub(r"\s*\([^)]*\$[^)]*\)\s*$", "", title).strip()
+        title = clean_title(title)
+        slug = normalize_text(item.get("page_slug"))
+        if not title or not slug or not re.fullmatch(r"[A-Za-z0-9._-]+", slug):
+            continue
+        description = strip_html(item.get("description"))
+        pay = (
+            extract_pay(item.get("public_subtitle"))
+            or extract_pay(item.get("title"))
+            or extract_pay(description)
+        )
+        raw.append(
+            {
+                "title": title,
+                "url": f"https://app.begun.com/opportunities/{slug}",
+                "pay": pay,
+                "description": description[:1200],
+            }
+        )
+    return raw
+
+
+def fetch_begun_jobs() -> list[dict[str, str]]:
+    try:
+        import requests
+    except Exception as exc:  # pragma: no cover
+        LOGGER.warning("Begun: requests unavailable: %s", exc)
+        return []
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    session = requests.Session()
+    unique: dict[str, dict[str, Any]] = {}
+    for index in range(BEGUN_SAMPLE_REQUESTS):
+        try:
+            response = session.get(
+                BEGUN_FEATURED_URL,
+                params={"limit": BEGUN_SAMPLE_LIMIT, "_": int(time.time() * 1000) + index},
+                headers=headers,
+                timeout=REQUEST_TIMEOUT,
+            )
+            response.raise_for_status()
+            data = response.json()
+        except Exception as exc:
+            LOGGER.warning("Begun: featured request %d failed: %s", index + 1, exc)
+            continue
+        if isinstance(data, list):
+            for item in data:
+                if not isinstance(item, dict):
+                    continue
+                slug = normalize_text(item.get("page_slug"))
+                if slug and slug not in unique:
+                    unique[slug] = item
+        if index + 1 < BEGUN_SAMPLE_REQUESTS:
+            time.sleep(BEGUN_REQUEST_DELAY)
+    LOGGER.info("Begun: %d featured requests -> %d unique opportunities", BEGUN_SAMPLE_REQUESTS, len(unique))
+    return begun_items_to_raw(list(unique.values()))
+
+
+def scrape_begun(context: Any) -> list[dict[str, str]]:
+    raw = fetch_begun_jobs()
+    if raw:
+        return raw
+    LOGGER.warning("Begun: API unavailable or empty; trying Playwright fallback")
+    raw = []
+    page = new_page(context)
+    try:
+        if navigate(page, "https://app.begun.com/opportunity", wait_ms=3000):
+            try:
+                page.get_by_text("Featured opportunities", exact=False).first.click(timeout=5000)
+                page.wait_for_timeout(2500)
+            except Exception:
+                pass
+            data = page.evaluate(
+                """async () => {
+                    try {
+                        const res = await fetch('https://pollen.begun.com/agent/opportunities/featured?limit=5');
+                        if (!res.ok) return null;
+                        return await res.json();
+                    } catch (e) {
+                        return null;
+                    }
+                }"""
+            )
+            if isinstance(data, list):
+                raw.extend(begun_items_to_raw(data))
+            if not raw:
+                raw.extend(
+                    collect_dom_links(
+                        page,
+                        host_pattern=r"(?:^|\.)begun\.com$",
+                        path_pattern=r"^/opportunities/[^/]+$",
+                    )
+                )
+    finally:
+        page.close()
+    return raw
+
+
+# --- Turing -----------------------------------------------------------------
+
+
+def turing_location_text(places: Any) -> str:
+    if not isinstance(places, list):
+        return ""
+    cleaned = [str(place).strip() for place in places if str(place).strip()]
+    if not cleaned:
+        return ""
+    continents = {place for place in cleaned if place.lower() in CONTINENT_NAMES}
+    if len(continents) >= 2 or len(cleaned) >= 15:
+        return "Worldwide"
+    return " ".join(cleaned)
+
+
+def format_turing_pay(job: dict[str, Any]) -> str:
+    model = str(job.get("paymentModel") or "").lower()
+    amount: Any = None
+    suffix = ""
+    if "hour" in model:
+        amount, suffix = job.get("maxHourlyRate"), "/hr"
+    elif "task" in model:
+        amount, suffix = job.get("maxTaskRate"), "/task"
+    if amount is None and job.get("maxHourlyRate") is not None:
+        amount, suffix = job.get("maxHourlyRate"), "/hr"
+    if amount is None and job.get("maxTaskRate") is not None:
+        amount, suffix = job.get("maxTaskRate"), "/task"
+    if amount is None:
+        return ""
+    money = format_money(amount)
+    return f"{money}{suffix}" if money else ""
+
+
+def turing_job_to_raw(job: Any) -> dict[str, str] | None:
+    if not isinstance(job, dict):
+        return None
+    title = clean_title(job.get("title"))
+    job_id = job.get("id")
+    if not title or job_id is None:
+        return None
+    description = strip_html(job.get("description") or "")
+    one_liner = strip_html(job.get("oneLinerDescription") or "")
+    skills = " ".join(
+        str(skill.get("skillName") or "") for skill in (job.get("skills") or []) if isinstance(skill, dict)
+    )
+    parts = [
+        one_liner,
+        description,
+        str(job.get("roleGroup") or ""),
+        skills,
+        str(job.get("engagementType") or ""),
+        str(job.get("locationType") or ""),
+    ]
+    return {
+        "title": title,
+        "url": f"https://work.turing.com/jobs?jobId={job_id}",
+        "pay": format_turing_pay(job),
+        "description": normalize_text(" ".join(parts))[:1400],
+        "location": turing_location_text(job.get("places")),
+    }
+
+
+def turing_rows_to_raw(rows: Any) -> list[dict[str, str]]:
+    raw: list[dict[str, str]] = []
+    if not isinstance(rows, list):
+        return raw
+    for row in rows:
+        converted = turing_job_to_raw(row)
+        if converted:
+            raw.append(converted)
+    return raw
+
+
+def fetch_turing_jobs() -> list[dict[str, str]]:
+    try:
+        import requests
+    except Exception as exc:  # pragma: no cover
+        LOGGER.warning("Turing: requests unavailable: %s", exc)
+        return []
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Origin": "https://work.turing.com",
+        "Referer": "https://work.turing.com/jobs",
+    }
+    session = requests.Session()
+    base_payload = {
+        "searchQuery": "",
+        "expertise": [],
+        "location": [],
+        "engagement": [],
+        "paymentModel": [],
+        "place": [],
+        "priorityOnly": False,
+        "recentOnly": False,
+        "payMin": None,
+        "payMax": None,
+        "pageSize": TURING_PAGE_SIZE,
+        "sortingCriteria": "priority",
+    }
+    rows: list[dict[str, Any]] = []
+    seen_ids: set[Any] = set()
+    for page_number in range(1, TURING_MAX_PAGES + 1):
+        try:
+            response = session.post(
+                TURING_JOBS_API_URL,
+                headers=headers,
+                json=dict(base_payload, pageNumber=page_number),
+                timeout=REQUEST_TIMEOUT,
+            )
+            response.raise_for_status()
+            payload = response.json()
+        except Exception as exc:
+            LOGGER.warning("Turing: API page %d failed: %s", page_number, exc)
+            break
+        jobs = payload.get("jobs") if isinstance(payload, dict) else None
+        if not isinstance(jobs, list) or not jobs:
+            break
+        added = 0
+        for job in jobs:
+            if not isinstance(job, dict) or job.get("id") in seen_ids:
+                continue
+            seen_ids.add(job.get("id"))
+            rows.append(job)
+            added += 1
+        try:
+            total = int(payload.get("totalCount") or 0)
+        except (TypeError, ValueError):
+            total = 0
+        if added == 0:
+            break
+        if total and len(rows) >= total:
+            break
+        if len(jobs) < TURING_PAGE_SIZE:
+            break
+    LOGGER.info("Turing: API returned %d raw listings", len(rows))
+    return turing_rows_to_raw(rows)
+
+
+def scrape_turing(context: Any) -> list[dict[str, str]]:
+    raw = fetch_turing_jobs()
+    if raw:
+        return raw
+    LOGGER.warning("Turing: API unavailable or empty; trying Playwright fallback")
+    raw = []
+    captured: list[dict[str, Any]] = []
+    page = new_page(context)
+
+    def on_response(response: Any) -> None:
+        try:
+            if "/api/jobs/all" not in response.url or response.status != 200:
+                return
+            payload = response.json()
+            jobs = payload.get("jobs") if isinstance(payload, dict) else None
+            if isinstance(jobs, list):
+                captured.extend(job for job in jobs if isinstance(job, dict))
+        except Exception:
+            return
+
+    page.on("response", on_response)
+    try:
+        if navigate(page, "https://work.turing.com/jobs", wait_ms=5000):
+            auto_scroll(page, 4)
+            page.wait_for_timeout(2000)
+            raw = turing_rows_to_raw(captured)
+    finally:
+        page.close()
+    return raw
+
+
+# --- Terac ------------------------------------------------------------------
+
+
+def terac_items_from_list_payload(payload: Any) -> list[dict[str, Any]]:
+    if isinstance(payload, list) and payload and isinstance(payload[0], dict):
+        result = payload[0].get("result")
+        if isinstance(result, dict):
+            data = result.get("data")
+            if isinstance(data, dict) and isinstance(data.get("items"), list):
+                return [item for item in data["items"] if isinstance(item, dict)]
+    return []
+
+
+def terac_rates_from_payload(payload: Any) -> dict[str, dict[str, Any]]:
+    rates: dict[str, dict[str, Any]] = {}
+    data: Any = None
+    if isinstance(payload, list) and payload and isinstance(payload[0], dict):
+        result = payload[0].get("result")
+        if isinstance(result, dict):
+            data = result.get("data")
+    elif isinstance(payload, dict):
+        data = payload.get("data")
+    if isinstance(data, list):
+        for rate in data:
+            if isinstance(rate, dict) and rate.get("studyId"):
+                rates[str(rate["studyId"])] = rate
+    return rates
+
+
+def terac_rows_to_raw(items: Any, rates: dict[str, dict[str, Any]] | None = None) -> list[dict[str, str]]:
+    raw: list[dict[str, str]] = []
+    if not isinstance(items, list):
+        return raw
+    rate_map = rates or {}
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        title = clean_title(item.get("title"))
+        token = normalize_text(item.get("token"))
+        if not title or not token or not re.fullmatch(r"[A-Za-z0-9_-]+", token):
+            continue
+        rate = rate_map.get(str(item.get("studyId") or "")) or {}
+        pay = format_pay_with_frequency(
+            rate.get("rateUsd"),
+            rate.get("payRateFrequency") or item.get("payRateFrequency"),
+        )
+        tags = " ".join(str(tag) for tag in item.get("tags") or [] if tag)
+        parts = [
+            item.get("shortDescription") or "",
+            tags,
+            item.get("category") or "",
+            item.get("opportunityType") or "",
+            item.get("workMode") or "",
+            item.get("location") or "",
+        ]
+        raw.append(
+            {
+                "title": title,
+                "url": f"https://terac.com/opportunities/{token}",
+                "pay": pay,
+                "description": normalize_text(" ".join(str(part) for part in parts if part))[:1200],
+            }
+        )
+    return raw
+
+
+def terac_list_url() -> str:
+    list_input = quote(json.dumps({"0": {"limit": TERAC_LIST_LIMIT}}), safe="")
+    return f"{TERAC_API_BASE}/opportunityListing.listPublicListings?batch=1&input={list_input}"
+
+
+def terac_rates_url(study_ids: list[str]) -> str:
+    rates_input = quote(json.dumps({"0": {"studyIds": study_ids}}), safe="")
+    return f"{TERAC_API_BASE}/opportunityListing.getAdvertisedRates?batch=1&input={rates_input}"
+
+
+def fetch_terac_jobs() -> list[dict[str, str]]:
+    try:
+        import requests
+    except Exception as exc:  # pragma: no cover
+        LOGGER.warning("Terac: requests unavailable: %s", exc)
+        return []
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    session = requests.Session()
+    response = session.get(terac_list_url(), headers=headers, timeout=REQUEST_TIMEOUT)
+    response.raise_for_status()
+    items = terac_items_from_list_payload(response.json())
+    if not items:
+        return []
+    study_ids = [str(item.get("studyId")) for item in items if item.get("studyId")]
+    rates: dict[str, dict[str, Any]] = {}
+    if study_ids:
+        try:
+            rates_response = session.get(terac_rates_url(study_ids), headers=headers, timeout=REQUEST_TIMEOUT)
+            rates_response.raise_for_status()
+            rates = terac_rates_from_payload(rates_response.json())
+        except Exception as exc:
+            LOGGER.warning("Terac: advertised rate lookup failed: %s", exc)
+    LOGGER.info("Terac: API returned %d raw listings", len(items))
+    return terac_rows_to_raw(items, rates)
+
+
+def scrape_terac(context: Any) -> list[dict[str, str]]:
+    try:
+        raw = fetch_terac_jobs()
+        if raw:
+            return raw
+    except Exception as exc:
+        LOGGER.warning("Terac: API request failed: %s", exc)
+    LOGGER.warning("Terac: falling back to Playwright")
+    raw = []
+    captured_items: list[dict[str, Any]] = []
+    captured_rates: dict[str, dict[str, Any]] = {}
+    page = new_page(context)
+
+    def on_response(response: Any) -> None:
+        try:
+            if response.status != 200:
+                return
+            if "listPublicListings" in response.url:
+                captured_items.extend(terac_items_from_list_payload(response.json()))
+            elif "getAdvertisedRates" in response.url:
+                captured_rates.update(terac_rates_from_payload(response.json()))
+        except Exception:
+            return
+
+    page.on("response", on_response)
+    try:
+        if navigate(page, "https://terac.com/opportunities", wait_ms=4000):
+            auto_scroll(page, 2)
+            page.wait_for_timeout(1000)
+            raw = terac_rows_to_raw(captured_items, captured_rates)
+            if not raw:
+                raw = collect_dom_links(
+                    page,
+                    host_pattern=r"(?:^|\.)terac\.com$",
+                    path_pattern=r"^/opportunities/[A-Za-z0-9_-]+$",
+                )
     finally:
         page.close()
     return raw
@@ -1296,7 +1958,7 @@ SCRAPERS: dict[str, Callable[[Any], list[dict[str, str]]]] = {
     "micro1": scrape_micro1,
     "begun": scrape_begun,
     "turing": scrape_turing,
-    "outlier": scrape_outlier,
+    "terac": scrape_terac,
 }
 
 
@@ -1305,25 +1967,7 @@ SCRAPERS: dict[str, Callable[[Any], list[dict[str, str]]]] = {
 # ---------------------------------------------------------------------------
 
 
-def previous_jobs_index(existing: list[dict[str, Any]]) -> dict[tuple[str, str, str], dict[str, Any]]:
-    index: dict[tuple[str, str, str], dict[str, Any]] = {}
-    for job in existing:
-        if not isinstance(job, dict):
-            continue
-        platform_slug = str(job.get("platform_slug") or "")
-        title = normalize_text(job.get("title")).lower()
-        source = str(job.get("source_url") or "")
-        if platform_slug and title and source:
-            index[(platform_slug, title, source)] = job
-    return index
-
-
-def build_job(
-    platform_key: str,
-    raw: dict[str, Any],
-    now: str,
-    previous: dict[tuple[str, str, str], dict[str, Any]],
-) -> tuple[dict[str, Any], tuple[bool, int]] | None:
+def build_job(platform_key: str, raw: dict[str, Any], now: str) -> tuple[dict[str, Any], tuple[bool, int]] | None:
     title = clean_title(raw.get("title"))
     if not is_plausible_title(title):
         return None
@@ -1335,15 +1979,15 @@ def build_job(
     if not source_url or not is_valid_job_url(platform_key, source_url):
         return None
 
-    description = normalize_text(raw.get("description")) + " " + normalize_text(raw.get("location"))
+    description = normalize_text(str(raw.get("description") or "")) + " " + normalize_text(str(raw.get("location") or ""))
     description = normalize_text(description)[:1400]
     url_words = unquote(urlsplit(source_url).path).replace("-", " ").replace("_", " ").replace("/", " ")
     text_for_tags = f"{title} {description} {url_words}"
 
-    category_slug = detect_category(text_for_tags)
+    category_slug = detect_category_for_job(title, text_for_tags)
     region_slug = detect_region(text_for_tags)
     pay = normalize_pay(raw.get("pay")) or extract_pay(description) or PAY_FALLBACK
-    apply_url = make_affiliate_url(source_url, platform_key)
+    apply_url, stored_source_url = apply_affiliate(source_url, platform_key)
 
     platform = PLATFORMS[platform_key]
     job: dict[str, Any] = {
@@ -1357,28 +2001,17 @@ def build_job(
         "region_slug": region_slug,
         "pay": pay,
         "apply_url": apply_url,
-        "source_url": source_url,
+        "source_url": stored_source_url,
         "updated_at": now,
     }
-
-    old = previous.get((platform["slug"], title.lower(), source_url))
-    if old:
-        old_comparable = {k: v for k, v in old.items() if k != "updated_at"}
-        new_comparable = {k: v for k, v in job.items() if k != "updated_at"}
-        old_updated = old.get("updated_at")
-        if old_comparable == new_comparable and isinstance(old_updated, str) and old_updated:
-            job["updated_at"] = old_updated
-
     score = (pay != PAY_FALLBACK, len(description))
     return job, score
 
 
 def normalize_fresh_jobs(
     raw_by_platform: dict[str, list[dict[str, Any]]],
-    existing: list[dict[str, Any]],
     now: str,
 ) -> dict[str, list[dict[str, Any]]]:
-    previous = previous_jobs_index(existing)
     fresh: dict[str, list[dict[str, Any]]] = {key: [] for key in PLATFORM_ORDER}
     for platform_key in PLATFORM_ORDER:
         chosen: dict[tuple[str, str, str], tuple[dict[str, Any], tuple[bool, int]]] = {}
@@ -1386,7 +2019,7 @@ def normalize_fresh_jobs(
             if not isinstance(raw, dict):
                 continue
             try:
-                built = build_job(platform_key, raw, now, previous)
+                built = build_job(platform_key, raw, now)
             except Exception as exc:  # pragma: no cover - defensive per-record guard
                 LOGGER.debug("Skipping malformed %s record: %s", platform_key, exc)
                 continue
@@ -1465,11 +2098,16 @@ def run_playwright_scrapers() -> dict[str, list[dict[str, Any]]]:
     from playwright.sync_api import sync_playwright
 
     raw_by_platform: dict[str, list[dict[str, Any]]] = {key: [] for key in PLATFORM_ORDER}
+    launch_kwargs: dict[str, Any] = {
+        "headless": True,
+        "args": ["--no-sandbox", "--disable-dev-shm-usage", "--disable-blink-features=AutomationControlled"],
+    }
+    if PLAYWRIGHT_EXECUTABLE_PATH:
+        launch_kwargs["executable_path"] = PLAYWRIGHT_EXECUTABLE_PATH
+    elif PLAYWRIGHT_CHANNEL:
+        launch_kwargs["channel"] = PLAYWRIGHT_CHANNEL
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(
-            headless=True,
-            args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-blink-features=AutomationControlled"],
-        )
+        browser = playwright.chromium.launch(**launch_kwargs)
         context = browser.new_context(
             user_agent=USER_AGENT,
             viewport={"width": 1440, "height": 900},
@@ -1651,7 +2289,8 @@ def main() -> int:
     existing = load_existing(OUTPUT_PATH)
     raw_by_platform = run_playwright_scrapers()
     now = now_iso()
-    fresh = normalize_fresh_jobs(raw_by_platform, existing, now)
+    now_dt = parse_iso_datetime(now) or datetime.now(timezone.utc)
+    fresh = normalize_fresh_jobs(raw_by_platform, now)
 
     if not any(fresh.values()):
         LOGGER.warning("No live jobs were scraped from any platform; keeping existing jobs.json untouched")
@@ -1667,13 +2306,25 @@ def main() -> int:
         carried = [
             dict(job)
             for job in existing
-            if job.get("platform_slug") == platform_key and is_valid_stored_job(job)
+            if job.get("platform_slug") == platform_key
+            and is_valid_stored_job(job)
+            and is_valid_job_url(platform_key, str(job.get("source_url") or ""))
+            and job_is_fresh(job, now_dt)
         ]
         if carried:
-            LOGGER.info("[%s] no fresh listings; carrying forward %d existing jobs", platform_key, len(carried))
+            LOGGER.info("[%s] no fresh listings; carrying forward %d recent jobs", platform_key, len(carried))
             final_jobs.extend(carried)
 
     final_jobs = sort_jobs(final_jobs)
+    fresh_final = [job for job in final_jobs if job_is_fresh(job, now_dt)]
+    if len(fresh_final) != len(final_jobs):
+        LOGGER.info(
+            "Dropped %d jobs older than %d hours",
+            len(final_jobs) - len(fresh_final),
+            JOB_MAX_AGE_HOURS,
+        )
+    final_jobs = fresh_final
+
     if not final_jobs:
         LOGGER.warning("Normalized job list is empty; keeping existing jobs.json untouched")
         return 0

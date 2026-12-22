@@ -56,7 +56,8 @@ export const PLATFORMS: PlatformMeta[] = [
     monogram: 'M',
     tagline: 'AI talent marketplace',
     payRange: '$20–$100+/hr',
-    website: 'https://mercor.com',
+    website:
+      'https://mercor.com/?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral',
     description:
       'Mercor connects domain experts with leading AI labs and enterprises for data annotation, model evaluation, and expert task work.',
     longDescription:
@@ -71,7 +72,8 @@ export const PLATFORMS: PlatformMeta[] = [
     monogram: 'M',
     tagline: 'AI data & evaluation platform',
     payRange: '$15–$80/hr',
-    website: 'https://micro1.ai',
+    website:
+      'https://micro1.ai/?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral',
     description:
       'Micro1 sources and manages global subject-matter experts for AI training data, red-teaming, and model evaluation projects.',
     longDescription:
@@ -101,7 +103,7 @@ export const PLATFORMS: PlatformMeta[] = [
     monogram: 'T',
     tagline: 'Remote developer & AI training jobs',
     payRange: '$15–$60/hr',
-    website: 'https://turing.com',
+    website: 'https://work.turing.com/r/EFXGo4N5hT',
     description:
       'Turing offers remote developer roles and AI training projects for coders, data specialists, and technical evaluators.',
     longDescription:
@@ -111,19 +113,19 @@ export const PLATFORMS: PlatformMeta[] = [
     softClass: 'bg-sky-50/70 border-sky-100',
   },
   {
-    slug: 'outlier',
-    name: 'Outlier',
-    monogram: 'O',
-    tagline: 'Flexible AI training & evaluation',
-    payRange: '$15–$50/hr',
-    website: 'https://outlier.ai',
+    slug: 'terac',
+    name: 'Terac',
+    monogram: 'T',
+    tagline: 'Expert marketplace for AI data & research',
+    payRange: '$20–$200/hr',
+    website: 'https://terac.com/refer/56cf2446',
     description:
-      'Outlier (by Scale AI) offers flexible remote work training and evaluating AI models across many domains.',
+      'Terac connects verified domain experts with AI labs and research teams for paid data annotation, evaluation, and expert interviews.',
     longDescription:
-      'Outlier, operated by Scale AI, recruits contributors to write prompts, compare model responses, fact-check outputs, and create training data for large language models. Projects span coding, writing, translation, science, math, and general reasoning. Work is remote and asynchronous, with hourly or project-based pay and qualification tasks that determine which projects you can access.',
-    badgeClass: 'bg-rose-50 text-rose-700 ring-rose-200',
-    monogramClass: 'bg-rose-600 text-white',
-    softClass: 'bg-rose-50/70 border-rose-100',
+      'Terac is an expert marketplace that matches verified professionals with paid work from AI labs, human-data companies, and market research teams. Projects range from short expert calls and surveys to structured AI training tasks, evaluation, and domain-specific annotation. Contributors are identity-verified and matched by field, and most work is remote and asynchronous with clearly listed hourly or per-task rates.',
+    badgeClass: 'bg-cyan-50 text-cyan-700 ring-cyan-200',
+    monogramClass: 'bg-cyan-600 text-white',
+    softClass: 'bg-cyan-50/70 border-cyan-100',
   },
 ];
 
