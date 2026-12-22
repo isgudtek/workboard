@@ -959,6 +959,24 @@ def parse_iso_datetime(value: Any) -> datetime | None:
     return parsed.astimezone(timezone.utc)
 
 
+def normalize_timestamp(value: Any) -> str:
+    if not value:
+        return ""
+    text = normalize_text(value)
+    if not text:
+        return ""
+    candidates = [text, text.replace(" ", "T", 1)]
+    for candidate in candidates:
+        try:
+            parsed = datetime.fromisoformat(candidate.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    return ""
+
+
 def job_is_fresh(job: dict[str, Any], now_dt: datetime) -> bool:
     updated = parse_iso_datetime(job.get("updated_at"))
     if updated is None:
@@ -1509,6 +1527,7 @@ def micro1_rows_to_raw(rows: Any) -> list[dict[str, str]]:
                 "url": url,
                 "pay": format_micro1_pay(row),
                 "description": description,
+                "posted_at": row.get("date_posted") or "",
             }
         )
     return raw
@@ -1633,7 +1652,13 @@ def micro1_page_to_raw(url: str, page_html: str) -> dict[str, str] | None:
     if tags:
         parts.append(f"Tags: {tags}.")
     description = normalize_text(" ".join(parts))[:1200]
-    return {"title": title, "url": url, "pay": pay, "description": description}
+    return {
+        "title": title,
+        "url": url,
+        "pay": pay,
+        "description": description,
+        "posted_at": extract_embedded_field(flight, "create_datetime") or "",
+    }
 
 
 def micro1_proxy_url(url: str) -> str:
@@ -1935,6 +1960,7 @@ def turing_job_to_raw(job: Any) -> dict[str, str] | None:
         "pay": format_turing_pay(job),
         "description": normalize_text(" ".join(parts))[:1400],
         "location": turing_location_text(job.get("places")),
+        "posted_at": job.get("createdDate") or "",
     }
 
 
@@ -2108,6 +2134,7 @@ def terac_rows_to_raw(items: Any, rates: dict[str, dict[str, Any]] | None = None
                 "url": f"https://terac.com/opportunities/{token}",
                 "pay": pay,
                 "description": normalize_text(" ".join(str(part) for part in parts if part))[:1200],
+                "posted_at": item.get("publishedAt") or item.get("createdAt") or "",
             }
         )
     return raw
@@ -2204,7 +2231,12 @@ SCRAPERS: dict[str, Callable[[Any], list[dict[str, str]]]] = {
 # ---------------------------------------------------------------------------
 
 
-def build_job(platform_key: str, raw: dict[str, Any], now: str) -> tuple[dict[str, Any], tuple[bool, int]] | None:
+def build_job(
+    platform_key: str,
+    raw: dict[str, Any],
+    now: str,
+    previous_posted: dict[str, str] | None = None,
+) -> tuple[dict[str, Any], tuple[bool, int]] | None:
     title = clean_title(raw.get("title"))
     if not is_plausible_title(title):
         return None
@@ -2227,9 +2259,15 @@ def build_job(platform_key: str, raw: dict[str, Any], now: str) -> tuple[dict[st
     brief = brief_description(description)
     apply_url, stored_source_url = apply_affiliate(source_url, platform_key)
 
+    job_id = make_job_id(platform_key, title, source_url)
+    posted_at = (
+        (previous_posted or {}).get(job_id)
+        or normalize_timestamp(raw.get("posted_at"))
+        or now
+    )
     platform = PLATFORMS[platform_key]
     job: dict[str, Any] = {
-        "id": make_job_id(platform_key, title, source_url),
+        "id": job_id,
         "title": title,
         "platform": platform["name"],
         "platform_slug": platform["slug"],
@@ -2241,6 +2279,7 @@ def build_job(platform_key: str, raw: dict[str, Any], now: str) -> tuple[dict[st
         "description": brief,
         "apply_url": apply_url,
         "source_url": stored_source_url,
+        "posted_at": posted_at,
         "updated_at": now,
     }
     score = (pay != PAY_FALLBACK, len(description))
@@ -2250,7 +2289,15 @@ def build_job(platform_key: str, raw: dict[str, Any], now: str) -> tuple[dict[st
 def normalize_fresh_jobs(
     raw_by_platform: dict[str, list[dict[str, Any]]],
     now: str,
+    existing: list[dict[str, Any]] | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
+    previous_posted: dict[str, str] = {}
+    for job in existing or []:
+        if not isinstance(job, dict) or not job.get("id"):
+            continue
+        stamp = normalize_timestamp(job.get("posted_at"))
+        if stamp:
+            previous_posted[str(job["id"])] = stamp
     fresh: dict[str, list[dict[str, Any]]] = {key: [] for key in PLATFORM_ORDER}
     for platform_key in PLATFORM_ORDER:
         chosen: dict[tuple[str, str, str], tuple[dict[str, Any], tuple[bool, int]]] = {}
@@ -2258,7 +2305,7 @@ def normalize_fresh_jobs(
             if not isinstance(raw, dict):
                 continue
             try:
-                built = build_job(platform_key, raw, now)
+                built = build_job(platform_key, raw, now, previous_posted)
             except Exception as exc:  # pragma: no cover - defensive per-record guard
                 LOGGER.debug("Skipping malformed %s record: %s", platform_key, exc)
                 continue
@@ -2292,16 +2339,14 @@ def is_valid_stored_job(job: Any) -> bool:
 
 
 def sort_jobs(jobs: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    order = {key: index for index, key in enumerate(PLATFORM_ORDER)}
-
-    def sort_key(job: dict[str, Any]) -> tuple[int, str, str]:
+    def sort_key(job: dict[str, Any]) -> tuple[str, str, str]:
         return (
-            order.get(str(job.get("platform_slug") or ""), len(order)),
+            str(job.get("posted_at") or job.get("updated_at") or ""),
+            str(job.get("updated_at") or ""),
             str(job.get("title") or "").lower(),
-            str(job.get("source_url") or job.get("apply_url") or ""),
         )
 
-    return sorted(jobs, key=sort_key)
+    return sorted(jobs, key=sort_key, reverse=True)
 
 
 def load_existing(output_path: Any) -> list[dict[str, Any]]:
@@ -2667,7 +2712,7 @@ def main() -> int:
     raw_by_platform = run_playwright_scrapers()
     now = now_iso()
     now_dt = parse_iso_datetime(now) or datetime.now(timezone.utc)
-    fresh = normalize_fresh_jobs(raw_by_platform, now)
+    fresh = normalize_fresh_jobs(raw_by_platform, now, existing)
 
     if not any(fresh.values()):
         LOGGER.warning("No live jobs were scraped from any platform; keeping existing jobs.json untouched")

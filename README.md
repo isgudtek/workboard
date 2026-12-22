@@ -16,32 +16,32 @@ Ranked by hourly-equivalent pay. Apply links go directly to each platform with t
 | [Data Scientist](https://jobs.micro1.ai/post/a1730c95-d49f-4274-8121-68d1f63c3a57?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $240–$280/hr | [Apply →](https://jobs.micro1.ai/post/a1730c95-d49f-4274-8121-68d1f63c3a57?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 | [Sensors, Electronics, and Communications SME](https://jobs.micro1.ai/post/2b318f58-1f19-413f-b0b4-a2c340644c5e?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $80–$250/hr | [Apply →](https://jobs.micro1.ai/post/2b318f58-1f19-413f-b0b4-a2c340644c5e?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 | [Rust Architect / Backend Developer](https://jobs.micro1.ai/post/6f83d131-cbf2-4817-a66f-99e05104eb47?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $100–$250/hr | [Apply →](https://jobs.micro1.ai/post/6f83d131-cbf2-4817-a66f-99e05104eb47?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
-| [Machine Learning Engineer Talent Network](https://work.mercor.com/jobs/list_AAABnJzIt-SOsdwOeF5Ebarf?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $70–$250/hr | [Apply →](https://work.mercor.com/jobs/list_AAABnJzIt-SOsdwOeF5Ebarf?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
 | [AFSIM Engineer](https://jobs.micro1.ai/post/1bb4feaf-73ac-488a-b0ce-df0886a3eb8a?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $120–$250/hr | [Apply →](https://jobs.micro1.ai/post/1bb4feaf-73ac-488a-b0ce-df0886a3eb8a?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 | [Senior Mechanical Design Engineer, Robotics Machined Components](https://jobs.micro1.ai/post/e482f83a-5df2-4982-aefa-d8c6afec173e?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $100–$200/hr | [Apply →](https://jobs.micro1.ai/post/e482f83a-5df2-4982-aefa-d8c6afec173e?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 | [Senior Mechanical Design Engineer — Automotive, Machined Parts and GD&T](https://jobs.micro1.ai/post/b5c8db0a-2baa-44f0-b00b-19d768c5496f?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $100–$200/hr | [Apply →](https://jobs.micro1.ai/post/b5c8db0a-2baa-44f0-b00b-19d768c5496f?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 | [Senior Mechanical Design Engineer - Consumer Electronics](https://jobs.micro1.ai/post/6636ac1f-eae3-472d-827a-aaf8ac136413?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $100–$200/hr | [Apply →](https://jobs.micro1.ai/post/6636ac1f-eae3-472d-827a-aaf8ac136413?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
-| [Infrastructure / Site Reliability Engineer (SRE)](https://work.mercor.com/jobs/list_AAABoRePE1qiY1-aJqFLRrSi?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $200/hr | [Apply →](https://work.mercor.com/jobs/list_AAABoRePE1qiY1-aJqFLRrSi?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
-| [Developer Advocate](https://app.begun.com/opportunities/developer-advocate-200-hr?ref=4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/opportunities/developer-advocate-200-hr?ref=4pwfp1djufvv) |
-| [AI Engineer](https://app.begun.com/opportunities/ai-engineer-200-hr?ref=4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/opportunities/ai-engineer-200-hr?ref=4pwfp1djufvv) |
+| [Open Source Developer](https://app.begun.com/opportunities/open-source-developer-200-hr?ref=4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/opportunities/open-source-developer-200-hr?ref=4pwfp1djufvv) |
+| [Full Stack Engineer](https://app.begun.com/opportunities/full-stack-engineer-200-hr?ref=4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/opportunities/full-stack-engineer-200-hr?ref=4pwfp1djufvv) |
+| [AI-Native Software Engineer, Paid Expert Panel](https://app.begun.com/opportunities/ai-native-software-engineer-paid-expert-panel-200-hr?ref=4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/opportunities/ai-native-software-engineer-paid-expert-panel-200-hr?ref=4pwfp1djufvv) |
 | [Mechanical Design Engineer — Semiconductor & Vacuum Hardware](https://jobs.micro1.ai/post/02be2f29-8914-413c-ac06-201f1b5b8909?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $90–$155/hr | [Apply →](https://jobs.micro1.ai/post/02be2f29-8914-413c-ac06-201f1b5b8909?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 | [Mechanical Design Engineer — Robotics CNC Parts (Remote)](https://jobs.micro1.ai/post/b7a0623b-f333-4183-a744-9879576aa933?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $90–$155/hr | [Apply →](https://jobs.micro1.ai/post/b7a0623b-f333-4183-a744-9879576aa933?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 | [Mechanical Design Engineer — Aerospace CNC Parts](https://jobs.micro1.ai/post/fa161b1d-6445-4a93-8f54-4b0cdd2771ca?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $90–$155/hr | [Apply →](https://jobs.micro1.ai/post/fa161b1d-6445-4a93-8f54-4b0cdd2771ca?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
-| [Machine Learning Engineer](https://app.begun.com/opportunities/expert-opportunity-machine-learning-engineer-150-175-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-machine-learning-engineer-150-175-hr?ref=4pwfp1djufvv) |
-| [Engineering Leader and Architect](https://app.begun.com/opportunities/expert-opportunity-engineering-leader-and-architect-150-175-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-engineering-leader-and-architect-150-175-hr?ref=4pwfp1djufvv) |
-| [Backend Engineer](https://app.begun.com/opportunities/expert-opportunity-software-engineer-100-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-software-engineer-100-hr?ref=4pwfp1djufvv) |
+| [Frontend Engineer](https://app.begun.com/opportunities/expert-opportunity-frontend-engineer-150-175-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-frontend-engineer-150-175-hr?ref=4pwfp1djufvv) |
 | [Applied Scientist](https://app.begun.com/opportunities/expert-opportunity-applied-scientist-150-175-hr?ref=4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-applied-scientist-150-175-hr?ref=4pwfp1djufvv) |
-| [Freight Data Engineer](https://app.begun.com/opportunities/expert-opportunity-freight-data-engineer-125-hr?ref=4pwfp1djufvv) | Begun | $125/hr | [Apply →](https://app.begun.com/opportunities/expert-opportunity-freight-data-engineer-125-hr?ref=4pwfp1djufvv) |
 | [Workflows and Integrations (SWE)](https://jobs.micro1.ai/post/eaee6e74-1609-46df-ad41-8ac0bf5f7bd7?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/eaee6e74-1609-46df-ad41-8ac0bf5f7bd7?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 | [Sr. GPU Programmer](https://jobs.micro1.ai/post/82a6e637-08cb-400e-ae95-f1b9f17c5d4b?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/82a6e637-08cb-400e-ae95-f1b9f17c5d4b?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Software Developer](https://jobs.micro1.ai/post/52aa43d8-136f-49e9-878b-8d2c0294cfbd?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $65–$120/hr | [Apply →](https://jobs.micro1.ai/post/52aa43d8-136f-49e9-878b-8d2c0294cfbd?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Senior Software Engineer](https://jobs.micro1.ai/post/4576465c-1e27-4f52-b18b-be3c85a9fc10?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $80–$120/hr | [Apply →](https://jobs.micro1.ai/post/4576465c-1e27-4f52-b18b-be3c85a9fc10?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [Puzzle Solver (Coding)](https://jobs.micro1.ai/post/1fdcfc88-24fa-4378-9e5a-2ca0ac983f8e?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/1fdcfc88-24fa-4378-9e5a-2ca0ac983f8e?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| [ML Engineer](https://jobs.micro1.ai/post/cf351411-3ea6-400b-ae57-369d9b2884c5?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) | Micro1 | $60–$120/hr | [Apply →](https://jobs.micro1.ai/post/cf351411-3ea6-400b-ae57-369d9b2884c5?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
 
-Showing the 25 highest-paying of 92 open engineering & coding roles. [See all 92 roles →](https://isgudtek.github.io/workboard/#jobs)
+Showing the 25 highest-paying of 87 open engineering & coding roles. [See all 87 roles →](https://isgudtek.github.io/workboard/#jobs)
 
 _Apply links may be affiliate links. They cost you nothing extra and help keep this board free._
 <!-- JOBS:END -->
 
 <!-- README:TOP:START -->
-[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-513-indigo)](https://isgudtek.github.io/workboard/) [![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)](https://isgudtek.github.io/workboard/) [![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)](https://isgudtek.github.io/workboard/feed.xml) [![README Refresh Every 60m](https://img.shields.io/badge/README%20Refresh-Every%2060m-orange)](https://isgudtek.github.io/workboard/)
+[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-498-indigo)](https://isgudtek.github.io/workboard/) [![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)](https://isgudtek.github.io/workboard/) [![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)](https://isgudtek.github.io/workboard/feed.xml) [![README Refresh Every 60m](https://img.shields.io/badge/README%20Refresh-Every%2060m-orange)](https://isgudtek.github.io/workboard/)
 
 A zero-cost, fully automated job board for remote AI training, data annotation, and model evaluation roles. README badges, job feeds, and listings refresh every 60 minutes, and every apply link uses tracked referrals at no extra cost to you.
 
@@ -49,9 +49,9 @@ A zero-cost, fully automated job board for remote AI training, data annotation, 
 
 | Platform | Typical pay | Open roles | Company hub |
 | --- | --- | --- | --- |
-| **Mercor** | $20–$100+/hr | 18 | [View Mercor roles →](https://isgudtek.github.io/workboard/company/mercor/) |
+| **Mercor** | $20–$100+/hr | 10 | [View Mercor roles →](https://isgudtek.github.io/workboard/company/mercor/) |
 | **Micro1** | $15–$80/hr | 380 | [View Micro1 roles →](https://isgudtek.github.io/workboard/company/micro1/) |
-| **Begun** | $18–$75/hr | 66 | [View Begun roles →](https://isgudtek.github.io/workboard/company/begun/) |
+| **Begun** | $18–$75/hr | 59 | [View Begun roles →](https://isgudtek.github.io/workboard/company/begun/) |
 | **Terac** | $20–$200/hr | 49 | [View Terac roles →](https://isgudtek.github.io/workboard/company/terac/) |
 
 ## Free Developer JSON & RSS Feeds
@@ -72,15 +72,16 @@ curl -s https://isgudtek.github.io/workboard/feed.xml
 
 _Each job includes `title`, `platform`, `category`, `region`, `pay`, `description`, a tracked `apply_url`, `source_url`, and `updated_at`._
 
-Last sync: Dec 22, 2026 05:55 UTC · 513 active jobs across 4 platforms.
+Last sync: Dec 22, 2026 06:08 UTC · 498 active jobs across 4 platforms.
 <!-- README:TOP:END -->
 
 ## What this project does
 
 - Scrapes four AI data platforms (Mercor, Micro1, Begun, Terac) using public APIs and Playwright where a browser is required.
 - Deduplicates listings, auto-tags each role into a category and region, captures a brief plain-text offer description, and bundles affiliate tracking into every apply URL.
-- Stores all listings in `src/data/jobs.json` with no database or paid infrastructure.
+- Stores all listings in `src/data/jobs.json` with no database or paid infrastructure, ordered **newest first** using a preserved `posted_at` timestamp.
 - Drops listings that have not been re-verified for 72 hours so stale jobs do not linger.
+- Publishes the newest jobs to Bluesky at every update (when new listings exist) with clickable short links on the site (`/j/<code>/`) that redirect to the tracked affiliate apply URL.
 - Builds a static Astro + Tailwind CSS site with live client-side search, shareable search URLs (`?q=&platform=&role=&region=`), the results grid directly under the search box, filtering, pagination, programmatic SEO pages for roles, locations, companies and popular search keywords, plus an RSS feed at `/feed.xml`.
 - Regenerates the README fresh job table first (Top 25 Highest-Paying Engineering & Coding roles), followed by the live badges, platform pay/hub table, and developer feed section on every 60-minute sync.
 - Publishes a weekly GitHub Release digest of the top 15 highest-paying jobs every Monday at 09:00 UTC.
@@ -89,16 +90,20 @@ Last sync: Dec 22, 2026 05:55 UTC · 513 active jobs across 4 platforms.
 ## Repository layout
 
 ```text
-.github/workflows/sync-and-deploy.yml   Scheduled scrape, commit, build, and deploy
+.github/workflows/sync-and-deploy.yml   Scheduled scrape, Bluesky post, commit, build, deploy
+.github/workflows/bsky-post.yml         Manual Bluesky post test (force / dry-run inputs)
 .github/workflows/weekly-digest.yml     Monday top-15 release digest via gh release create
 scraper/config.py                       Platform, endpoint, feed, and affiliate configuration
-scraper/scraper.py                      Scrapers, normalization, README generator
+scraper/scraper.py                      Scrapers, normalization, newest ordering, README generator
+scraper/bsky_post.py                    Newest-jobs Bluesky poster with facets + state
 scraper/weekly_digest.py                Builds the Markdown release digest
 scraper/requirements.txt                Python dependencies
-src/data/jobs.json                      Flat JSON job store
+src/data/jobs.json                      Flat JSON job store (newest first)
+src/data/bsky_state.json                IDs already posted to Bluesky
 src/layouts/BaseLayout.astro            Shared navigation, SEO, affiliate disclosure, footer
 src/pages/index.astro                   Homepage with search, filters, and quick browse
 src/pages/feed.xml.ts                   Static RSS 2.0 feed of the latest jobs
+src/pages/j/[code].astro                Short redirect links to tracked affiliate apply URLs
 src/pages/roles/[category].astro        Role category landing pages
 src/pages/location/[region].astro       Region landing pages
 src/pages/company/[platform].astro      Company profile pages
@@ -146,6 +151,25 @@ See `scraper/config.py` for API URLs, page sizes, sample counts, and timeouts.
 - **Affiliate coverage:** every apply link, company website link, company hub visit link, README job link, and stored `source_url` carries the platform's affiliate parameters. No vanilla links to platform sites remain.
 - **Weekly digest:** `.github/workflows/weekly-digest.yml` runs every Monday at 09:00 UTC (and on manual dispatch), builds a top-15 Markdown digest with `scraper/weekly_digest.py`, and publishes or updates a GitHub Release tagged `weekly-digest-YYYY-MM-DD` using `gh release create` so watchers get notified.
 
+## Newest ordering & Bluesky auto-posting
+
+- `posted_at` is taken from the source when available (Micro1 `date_posted` / `create_datetime`, Terac `publishedAt`, Turing `createdDate`) and otherwise set on first discovery. Existing jobs keep their original `posted_at` across syncs.
+- `src/data/jobs.json`, the homepage, category/region/company pages, and keyword pages all sort newest first by `posted_at`.
+- `src/pages/j/[code].astro` generates short redirect URLs (`https://isgudtek.github.io/workboard/j/<code>/`) that land on the affiliate-tracked `apply_url`; these are the links used in Bluesky posts so every click still carries tracking.
+- `scraper/bsky_post.py` publishes up to 3 of the newest unposted jobs as a formatted Bluesky post with clickable link facets, an external card to the live board, and a "All N roles" link. It maintains `src/data/bsky_state.json` to avoid reposting the same jobs.
+- The sync workflow runs the Bluesky poster on every update (skips when there are no new jobs). Credentials live only in repository secrets `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD`.
+- Manual triggers for all automation:
+  - `.github/workflows/sync-and-deploy.yml` (`workflow_dispatch`) — full scrape, Bluesky update, commit, deploy.
+  - `.github/workflows/bsky-post.yml` (`workflow_dispatch` with `force` and `dry_run`) — test the Bluesky post any time without redeploying.
+  - `.github/workflows/weekly-digest.yml` (`workflow_dispatch`) — publish/update this week's top-15 release immediately.
+
+```bash
+# Local Bluesky preview without publishing
+BSKY_DRY_RUN=true python3 scraper/bsky_post.py
+# Publish the newest selection immediately
+BSKY_FORCE=true python3 scraper/bsky_post.py
+```
+
 ## Search features
 
 - **Shareable live search URLs:** `src/pages/index.astro` keeps the search box and platform/role/region filters in sync with `?q=...&platform=...&role=...&region=...` using `window.history.replaceState`. Opening a URL with those parameters restores the filters and renders matching jobs directly under the search box.
@@ -190,6 +214,7 @@ Rules are keyword-based and live in `scraper/scraper.py`. Jobs are deduplicated 
   "description": "Software Engineer – AI Coding Trainer. Pay: $35–$70/hr. Pay period: hourly.",
   "apply_url": "https://work.mercor.com/jobs/list_example?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
   "source_url": "https://work.mercor.com/jobs/list_example?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
+  "posted_at": "2026-12-22T06:00:00Z",
   "updated_at": "2026-12-22T06:00:00Z"
 }
 ```

@@ -8,6 +8,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_PATH = PROJECT_ROOT / "src" / "data" / "jobs.json"
+BSKY_STATE_PATH = PROJECT_ROOT / "src" / "data" / "bsky_state.json"
 
 README_PATH = PROJECT_ROOT / "README.md"
 README_MARKER_START = "<!-- JOBS:START -->"

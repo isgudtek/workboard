@@ -11,6 +11,7 @@ export interface Job {
   description?: string;
   apply_url: string;
   source_url?: string;
+  posted_at?: string;
   updated_at: string;
 }
 
@@ -423,6 +424,10 @@ export function jobsByRegion(jobs: Job[], slug: string): Job[] {
 
 export function sortJobs(jobs: Job[]): Job[] {
   return [...jobs].sort((a, b) => {
+    const postedDiff = String(b.posted_at || b.updated_at || '').localeCompare(
+      String(a.posted_at || a.updated_at || ''),
+    );
+    if (postedDiff !== 0) return postedDiff;
     const updatedDiff = String(b.updated_at || '').localeCompare(String(a.updated_at || ''));
     if (updatedDiff !== 0) return updatedDiff;
     return String(a.title || '').localeCompare(String(b.title || ''));
