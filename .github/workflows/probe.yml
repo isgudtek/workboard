@@ -1,0 +1,44 @@
+name: Probe micro1 access from runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe endpoints
+        run: |
+          probe_get() {
+            label="$1"; shift
+            echo "=== $label"
+            curl -sS -L --max-time 20 -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" -D /tmp/headers -o /tmp/body -w 'status=%{http_code} size=%{size_download} type=%{content_type}\n' "$@" || true
+            tr -d '\r' < /tmp/headers | grep -i -E '^(HTTP/|server:|via:|x-cache:|x-amz-cf|content-type:|x-powered-by:)' | head -8 || true
+            head -c 180 /tmp/body | tr '\n' ' '; echo; echo
+          }
+          probe_get "jobs sitemap" https://jobs.micro1.ai/sitemap.xml
+          probe_get "jobs sitemap direct cloudfront host header" -H "Host: jobs.micro1.ai" https://d25w0q0pa41c84.cloudfront.net/sitemap.xml
+          probe_get "jobs job page" https://jobs.micro1.ai/post/de5a5600-34ed-4d8b-bb23-730ae39b2a6c
+          probe_get "www opportunities page" https://www.micro1.ai/experts/opportunities
+          probe_get "www opportunities json" https://www.micro1.ai/experts/opportunities.json
+          probe_get "www sitemap" https://www.micro1.ai/sitemap.xml
+          probe_get "www jobs page" https://www.micro1.ai/jobs
+          probe_get "jina reader sitemap" https://r.jina.ai/https://jobs.micro1.ai/sitemap.xml
+          probe_get "allorigins sitemap" "https://api.allorigins.win/raw?url=https%3A%2F%2Fjobs.micro1.ai%2Fsitemap.xml"
+          probe_get "corsproxy sitemap" "https://corsproxy.io/?url=https%3A%2F%2Fjobs.micro1.ai%2Fsitemap.xml"
+          echo "=== prod api variants"
+          for desc in "plain" "no-origin" "browser-like"; do
+            echo "--- $desc"
+            if [ "$desc" = "plain" ]; then
+              curl -sS --max-time 20 -X POST "https://prod-api.micro1.ai/api/v1/job/portal?page=1&limit=5&keyword=" -H "Content-Type: application/json" -A "Mozilla/5.0" --data '{"action":"get_all_jobs","filters":{"type":["EXPERT"]}}' -D /tmp/headers -o /tmp/body -w 'status=%{http_code} size=%{size_download}\n' || true
+            elif [ "$desc" = "no-origin" ]; then
+              curl -sS --max-time 20 -X POST "https://prod-api.micro1.ai/api/v1/job/portal?page=1&limit=5&keyword=" -H "Content-Type: application/json" -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" --data '{"action":"get_all_jobs","filters":{"type":["EXPERT"]}}' -D /tmp/headers -o /tmp/body -w 'status=%{http_code} size=%{size_download}\n' || true
+            else
+              curl -sS --max-time 20 -X POST "https://prod-api.micro1.ai/api/v1/job/portal?page=1&limit=5&keyword=" -H "Content-Type: application/json" -H "Origin: https://www.micro1.ai" -H "Referer: https://www.micro1.ai/experts/opportunities" -H "Accept: application/json" -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" --data '{"action":"get_all_jobs","filters":{"type":["EXPERT"]}}' -D /tmp/headers -o /tmp/body -w 'status=%{http_code} size=%{size_download}\n' || true
+            fi
+            tr -d '\r' < /tmp/headers | grep -i -E '^(HTTP/|server:|via:|x-amz-cf|content-type:|x-powered-by:|x-correlation-id:)' | head -8 || true
+            head -c 160 /tmp/body | tr '\n' ' '; echo
+          done
+          echo "=== dev api"
+          curl -sS --max-time 20 -X POST "https://dev-api.micro1.ai/api/v1/job/portal?page=1&limit=5&keyword=" -H "Content-Type: application/json" -A "Mozilla/5.0" --data '{"action":"get_all_jobs","filters":{"type":["EXPERT"]}}' -D /tmp/headers -o /tmp/body -w 'status=%{http_code} size=%{size_download}\n' || true
+          head -c 160 /tmp/body | tr '\n' ' '; echo
