@@ -1,19 +1,611 @@
 [
   {
-    "id": "begun-e8dd863eaad7",
-    "title": "Web and Digital Designer",
+    "id": "begun-acfb2c193bf8",
+    "title": "Special Projects Associate (Contract, Remote, North America Time Zone: UTC-7)",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Finance & Accounting",
+    "category_slug": "finance-accounting",
+    "region": "North America",
+    "region_slug": "north-america",
+    "pay": "Pay not listed",
+    "description": "About Begun (formerly Ethos) Begun is on a mission to make human opportunity abundant with AI. We use cutting-edge AI to match experts to paid opportunities at scale, from AI model training, investment research to full-time roles. We now…",
+    "apply_url": "https://app.begun.com/opportunities/special-projects-associate-contract-remote-north-america-time-zone-utc-7?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/special-projects-associate-contract-remote-north-america-time-zone-utc-7?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-3ecf74bcf78f",
+    "title": "Special Education Specialist / IEP Consultant",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$90/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced special education specialists who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for special…",
+    "apply_url": "https://app.begun.com/opportunities/special-education-specialist-iep-consultant?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/special-education-specialist-iep-consultant?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-a427d7f656d9",
+    "title": "Senior Account Executive",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$100/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced senior account executives from top B2B and SaaS companies who can help train their latest language model on professional presentation and slide deck tasks. We're looking…",
+    "apply_url": "https://app.begun.com/opportunities/senior-account-executive?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/senior-account-executive?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-689648ee12ef",
+    "title": "Sales Engineer / Solutions Consultant",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Engineering & Coding",
+    "category_slug": "engineering-coding",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$80/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced sales engineers and solutions consultants who can help train their latest language model on professional presentation and slide deck tasks. We're looking for SEs/SCs…",
+    "apply_url": "https://app.begun.com/opportunities/sales-engineer-solutions-consultant?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/sales-engineer-solutions-consultant?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-a90c45ce70f9",
+    "title": "Sales Enablement Professional",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$100–125/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced sales enablement professionals who shape the message and structure of recurring sales decks, playbooks, briefings and guides used across several teams or markets. You'd…",
+    "apply_url": "https://app.begun.com/opportunities/expert-opportunity-sales-enablement-professional-100-125-hr?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/expert-opportunity-sales-enablement-professional-100-125-hr?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-74344a2edb3f",
+    "title": "Risk & Regulatory Advisory Consultant",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$80/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced risk and regulatory advisory professionals who can help train their latest language model on professional presentation and slide deck tasks. We're looking for risk…",
+    "apply_url": "https://app.begun.com/opportunities/risk-regulatory-advisory-consultant-expert?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/risk-regulatory-advisory-consultant-expert?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-efd0a3bc80db",
+    "title": "Real Estate / Hospitality / Events Professional",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$70/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced real estate, hospitality, and events professionals who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're…",
+    "apply_url": "https://app.begun.com/opportunities/real-estate-hospitality-events-professional?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/real-estate-hospitality-events-professional?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-505fe8336f32",
+    "title": "Public Markets Investor",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$150–175/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced buy-side analysts and portfolio managers at hedge funds and asset managers who write investment cases. You'd help train their latest language model on professional tasks…",
+    "apply_url": "https://app.begun.com/opportunities/expert-opportunity-public-markets-investor-150-175-hr?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/expert-opportunity-public-markets-investor-150-175-hr?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-0a92751788ef",
+    "title": "Program Manager / PMO Lead",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$70/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced program managers and PMO leads who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for program and…",
+    "apply_url": "https://app.begun.com/opportunities/program-manager-pmo-lead?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/program-manager-pmo-lead?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-1b35419d623b",
+    "title": "Program Manager / PMO Lead",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$70/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced program managers and PMO leaders who can help train their latest language model on professional presentation and slide deck tasks. We're looking for program managers…",
+    "apply_url": "https://app.begun.com/opportunities/program-manager-pmo-lead-expert?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/program-manager-pmo-lead-expert?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-32395f8d8afb",
+    "title": "Pricing Strategist / Revenue Economics Analyst",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Finance & Accounting",
+    "category_slug": "finance-accounting",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$90/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced pricing strategists and revenue economics analysts who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're…",
+    "apply_url": "https://app.begun.com/opportunities/pricing-strategist-revenue-economics-analyst?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/pricing-strategist-revenue-economics-analyst?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-a762c95eb361",
+    "title": "Medication Safety Clinician",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$125–150/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced medication safety clinicians who can help train their latest language model on professional tasks in their field. We're looking for medication safety clinicians with 5+…",
+    "apply_url": "https://app.begun.com/opportunities/expert-opportunity-medication-safety-clinician-125-150-hr?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/expert-opportunity-medication-safety-clinician-125-150-hr?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-142a57652e61",
+    "title": "Medical Science Liaison / Medical Affairs Professional",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Healthcare & Medical",
+    "category_slug": "healthcare-medical",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$100/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced medical affairs professionals and MSLs from pharmaceutical companies who can help train their latest language model on professional presentation and slide deck tasks…",
+    "apply_url": "https://app.begun.com/opportunities/medical-science-liaison-expert?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/medical-science-liaison-expert?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-dbf3b9e6ad68",
+    "title": "Media / Journalism / Communications Professional",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$70/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced media and communications professionals who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for…",
+    "apply_url": "https://app.begun.com/opportunities/media-journalism-communications-professional?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/media-journalism-communications-professional?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-7fd9a0fdf23e",
+    "title": "M&A Analyst",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$100/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced M&A analysts from top firms (e.g. Goldman Sachs, Morgan Stanley, JPM, Evercore, Centerview, Lazard, PJT, Moelis, Guggenheim) who can help train their latest language…",
+    "apply_url": "https://app.begun.com/opportunities/ma-analyst?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/ma-analyst?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-7618267c7a57",
+    "title": "Japanese Language & Cultural Fluency Consultant",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Asia",
+    "region_slug": "asia",
+    "pay": "$100/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced bilingual Japanese-English professionals who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for…",
+    "apply_url": "https://app.begun.com/opportunities/japanese-language-cultural-fluency-consultant?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/japanese-language-cultural-fluency-consultant?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-b23150bccfbe",
+    "title": "Investor Relations Associate",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$100/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced investor relations associates from top public companies or IR advisory firms who can help train their latest language model on professional presentation and slide deck…",
+    "apply_url": "https://app.begun.com/opportunities/investor-relations-associate?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/investor-relations-associate?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-fecaf40386b9",
+    "title": "Investment Banking VP / Director",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Finance & Accounting",
+    "category_slug": "finance-accounting",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$100/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced investment banking vice presidents and directors who can help train their latest language model on professional presentation and slide deck tasks. We're looking for VPs…",
+    "apply_url": "https://app.begun.com/opportunities/ib-vp-director?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/ib-vp-director?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-c7168d71fc93",
+    "title": "Investment Analyst / Valuation & Credit Specialist",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Finance & Accounting",
+    "category_slug": "finance-accounting",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$100/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced investment analysts who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for valuation and credit…",
+    "apply_url": "https://app.begun.com/opportunities/investment-analyst-valuation-credit-specialist?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/investment-analyst-valuation-credit-specialist?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-4890140c9997",
+    "title": "Incident Management / SRE & Reliability Lead",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Engineering & Coding",
+    "category_slug": "engineering-coding",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$80/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced site reliability engineers and incident management leads who can help train their latest language model on professional document, spreadsheet, and slide deck tasks…",
+    "apply_url": "https://app.begun.com/opportunities/incident-management-sre-reliability-lead?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/incident-management-sre-reliability-lead?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-82dbdd20d226",
+    "title": "Humanities / Arts / Culture Professional",
     "platform": "Begun",
     "platform_slug": "begun",
     "category": "Design, Creative & Media",
     "category_slug": "design-creative-media",
     "region": "Open Worldwide",
     "region_slug": "open-worldwide",
+    "pay": "$70/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced humanities and arts professionals who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for arts…",
+    "apply_url": "https://app.begun.com/opportunities/humanities-arts-culture-professional?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/humanities-arts-culture-professional?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-a6c593690fee",
+    "title": "Full Stack Engineer",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Engineering & Coding",
+    "category_slug": "engineering-coding",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$200/hr",
+    "description": "About the role Full stack engineers who ship with AI coding tools every day: join a small, paid panel on which models work best, and why. You'd share how you really work with AI: which models and coding tools you use and how much, where…",
+    "apply_url": "https://app.begun.com/opportunities/full-stack-engineer-200-hr?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/full-stack-engineer-200-hr?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-fce485fd1705",
+    "title": "Frontend Engineer",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Engineering & Coding",
+    "category_slug": "engineering-coding",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
     "pay": "$150–175/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced web and digital designers and digital art directors who can help train their latest models to design better websites. This role is for designers from established design…",
-    "apply_url": "https://app.begun.com/opportunities/expert-opportunity-web-and-digital-designer-150-175-hr?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/expert-opportunity-web-and-digital-designer-150-175-hr?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "description": "We're working with a leading foundational AI lab to find experienced frontend engineers with a strong eye for design who can help train their latest models to build better websites and apps. This role is for frontend engineers from…",
+    "apply_url": "https://app.begun.com/opportunities/expert-opportunity-frontend-engineer-150-175-hr?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/expert-opportunity-frontend-engineer-150-175-hr?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-8b212bdc1252",
+    "title": "FP&A / Corporate Finance Analyst",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Finance & Accounting",
+    "category_slug": "finance-accounting",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$100/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced FP&A and corporate finance professionals who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for…",
+    "apply_url": "https://app.begun.com/opportunities/fpa-corporate-finance-analyst?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/fpa-corporate-finance-analyst?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-779316ffa3b4",
+    "title": "Enterprise Account Executive (B2B)",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$80/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced enterprise sales executives who can help train their latest language model on professional presentation and slide deck tasks. We're looking for AEs with 5+ years selling…",
+    "apply_url": "https://app.begun.com/opportunities/enterprise-account-executive-b2b?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/enterprise-account-executive-b2b?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-0f9ab4cbcc9a",
+    "title": "Engineering / Manufacturing & Technical Ops",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Engineering & Coding",
+    "category_slug": "engineering-coding",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$90/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced engineering and manufacturing operations leaders who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're…",
+    "apply_url": "https://app.begun.com/opportunities/engineering-manufacturing-technical-ops?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/engineering-manufacturing-technical-ops?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-dda6caa4c240",
+    "title": "Educator / School Professional",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$80/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced educators who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for K-12 teaching and school…",
+    "apply_url": "https://app.begun.com/opportunities/educator-school-professional?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/educator-school-professional?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-0167d84d7a4f",
+    "title": "Document, Deck & Spreadsheet QA Specialist",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$70/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced document, spreadsheet, and deck QA specialists who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking…",
+    "apply_url": "https://app.begun.com/opportunities/document-deck-spreadsheet-qa-specialist?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/document-deck-spreadsheet-qa-specialist?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-0f0e5727d12f",
+    "title": "Creative Director / Art Director",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Design, Creative & Media",
+    "category_slug": "design-creative-media",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$80/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced creative directors and art directors who can help train their latest language model on professional presentation and slide deck tasks. We're looking for CDs and ADs with…",
+    "apply_url": "https://app.begun.com/opportunities/creative-director-art-director?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/creative-director-art-director?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-3728c0486ad0",
+    "title": "Corporate Development and M&A",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$150–175/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced corporate development and corporate M&A professionals who build deal analyses and board papers. You'd help train their latest language model on professional tasks in…",
+    "apply_url": "https://app.begun.com/opportunities/expert-opportunity-corporate-development-and-m-a-150-175-hr?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/expert-opportunity-corporate-development-and-m-a-150-175-hr?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-0b3eb7cc9f2e",
+    "title": "Corporate Development / M&A Manager",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$100/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced corporate development and in-house M&A professionals who can help train their latest language model on professional presentation and slide deck tasks. We're looking for…",
+    "apply_url": "https://app.begun.com/opportunities/corp-dev-ma-manager?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/corp-dev-ma-manager?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-1aca1df7f776",
+    "title": "Consulting Engagement Manager / Project Leader",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$100/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced engagement managers and project leaders from top strategy consulting firms who can help train their latest language model on professional presentation and slide deck…",
+    "apply_url": "https://app.begun.com/opportunities/mgmt-consultant-em-pl?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/mgmt-consultant-em-pl?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-9c615224d202",
+    "title": "Consulting Engagement Manager",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$150/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced consulting engagement managers who can help train their latest language model on professional tasks in their field. We're looking for consulting engagement managers with…",
+    "apply_url": "https://app.begun.com/opportunities/expert-opportunity-consulting-engagement-manager-150-hr?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/expert-opportunity-consulting-engagement-manager-150-hr?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-20c4b5583c9e",
+    "title": "Capital Markets Banker",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Finance & Accounting",
+    "category_slug": "finance-accounting",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$150–175/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced equity and debt capital markets bankers who build offering materials and pricing analyses. You'd help train their latest language model on professional tasks in your…",
+    "apply_url": "https://app.begun.com/opportunities/expert-opportunity-capital-markets-banker-150-175-hr?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/expert-opportunity-capital-markets-banker-150-175-hr?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-f22c1fa03e92",
+    "title": "Brand / Creative Direction & Marketing Collateral",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Design, Creative & Media",
+    "category_slug": "design-creative-media",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$80/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced brand and creative directors who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for brand and…",
+    "apply_url": "https://app.begun.com/opportunities/brand-creative-direction-marketing-collateral?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/brand-creative-direction-marketing-collateral?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-693f6c2168f7",
+    "title": "Auditor (CPA)",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Finance & Accounting",
+    "category_slug": "finance-accounting",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$80/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced auditors from top accounting firms (e.g. the Big Four) who can help train their latest language model on professional presentation and slide deck tasks. We're looking…",
+    "apply_url": "https://app.begun.com/opportunities/auditor-cpa-expert?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/auditor-cpa-expert?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-1d9363d4e00a",
+    "title": "Account Executive",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$100/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced account executives from top B2B and SaaS companies who can help train their latest language model on professional presentation and slide deck tasks. We're looking for…",
+    "apply_url": "https://app.begun.com/opportunities/account-executive?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/account-executive?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
+  },
+  {
+    "id": "begun-5d6bca1f53d2",
+    "title": "Academic Researcher / Postdoctoral Fellow",
+    "platform": "Begun",
+    "platform_slug": "begun",
+    "category": "Language & Translation",
+    "category_slug": "language-translation",
+    "region": "Open Worldwide",
+    "region_slug": "open-worldwide",
+    "pay": "$70/hr",
+    "description": "We're working with a leading foundational AI lab to find experienced active academic researchers who can help train their latest language model on professional presentation and slide deck tasks. We're looking for researchers with 3+ years…",
+    "apply_url": "https://app.begun.com/opportunities/academic-researcher-postdoc-expert?ref=4pwfp1djufvv",
+    "source_url": "https://app.begun.com/opportunities/academic-researcher-postdoc-expert?ref=4pwfp1djufvv",
+    "posted_at": "2026-12-22T07:08:09Z",
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-ebb777631173",
@@ -29,23 +621,7 @@
     "apply_url": "https://app.begun.com/opportunities/tax-professional-expert?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/tax-professional-expert?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-166a8923915c",
-    "title": "Software / AI / IT & Data Generalist",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Engineering & Coding",
-    "category_slug": "engineering-coding",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$80/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced software, AI, and data professionals who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for…",
-    "apply_url": "https://app.begun.com/opportunities/software-ai-it-data-generalist?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/software-ai-it-data-generalist?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-f10b899798cb",
@@ -61,7 +637,7 @@
     "apply_url": "https://app.begun.com/opportunities/senior-financial-analyst-fpa?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/senior-financial-analyst-fpa?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-34533806d47d",
@@ -77,39 +653,7 @@
     "apply_url": "https://app.begun.com/opportunities/sales-gtm-strategist?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/sales-gtm-strategist?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-40e3e93517d4",
-    "title": "Restructuring & Turnaround Advisor",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$100/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced restructuring and turnaround professionals who can help train their latest language model on professional presentation and slide deck tasks. We're looking for advisors…",
-    "apply_url": "https://app.begun.com/opportunities/restructuring-turnaround-advisor?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/restructuring-turnaround-advisor?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-3766135b67dc",
-    "title": "Public-Sector Procurement / RFP Response Lead",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$100/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced public-sector procurement and RFP response leads who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're…",
-    "apply_url": "https://app.begun.com/opportunities/public-sector-procurement-rfp-response-lead?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/public-sector-procurement-rfp-response-lead?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-c1261f17f51c",
@@ -125,7 +669,7 @@
     "apply_url": "https://app.begun.com/opportunities/public-health-communications-specialist?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/public-health-communications-specialist?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-8c29bc6abb0c",
@@ -141,7 +685,7 @@
     "apply_url": "https://app.begun.com/opportunities/expert-opportunity-public-affairs-professional-100-125-hr?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/expert-opportunity-public-affairs-professional-100-125-hr?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-33f58f833f0a",
@@ -157,23 +701,7 @@
     "apply_url": "https://app.begun.com/opportunities/product-marketing-manager?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/product-marketing-manager?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-6403cb4c553e",
-    "title": "Product Manager",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$80/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced product managers who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for product management…",
-    "apply_url": "https://app.begun.com/opportunities/product-manager?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/product-manager?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-8e81fb5f7d17",
@@ -189,7 +717,7 @@
     "apply_url": "https://app.begun.com/opportunities/procurement-vendor-management-lead?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/procurement-vendor-management-lead?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-1c1b65ff81a1",
@@ -205,7 +733,7 @@
     "apply_url": "https://app.begun.com/opportunities/expert-opportunity-private-equity-and-investment-professional-100-hr?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/expert-opportunity-private-equity-and-investment-professional-100-hr?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-4cddfb4dc1a2",
@@ -221,39 +749,7 @@
     "apply_url": "https://app.begun.com/opportunities/pe-associate-vp?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/pe-associate-vp?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-45e5a94fe76f",
-    "title": "Presentation Specialist / Visual Graphics Designer (Consulting)",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Design, Creative & Media",
-    "category_slug": "design-creative-media",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$70/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced presentation and visual graphics specialists who have supported top consulting or banking teams who can help train their latest language model on professional…",
-    "apply_url": "https://app.begun.com/opportunities/presentation-specialist?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/presentation-specialist?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "mercor-90b99339539f",
-    "title": "Physician Talent Network",
-    "platform": "Mercor",
-    "platform_slug": "mercor",
-    "category": "Healthcare & Medical",
-    "category_slug": "healthcare-medical",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$110–$250/hr",
-    "description": "Physician Talent Network. Pay: $110–$250/hr. Pay period: hourly.",
-    "apply_url": "https://work.mercor.com/jobs/list_AAABnJzK0z1CNefOyERAAb9m?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
-    "source_url": "https://work.mercor.com/jobs/list_AAABnJzK0z1CNefOyERAAb9m?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-4081580a60de",
@@ -269,71 +765,7 @@
     "apply_url": "https://app.begun.com/opportunities/partnerships-manager?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/partnerships-manager?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "mercor-d1d5c87deeed",
-    "title": "Medical Expert",
-    "platform": "Mercor",
-    "platform_slug": "mercor",
-    "category": "Healthcare & Medical",
-    "category_slug": "healthcare-medical",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$60–$180/hr",
-    "description": "Medical Expert. Pay: $60–$180/hr. Pay period: hourly.",
-    "apply_url": "https://work.mercor.com/jobs/list_AAABoKOPjbVqcleYq1NNjKxo?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
-    "source_url": "https://work.mercor.com/jobs/list_AAABoKOPjbVqcleYq1NNjKxo?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-84d4fbca37a6",
-    "title": "Market Access / HEOR Specialist",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$100/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced market access and health economics professionals who can help train their latest language model on professional presentation and slide deck tasks. We're looking for…",
-    "apply_url": "https://app.begun.com/opportunities/market-access-heor-specialist-expert?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/market-access-heor-specialist-expert?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-3ffb5f95d4d7",
-    "title": "Management Consultant",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$100/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced management consultants who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for strategy and…",
-    "apply_url": "https://app.begun.com/opportunities/management-consultant?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/management-consultant?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "mercor-93dc99216225",
-    "title": "Machine Learning Engineer Talent Network",
-    "platform": "Mercor",
-    "platform_slug": "mercor",
-    "category": "Engineering & Coding",
-    "category_slug": "engineering-coding",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$70–$250/hr",
-    "description": "Machine Learning Engineer Talent Network. Pay: $70–$250/hr. Pay period: hourly.",
-    "apply_url": "https://work.mercor.com/jobs/list_AAABnJzIt-SOsdwOeF5Ebarf?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
-    "source_url": "https://work.mercor.com/jobs/list_AAABnJzIt-SOsdwOeF5Ebarf?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-c976b3c94658",
@@ -349,7 +781,7 @@
     "apply_url": "https://app.begun.com/opportunities/expert-opportunity-investment-banking-professional-100-hr?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/expert-opportunity-investment-banking-professional-100-hr?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-fe56c8a38d71",
@@ -365,23 +797,7 @@
     "apply_url": "https://app.begun.com/opportunities/expert-opportunity-lifecycle-crm-marketing-manager-77-hr?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/expert-opportunity-lifecycle-crm-marketing-manager-77-hr?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "mercor-c72b2f32e280",
-    "title": "Legacy Codebase Migration Expert",
-    "platform": "Mercor",
-    "platform_slug": "mercor",
-    "category": "General Annotation",
-    "category_slug": "general-annotation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$200/hr",
-    "description": "Legacy Codebase Migration Expert. Pay: $200/hr. Pay period: hourly.",
-    "apply_url": "https://work.mercor.com/jobs/list_AAABoCl905TW9jWTfs9Oh44S?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
-    "source_url": "https://work.mercor.com/jobs/list_AAABoCl905TW9jWTfs9Oh44S?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-29e985ea9236",
@@ -397,151 +813,7 @@
     "apply_url": "https://app.begun.com/opportunities/ip-counsel-trademark-copyright-attorney?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/ip-counsel-trademark-copyright-attorney?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-5fd1a2ff8897",
-    "title": "Investor Relations Manager",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$100/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced investor relations managers from top public companies or IR advisory firms who can help train their latest language model on professional presentation and slide deck…",
-    "apply_url": "https://app.begun.com/opportunities/investor-relations-manager?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/investor-relations-manager?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-40b0b05c2816",
-    "title": "Investor & Fundraising Specialist",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$100/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced investor relations and fundraising specialists who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking…",
-    "apply_url": "https://app.begun.com/opportunities/investor-fundraising-specialist?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/investor-fundraising-specialist?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "mercor-3b6a5e072a15",
-    "title": "Infrastructure / Site Reliability Engineer (SRE)",
-    "platform": "Mercor",
-    "platform_slug": "mercor",
-    "category": "Engineering & Coding",
-    "category_slug": "engineering-coding",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$200/hr",
-    "description": "Infrastructure / Site Reliability Engineer (SRE). Pay: $200/hr. Pay period: hourly.",
-    "apply_url": "https://work.mercor.com/jobs/list_AAABoRePE1qiY1-aJqFLRrSi?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
-    "source_url": "https://work.mercor.com/jobs/list_AAABoRePE1qiY1-aJqFLRrSi?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-a275fc1da7a3",
-    "title": "Heidi Health – UK Accent Speech Study for Clinicians (£10 per approved set of recordings, ~10 min)",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "North America",
-    "region_slug": "north-america",
-    "pay": "£10",
-    "description": "Heidi Health, the clinical AI scribe used by clinicians in the UK, Australia and the US, is building speech recognition that works for every accent. To get there, Heidi needs short recordings from UK-based clinicians who speak with…",
-    "apply_url": "https://app.begun.com/opportunities/heidi-health-uk-accent-speech-study-for-clinicians-10-per-approved-recording-15-min?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/heidi-health-uk-accent-speech-study-for-clinicians-10-per-approved-recording-15-min?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "mercor-f1e576265dfb",
-    "title": "Finance Expert",
-    "platform": "Mercor",
-    "platform_slug": "mercor",
-    "category": "Finance & Accounting",
-    "category_slug": "finance-accounting",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$60–$180/hr",
-    "description": "Finance Expert. Pay: $60–$180/hr. Pay period: hourly.",
-    "apply_url": "https://work.mercor.com/jobs/list_AAABoKOQo_tcpjmZ2_xLb7qN?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
-    "source_url": "https://work.mercor.com/jobs/list_AAABoKOQo_tcpjmZ2_xLb7qN?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "mercor-0e09cfca14ed",
-    "title": "Cybersecurity Research Expert – Offensive Security & Vulnerability Research",
-    "platform": "Mercor",
-    "platform_slug": "mercor",
-    "category": "General Annotation",
-    "category_slug": "general-annotation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$200–$250/hr",
-    "description": "Cybersecurity Research Expert – Offensive Security & Vulnerability Research. Pay: $200–$250/hr. Pay period: hourly.",
-    "apply_url": "https://work.mercor.com/jobs/list_AAABn8s_5pBqtFNJEKBJyrdM?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
-    "source_url": "https://work.mercor.com/jobs/list_AAABn8s_5pBqtFNJEKBJyrdM?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-872d59ff34de",
-    "title": "Cybersecurity / IT GRC Specialist",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$90/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced cybersecurity and IT GRC specialists who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for…",
-    "apply_url": "https://app.begun.com/opportunities/cybersecurity-it-grc-specialist?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/cybersecurity-it-grc-specialist?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-2d0b2baf6b87",
-    "title": "Corporate Communications Manager",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$70/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced corporate communications professionals who can help train their latest language model on professional presentation and slide deck tasks. We're looking for comms managers…",
-    "apply_url": "https://app.begun.com/opportunities/corporate-communications-manager-expert?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/corporate-communications-manager-expert?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-6388346a3222",
-    "title": "Contracts Attorney / Legal Diligence & Redlines",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Legal",
-    "category_slug": "legal",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$100/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced contracts attorneys who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for contracts attorneys…",
-    "apply_url": "https://app.begun.com/opportunities/contracts-attorney-legal-diligence-redlines?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/contracts-attorney-legal-diligence-redlines?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-83ff08f127bc",
@@ -557,55 +829,7 @@
     "apply_url": "https://app.begun.com/opportunities/expert-opportunity-content-and-product-marketing-leader-100-125-hr?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/expert-opportunity-content-and-product-marketing-leader-100-125-hr?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-4f58d3a870bf",
-    "title": "Clinical & Biomedical Specialist / Pharma Consultant",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Healthcare & Medical",
-    "category_slug": "healthcare-medical",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$100/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced clinical and biomedical specialists who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for pharma…",
-    "apply_url": "https://app.begun.com/opportunities/clinical-biomedical-specialist-pharma-consultant?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/clinical-biomedical-specialist-pharma-consultant?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "mercor-84f0e7ce90ea",
-    "title": "Business Strategy & Decision-Making Expert",
-    "platform": "Mercor",
-    "platform_slug": "mercor",
-    "category": "General Annotation",
-    "category_slug": "general-annotation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$200/hr",
-    "description": "Business Strategy & Decision-Making Expert. Pay: $200/hr. Pay period: hourly.",
-    "apply_url": "https://work.mercor.com/jobs/list_AAABojppG4DCG0TepDZCYpVk?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
-    "source_url": "https://work.mercor.com/jobs/list_AAABojppG4DCG0TepDZCYpVk?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-7855bc775a28",
-    "title": "Business Intelligence/Data Analyst",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Engineering & Coding",
-    "category_slug": "engineering-coding",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$80/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced business intelligence analysts who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for BI and data…",
-    "apply_url": "https://app.begun.com/opportunities/business-intelligencedata-analyst?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/business-intelligencedata-analyst?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-cd0ac1e1b5da",
@@ -621,23 +845,7 @@
     "apply_url": "https://app.begun.com/opportunities/business-development-manager?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/business-development-manager?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-030de36dbe08",
-    "title": "Biologist / Environmental Scientist",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Healthcare & Medical",
-    "category_slug": "healthcare-medical",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$90/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced biologists and environmental scientists who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for…",
-    "apply_url": "https://app.begun.com/opportunities/biologist-environmental-scientist?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/biologist-environmental-scientist?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:46:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-9e807a68cf32",
@@ -653,7 +861,7 @@
     "apply_url": "https://app.begun.com/opportunities/venture-capital-associate-principal?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/venture-capital-associate-principal?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-cde31d2435b7",
@@ -669,7 +877,7 @@
     "apply_url": "https://app.begun.com/opportunities/expert-opportunity-strategy-consultant-100-hr?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/expert-opportunity-strategy-consultant-100-hr?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-3f57ce49d4b4",
@@ -685,39 +893,7 @@
     "apply_url": "https://app.begun.com/opportunities/sales-manager?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/sales-manager?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-19697c25b580",
-    "title": "Sales Enablement Manager",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$70/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced sales enablement professionals who can help train their latest language model on professional presentation and slide deck tasks. We're looking for enablement managers…",
-    "apply_url": "https://app.begun.com/opportunities/sales-enablement-manager?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/sales-enablement-manager?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-a83ac51398d7",
-    "title": "Revenue/GTM Operations Specialist",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$100/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced revenue and GTM operations specialists who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for…",
-    "apply_url": "https://app.begun.com/opportunities/revenuegtm-operations-specialist?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/revenuegtm-operations-specialist?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-c0c8c4bc3933",
@@ -733,7 +909,7 @@
     "apply_url": "https://app.begun.com/opportunities/mgmt-consultant-big4?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/mgmt-consultant-big4?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-dc317ced6732",
@@ -749,55 +925,7 @@
     "apply_url": "https://app.begun.com/opportunities/expert-opportunity-leveraged-finance-banker-150-175-hr?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/expert-opportunity-leveraged-finance-banker-150-175-hr?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-380f80b76415",
-    "title": "Freight Data Engineer",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Engineering & Coding",
-    "category_slug": "engineering-coding",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$125/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced freight and logistics data engineers who can help train their latest language model on professional tasks in their field. We're looking for freight and logistics data…",
-    "apply_url": "https://app.begun.com/opportunities/expert-opportunity-freight-data-engineer-125-hr?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/expert-opportunity-freight-data-engineer-125-hr?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-4ff0a963fc3e",
-    "title": "Executive Communications Manager / Speechwriter",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Design, Creative & Media",
-    "category_slug": "design-creative-media",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$70/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced executive communications professionals and speechwriters who can help train their latest language model on professional presentation and slide deck tasks. We're looking…",
-    "apply_url": "https://app.begun.com/opportunities/executive-communications-speechwriter-expert?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/executive-communications-speechwriter-expert?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-1a9bc174365f",
-    "title": "Developer Advocate",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Engineering & Coding",
-    "category_slug": "engineering-coding",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$200/hr",
-    "description": "About the role Developer advocates with strong opinions on AI models and coding tools: join a small, paid panel and explain your views to a leading AI company. You'd share how you really work with AI: which models and coding tools you use…",
-    "apply_url": "https://app.begun.com/opportunities/developer-advocate-200-hr?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/developer-advocate-200-hr?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-8f5015f3f06d",
@@ -813,71 +941,7 @@
     "apply_url": "https://app.begun.com/opportunities/expert-opportunity-data-scientist-100-hr?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/expert-opportunity-data-scientist-100-hr?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-78f5fedba5c5",
-    "title": "Customer/User Researcher",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Engineering & Coding",
-    "category_slug": "engineering-coding",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$70/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced customer and user researchers who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for user research…",
-    "apply_url": "https://app.begun.com/opportunities/customeruser-researcher?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/customeruser-researcher?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-0b9e51e9f030",
-    "title": "Credit and Financial Risk",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Finance & Accounting",
-    "category_slug": "finance-accounting",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$150–175/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced credit and financial risk professionals who write credit memos and risk reports. You'd help train their latest language model on professional tasks in your field…",
-    "apply_url": "https://app.begun.com/opportunities/expert-opportunity-credit-and-financial-risk-150-175-hr?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/expert-opportunity-credit-and-financial-risk-150-175-hr?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-363297ff63ab",
-    "title": "Corporate Strategy Manager",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$80/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced corporate strategy professionals at major companies who can help train their latest language model on professional presentation and slide deck tasks. We're looking for…",
-    "apply_url": "https://app.begun.com/opportunities/corporate-strategy-manager?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/corporate-strategy-manager?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-4f53d1f4c8ff",
-    "title": "Corporate Development / M&A Manager",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$100/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced corporate development and in-house M&A professionals who can help train their latest language model on professional presentation and slide deck tasks. We're looking for…",
-    "apply_url": "https://app.begun.com/opportunities/corporate-development-mna-manager?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/corporate-development-mna-manager?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-fe7346ebb341",
@@ -893,39 +957,7 @@
     "apply_url": "https://app.begun.com/opportunities/expert-opportunity-corporate-communications-and-marketing-professional-100-hr?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/expert-opportunity-corporate-communications-and-marketing-professional-100-hr?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-7b432e69ec86",
-    "title": "Brand Strategist / Brand Manager",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$70/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced brand strategists and brand managers who can help train their latest language model on professional presentation and slide deck tasks. We're looking for brand…",
-    "apply_url": "https://app.begun.com/opportunities/brand-strategist-brand-manager?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/brand-strategist-brand-manager?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-1bb5050096aa",
-    "title": "Backend Engineer",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Engineering & Coding",
-    "category_slug": "engineering-coding",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$150–175/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced backend engineers who design distributed systems and APIs and write or review design docs. You'd help train their latest language model on professional tasks in your…",
-    "apply_url": "https://app.begun.com/opportunities/expert-opportunity-software-engineer-100-hr?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/expert-opportunity-software-engineer-100-hr?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-f6a3cd9447ab",
@@ -941,7 +973,7 @@
     "apply_url": "https://app.begun.com/opportunities/agency-account-director?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/agency-account-director?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:12:49Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "mercor-740e74209694",
@@ -957,23 +989,7 @@
     "apply_url": "https://work.mercor.com/jobs/list_AAABoWoHm--lhpCWq05MdZXj?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "source_url": "https://work.mercor.com/jobs/list_AAABoWoHm--lhpCWq05MdZXj?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-a15030fd7fbe",
-    "title": "Technology Journalist / Editor",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Design, Creative & Media",
-    "category_slug": "design-creative-media",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$95/hr",
-    "description": "A leading AI lab is looking for experienced technology journalists and editors, ideally from B2B or enterprise tech publications, for a paid, fully remote expert project. The work: critique real marketing writing, such as blog posts and…",
-    "apply_url": "https://app.begun.com/opportunities/expert-opportunity-technology-journalist-editor-95-hr?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/expert-opportunity-technology-journalist-editor-95-hr?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-156769df25f4",
@@ -989,7 +1005,7 @@
     "apply_url": "https://app.begun.com/opportunities/expert-opportunity-social-media-copywriter-95-hr?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/expert-opportunity-social-media-copywriter-95-hr?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "mercor-af427cf6fec9",
@@ -1005,7 +1021,7 @@
     "apply_url": "https://work.mercor.com/jobs/list_AAABol1knbYf-WV9DVpDEq-u?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "source_url": "https://work.mercor.com/jobs/list_AAABol1knbYf-WV9DVpDEq-u?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "mercor-12afdac69c9c",
@@ -1021,7 +1037,7 @@
     "apply_url": "https://work.mercor.com/jobs/list_AAABn4KNStkBMy2K25lN2ati?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "source_url": "https://work.mercor.com/jobs/list_AAABn4KNStkBMy2K25lN2ati?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "mercor-6278277d5b93",
@@ -1037,7 +1053,7 @@
     "apply_url": "https://work.mercor.com/jobs/list_AAABoWsjEohggV1F8gdLEoVO?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "source_url": "https://work.mercor.com/jobs/list_AAABoWsjEohggV1F8gdLEoVO?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-bd05156fc199",
@@ -1053,23 +1069,7 @@
     "apply_url": "https://app.begun.com/opportunities/people-ops-recruiting-generalist?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/people-ops-recruiting-generalist?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-15df409a481a",
-    "title": "Operations Manager / Capacity & Process Improvement",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$70/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced operations managers who can help train their latest language model on professional document, spreadsheet, and slide deck tasks. We're looking for operations and process…",
-    "apply_url": "https://app.begun.com/opportunities/operations-manager-capacity-process-improvement?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/operations-manager-capacity-process-improvement?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "begun-8a8af12c3e19",
@@ -1085,7 +1085,7 @@
     "apply_url": "https://app.begun.com/opportunities/market-research-insights-manager-expert?ref=4pwfp1djufvv",
     "source_url": "https://app.begun.com/opportunities/market-research-insights-manager-expert?ref=4pwfp1djufvv",
     "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "mercor-35f8dca9d89e",
@@ -1101,7 +1101,7 @@
     "apply_url": "https://work.mercor.com/jobs/list_AAABodda7rBOuu8-efdMp5zh?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "source_url": "https://work.mercor.com/jobs/list_AAABodda7rBOuu8-efdMp5zh?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "mercor-28b18dbd2c36",
@@ -1117,7 +1117,7 @@
     "apply_url": "https://work.mercor.com/jobs/list_AAABoddbQUy7LCQO6PFLPLqP?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "source_url": "https://work.mercor.com/jobs/list_AAABoddbQUy7LCQO6PFLPLqP?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "mercor-1112f78c9c63",
@@ -1133,7 +1133,7 @@
     "apply_url": "https://work.mercor.com/jobs/list_AAABod-cr6QtycCt_RVO8K85?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "source_url": "https://work.mercor.com/jobs/list_AAABod-cr6QtycCt_RVO8K85?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "mercor-7afaf923b164",
@@ -1149,23 +1149,7 @@
     "apply_url": "https://work.mercor.com/jobs/list_AAABodda2HesKOKwf2BBqavC?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "source_url": "https://work.mercor.com/jobs/list_AAABodda2HesKOKwf2BBqavC?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-532d11699983",
-    "title": "Financial Analyst",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Finance & Accounting",
-    "category_slug": "finance-accounting",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$100/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced financial analysts from top-tier banks, PE/HF firms, or corporate finance teams who can help train their latest language model on professional presentation and slide…",
-    "apply_url": "https://app.begun.com/opportunities/financial-analyst?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/financial-analyst?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "mercor-8c1cfc381568",
@@ -1181,87 +1165,7 @@
     "apply_url": "https://work.mercor.com/jobs/list_AAABoo53suph4EJ_3Q9Lb53U?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "source_url": "https://work.mercor.com/jobs/list_AAABoo53suph4EJ_3Q9Lb53U?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-ae42c06cbd9b",
-    "title": "Expert Call: AI Model Post-Training Landscape",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "General Annotation",
-    "category_slug": "general-annotation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "Pay not listed",
-    "description": "We're looking for technical leaders who have made hands-on decisions about post-training AI models for a paid research interview of about 45 minutes. Our client is studying how companies choose post-training platforms and services. This…",
-    "apply_url": "https://app.begun.com/opportunities/expert-call-ai-model-post-training-landscape?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/expert-call-ai-model-post-training-landscape?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-aaa05b1ecede",
-    "title": "Customer Success Lead",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$100/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced customer success leads who can help train their latest language model on professional tasks in their field. We're looking for customer success leads with 5+ years in…",
-    "apply_url": "https://app.begun.com/opportunities/expert-opportunity-customer-success-lead-100-hr?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/expert-opportunity-customer-success-lead-100-hr?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-2ee44b83aa5b",
-    "title": "Commercial Due Diligence Consultant",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$150–175/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced commercial due diligence consultants who write market and deal diligence reports for investors. You'd help train their latest language model on professional tasks in…",
-    "apply_url": "https://app.begun.com/opportunities/expert-opportunity-commercial-due-diligence-consultant-150-175-hr?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/expert-opportunity-commercial-due-diligence-consultant-150-175-hr?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-ee99d7479c90",
-    "title": "Commercial Contracts Specialist",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Language & Translation",
-    "category_slug": "language-translation",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$150–175/hr",
-    "description": "We're working with a leading foundational AI lab to find experienced commercial contracts specialists who can help train their latest language model on professional tasks in their field. We're looking for commercial contracts specialists…",
-    "apply_url": "https://app.begun.com/opportunities/expert-opportunity-commercial-contracts-specialist-150-175-hr?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/expert-opportunity-commercial-contracts-specialist-150-175-hr?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
-  },
-  {
-    "id": "begun-ec4cf5a9cbb5",
-    "title": "AI-Native Software Engineer, Paid Expert Panel",
-    "platform": "Begun",
-    "platform_slug": "begun",
-    "category": "Engineering & Coding",
-    "category_slug": "engineering-coding",
-    "region": "Open Worldwide",
-    "region_slug": "open-worldwide",
-    "pay": "$200/hr",
-    "description": "About the role We're building a small, paid expert panel of software engineers who use AI models every day and have strong, well-reasoned views on which ones work best, for a leading AI company. You'd share how you really work with AI…",
-    "apply_url": "https://app.begun.com/opportunities/ai-native-software-engineer-paid-expert-panel-200-hr?ref=4pwfp1djufvv",
-    "source_url": "https://app.begun.com/opportunities/ai-native-software-engineer-paid-expert-panel-200-hr?ref=4pwfp1djufvv",
-    "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "mercor-313c6abb5fb1",
@@ -1277,7 +1181,7 @@
     "apply_url": "https://work.mercor.com/jobs/list_AAABoddartrKlmqr13pC7I-j?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "source_url": "https://work.mercor.com/jobs/list_AAABoddartrKlmqr13pC7I-j?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral",
     "posted_at": "2026-12-22T06:08:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "terac-63ae445bb9cb",
@@ -1293,7 +1197,7 @@
     "apply_url": "https://terac.com/opportunities/jp5pI3H8RlX0-vQv?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/jp5pI3H8RlX0-vQv?ref=56cf2446",
     "posted_at": "2026-12-22T00:22:13Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-91e12e834589",
@@ -1357,7 +1261,7 @@
     "apply_url": "https://terac.com/opportunities/EgBMf-ldK1B1tUWi?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/EgBMf-ldK1B1tUWi?ref=56cf2446",
     "posted_at": "2026-12-21T17:07:20Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-5e539ef1f4e3",
@@ -1565,7 +1469,7 @@
     "apply_url": "https://terac.com/opportunities/yFlYV8D8TI9KCigH?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/yFlYV8D8TI9KCigH?ref=56cf2446",
     "posted_at": "2026-12-18T20:29:08Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-d3963ec472ad",
@@ -1645,7 +1549,7 @@
     "apply_url": "https://terac.com/opportunities/uXuMVgkqj2FCuc3D?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/uXuMVgkqj2FCuc3D?ref=56cf2446",
     "posted_at": "2026-12-17T23:55:18Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-40fe3f82cbdd",
@@ -1725,7 +1629,7 @@
     "apply_url": "https://terac.com/opportunities/p9m-e3C_6yogu9Rz?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/p9m-e3C_6yogu9Rz?ref=56cf2446",
     "posted_at": "2026-12-16T15:36:34Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-9f911fe3fbb8",
@@ -1773,7 +1677,7 @@
     "apply_url": "https://terac.com/opportunities/-2gCocQlHKuj-ldd?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/-2gCocQlHKuj-ldd?ref=56cf2446",
     "posted_at": "2026-12-16T04:03:41Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "terac-826c6242da99",
@@ -1789,7 +1693,7 @@
     "apply_url": "https://terac.com/opportunities/bmQN2YcUd7bR4bfA?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/bmQN2YcUd7bR4bfA?ref=56cf2446",
     "posted_at": "2026-12-16T00:09:07Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-7b20f6336f87",
@@ -2333,7 +2237,7 @@
     "apply_url": "https://terac.com/opportunities/IKlT94RivS5EQwt-?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/IKlT94RivS5EQwt-?ref=56cf2446",
     "posted_at": "2026-12-13T23:56:36Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-a1d326c2af2e",
@@ -2429,7 +2333,7 @@
     "apply_url": "https://terac.com/opportunities/A5jzhG9N0gNARxQ6?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/A5jzhG9N0gNARxQ6?ref=56cf2446",
     "posted_at": "2026-12-12T02:45:08Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-e7710926e503",
@@ -3341,7 +3245,7 @@
     "apply_url": "https://terac.com/opportunities/3gq4mTBQHQvq718f?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/3gq4mTBQHQvq718f?ref=56cf2446",
     "posted_at": "2026-12-09T22:32:48Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-e8b95b335661",
@@ -3533,7 +3437,7 @@
     "apply_url": "https://terac.com/opportunities/vH5I13s8ECzvFB1G?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/vH5I13s8ECzvFB1G?ref=56cf2446",
     "posted_at": "2026-12-08T19:20:52Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-966ef065c47b",
@@ -3565,7 +3469,7 @@
     "apply_url": "https://terac.com/opportunities/J_Ey5ORKR_-KbSpq?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/J_Ey5ORKR_-KbSpq?ref=56cf2446",
     "posted_at": "2026-12-08T16:46:56Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-66beeb813e55",
@@ -4253,7 +4157,7 @@
     "apply_url": "https://terac.com/opportunities/qlduP6QFzFhLPZCt?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/qlduP6QFzFhLPZCt?ref=56cf2446",
     "posted_at": "2026-12-04T00:04:29Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-4802de63f3f3",
@@ -4317,7 +4221,7 @@
     "apply_url": "https://terac.com/opportunities/ZgDVmvSpkyls0geI?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/ZgDVmvSpkyls0geI?ref=56cf2446",
     "posted_at": "2026-12-03T18:31:19Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-81b108f17d95",
@@ -4541,7 +4445,7 @@
     "apply_url": "https://terac.com/opportunities/0WGZd8H5rAiYfN3J?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/0WGZd8H5rAiYfN3J?ref=56cf2446",
     "posted_at": "2026-12-02T19:17:51Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-eb9a35e37cd3",
@@ -4829,7 +4733,7 @@
     "apply_url": "https://terac.com/opportunities/ZfaKZyTHri_KOBvd?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/ZfaKZyTHri_KOBvd?ref=56cf2446",
     "posted_at": "2026-12-02T12:37:38Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-7328bf0d8b3f",
@@ -4909,7 +4813,7 @@
     "apply_url": "https://terac.com/opportunities/ronMso7Jswozo7Eh?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/ronMso7Jswozo7Eh?ref=56cf2446",
     "posted_at": "2026-12-02T12:04:04Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-fd39c9984b56",
@@ -5229,7 +5133,7 @@
     "apply_url": "https://terac.com/opportunities/YvFCdUzzNEav5SWq?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/YvFCdUzzNEav5SWq?ref=56cf2446",
     "posted_at": "2026-12-01T19:44:59Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-79ebb0615451",
@@ -5309,7 +5213,7 @@
     "apply_url": "https://terac.com/opportunities/tshSUgiBfiYKdvth?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/tshSUgiBfiYKdvth?ref=56cf2446",
     "posted_at": "2026-12-01T09:27:06Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-3e2a34f737b7",
@@ -5565,7 +5469,7 @@
     "apply_url": "https://terac.com/opportunities/rkVasv7WkFE2Ps2-?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/rkVasv7WkFE2Ps2-?ref=56cf2446",
     "posted_at": "2026-11-27T21:43:51Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "terac-5e3b97ae1d16",
@@ -5581,7 +5485,7 @@
     "apply_url": "https://terac.com/opportunities/IoWCkyr6WfGbRHhg?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/IoWCkyr6WfGbRHhg?ref=56cf2446",
     "posted_at": "2026-11-27T21:42:44Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-26aae8638d1e",
@@ -5629,7 +5533,7 @@
     "apply_url": "https://terac.com/opportunities/hq8LLiguTSnsVj3y?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/hq8LLiguTSnsVj3y?ref=56cf2446",
     "posted_at": "2026-11-26T19:46:40Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-aa7b7aa12f59",
@@ -6045,7 +5949,7 @@
     "apply_url": "https://terac.com/opportunities/IgIwGVu5iA-B2I9z?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/IgIwGVu5iA-B2I9z?ref=56cf2446",
     "posted_at": "2026-11-23T18:31:09Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-fa6340962a61",
@@ -6237,7 +6141,7 @@
     "apply_url": "https://terac.com/opportunities/YxwRLXuEAM8rsLJe?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/YxwRLXuEAM8rsLJe?ref=56cf2446",
     "posted_at": "2026-11-23T00:38:24Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "terac-da12d1121f1c",
@@ -6253,7 +6157,7 @@
     "apply_url": "https://terac.com/opportunities/itojigdnM4YjIi4x?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/itojigdnM4YjIi4x?ref=56cf2446",
     "posted_at": "2026-11-21T22:17:02Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-412ecea7d0a6",
@@ -6317,7 +6221,7 @@
     "apply_url": "https://terac.com/opportunities/rnQ7w48eO7UAGV2H?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/rnQ7w48eO7UAGV2H?ref=56cf2446",
     "posted_at": "2026-11-19T19:38:52Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "terac-e2402bd2854b",
@@ -6333,7 +6237,7 @@
     "apply_url": "https://terac.com/opportunities/vTEoi_bNuk657Z77?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/vTEoi_bNuk657Z77?ref=56cf2446",
     "posted_at": "2026-11-19T19:18:53Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-60a1276dc0d0",
@@ -6365,7 +6269,7 @@
     "apply_url": "https://terac.com/opportunities/dUM9OKskt7CbaqY2?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/dUM9OKskt7CbaqY2?ref=56cf2446",
     "posted_at": "2026-11-18T04:49:11Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "terac-f65d5201d718",
@@ -6381,7 +6285,7 @@
     "apply_url": "https://terac.com/opportunities/pF8SWu5KJg07hgaL?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/pF8SWu5KJg07hgaL?ref=56cf2446",
     "posted_at": "2026-11-18T03:58:59Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "terac-63da90cd3943",
@@ -6397,7 +6301,7 @@
     "apply_url": "https://terac.com/opportunities/lHDVRLninDhK74hg?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/lHDVRLninDhK74hg?ref=56cf2446",
     "posted_at": "2026-11-18T03:58:26Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "terac-fc4565533fe4",
@@ -6413,7 +6317,7 @@
     "apply_url": "https://terac.com/opportunities/_0ttA0w2-U_TIRVR?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/_0ttA0w2-U_TIRVR?ref=56cf2446",
     "posted_at": "2026-11-18T01:46:52Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "terac-42bb5d32b942",
@@ -6429,7 +6333,7 @@
     "apply_url": "https://terac.com/opportunities/CHAzZvGgI-nZEhnh?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/CHAzZvGgI-nZEhnh?ref=56cf2446",
     "posted_at": "2026-11-18T01:24:35Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-791317baa427",
@@ -6493,7 +6397,7 @@
     "apply_url": "https://terac.com/opportunities/zR5k_kq52ymzMOLn?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/zR5k_kq52ymzMOLn?ref=56cf2446",
     "posted_at": "2026-11-16T17:21:13Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-6c292d4f6964",
@@ -6541,7 +6445,7 @@
     "apply_url": "https://terac.com/opportunities/3ozXQ6JWPN8rcnHr?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/3ozXQ6JWPN8rcnHr?ref=56cf2446",
     "posted_at": "2026-11-16T11:03:30Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-528cc82b0d7d",
@@ -6605,7 +6509,7 @@
     "apply_url": "https://terac.com/opportunities/qk5_uy8iDxGD_s7s?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/qk5_uy8iDxGD_s7s?ref=56cf2446",
     "posted_at": "2026-11-13T18:21:31Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-a10f873c1f91",
@@ -6637,7 +6541,7 @@
     "apply_url": "https://terac.com/opportunities/S66mR-_-VrtNeurb?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/S66mR-_-VrtNeurb?ref=56cf2446",
     "posted_at": "2026-11-12T21:34:11Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-a5a49ba0b379",
@@ -6669,7 +6573,7 @@
     "apply_url": "https://terac.com/opportunities/dskNZGujXQZskkvT?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/dskNZGujXQZskkvT?ref=56cf2446",
     "posted_at": "2026-11-12T05:03:11Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "terac-8644785a7c91",
@@ -6685,7 +6589,7 @@
     "apply_url": "https://terac.com/opportunities/wLRJmcVQMtaM4uRi?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/wLRJmcVQMtaM4uRi?ref=56cf2446",
     "posted_at": "2026-11-12T04:59:59Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-66427570f476",
@@ -6765,7 +6669,7 @@
     "apply_url": "https://terac.com/opportunities/vx3mLmGlPylGTzPJ?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/vx3mLmGlPylGTzPJ?ref=56cf2446",
     "posted_at": "2026-11-11T02:13:44Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "terac-fafd4a027372",
@@ -6781,7 +6685,7 @@
     "apply_url": "https://terac.com/opportunities/U39GfmzPU65EF-AH?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/U39GfmzPU65EF-AH?ref=56cf2446",
     "posted_at": "2026-11-10T04:39:17Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-47e45f6713a2",
@@ -7437,7 +7341,7 @@
     "apply_url": "https://terac.com/opportunities/lQbGuQLm6UM9lr8_?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/lQbGuQLm6UM9lr8_?ref=56cf2446",
     "posted_at": "2026-10-24T20:06:31Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "terac-015eb2f12604",
@@ -7453,7 +7357,7 @@
     "apply_url": "https://terac.com/opportunities/v-5MjHtUqBaQfqdX?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/v-5MjHtUqBaQfqdX?ref=56cf2446",
     "posted_at": "2026-10-24T19:19:16Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-d5d689bb698e",
@@ -7757,7 +7661,7 @@
     "apply_url": "https://terac.com/opportunities/_Stz3dccOjL3NbIY?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/_Stz3dccOjL3NbIY?ref=56cf2446",
     "posted_at": "2026-10-17T04:43:26Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-0f6156e71402",
@@ -7869,7 +7773,7 @@
     "apply_url": "https://terac.com/opportunities/oIPVzzKDieMJC8Z8?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/oIPVzzKDieMJC8Z8?ref=56cf2446",
     "posted_at": "2026-10-01T22:33:25Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "terac-2d38a98eaf81",
@@ -7885,7 +7789,7 @@
     "apply_url": "https://terac.com/opportunities/2MFRHlKbmyEqddXr?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/2MFRHlKbmyEqddXr?ref=56cf2446",
     "posted_at": "2026-10-01T20:12:51Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-bc0a888ef0b5",
@@ -7917,7 +7821,7 @@
     "apply_url": "https://terac.com/opportunities/h4W-thvCRE65pcI6?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/h4W-thvCRE65pcI6?ref=56cf2446",
     "posted_at": "2026-09-30T23:59:15Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "terac-a6a4d5f912d4",
@@ -7933,7 +7837,7 @@
     "apply_url": "https://terac.com/opportunities/diHwl3pAFsiGvJSz?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/diHwl3pAFsiGvJSz?ref=56cf2446",
     "posted_at": "2026-09-27T15:21:43Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "terac-ce1cc2391d3f",
@@ -7949,7 +7853,7 @@
     "apply_url": "https://terac.com/opportunities/nT6vGYPQv2gkZsL7?ref=56cf2446",
     "source_url": "https://terac.com/opportunities/nT6vGYPQv2gkZsL7?ref=56cf2446",
     "posted_at": "2026-09-26T13:52:57Z",
-    "updated_at": "2026-12-22T06:46:18Z"
+    "updated_at": "2026-12-22T07:08:09Z"
   },
   {
     "id": "micro1-09816ecceee9",
