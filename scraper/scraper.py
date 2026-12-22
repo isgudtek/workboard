@@ -2507,10 +2507,10 @@ def build_readme_top_block(jobs: list[dict[str, Any]], web_url: str, raw_jobs_ur
         f"[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-{total}-indigo)]({safe_web}) "
         f"[![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)]({safe_web}) "
         f"[![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)]({safe_feed}) "
-        f"[![README Refresh Every 30m](https://img.shields.io/badge/README%20Refresh-Every%2030m-orange)]({safe_web})",
+        f"[![README Refresh Every 60m](https://img.shields.io/badge/README%20Refresh-Every%2060m-orange)]({safe_web})",
         "",
         "A zero-cost, fully automated job board for remote AI training, data annotation, and model evaluation roles. "
-        "README badges, job feeds, and listings refresh every 30 minutes, and every apply link uses tracked referrals at no extra cost to you.",
+        "README badges, job feeds, and listings refresh every 60 minutes, and every apply link uses tracked referrals at no extra cost to you.",
         "",
         "## Platform Pay Rates & Quick Apply",
         "",
@@ -2588,7 +2588,7 @@ def build_readme_block(jobs: list[dict[str, Any]], web_url: str) -> str:
             )
         else:
             lines.append(
-                f"{total} open {category_label} {role_word}, ranked by pay. Listings refresh automatically every 30 minutes."
+                f"{total} open {category_label} {role_word}, ranked by pay. Listings refresh automatically every 60 minutes."
             )
     else:
         lines.append(

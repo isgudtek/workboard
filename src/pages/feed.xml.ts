@@ -45,7 +45,7 @@ export const GET: APIRoute = ({ site }) => {
     <title>AIworkboard</title>
     <link>${escapeXml(boardUrl)}</link>
     <atom:link href="${escapeXml(`${boardUrl}feed.xml`)}" rel="self" type="application/rss+xml" />
-    <description>Remote AI training, data annotation, and model evaluation jobs, refreshed every 30 minutes.</description>
+    <description>Remote AI training, data annotation, and model evaluation jobs, refreshed every 60 minutes.</description>
     <language>en-us</language>
     <lastBuildDate>${lastBuild}</lastBuildDate>
 ${items}

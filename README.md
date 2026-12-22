@@ -41,9 +41,9 @@ _Apply links may be affiliate links. They cost you nothing extra and help keep t
 <!-- JOBS:END -->
 
 <!-- README:TOP:START -->
-[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-515-indigo)](https://isgudtek.github.io/workboard/) [![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)](https://isgudtek.github.io/workboard/) [![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)](https://isgudtek.github.io/workboard/feed.xml) [![README Refresh Every 30m](https://img.shields.io/badge/README%20Refresh-Every%2030m-orange)](https://isgudtek.github.io/workboard/)
+[![Active Jobs](https://img.shields.io/badge/Active%20Jobs-515-indigo)](https://isgudtek.github.io/workboard/) [![Updated Every 12h](https://img.shields.io/badge/Updated%20Every%2012h-automated-emerald)](https://isgudtek.github.io/workboard/) [![Free JSON/RSS Feed](https://img.shields.io/badge/Free%20JSON%20%26%20RSS%20Feed-blue)](https://isgudtek.github.io/workboard/feed.xml) [![README Refresh Every 60m](https://img.shields.io/badge/README%20Refresh-Every%2060m-orange)](https://isgudtek.github.io/workboard/)
 
-A zero-cost, fully automated job board for remote AI training, data annotation, and model evaluation roles. README badges, job feeds, and listings refresh every 30 minutes, and every apply link uses tracked referrals at no extra cost to you.
+A zero-cost, fully automated job board for remote AI training, data annotation, and model evaluation roles. README badges, job feeds, and listings refresh every 60 minutes, and every apply link uses tracked referrals at no extra cost to you.
 
 ## Platform Pay Rates & Quick Apply
 
@@ -82,9 +82,9 @@ Last sync: Dec 22, 2026 05:47 UTC · 515 active jobs across 4 platforms.
 - Stores all listings in `src/data/jobs.json` with no database or paid infrastructure.
 - Drops listings that have not been re-verified for 72 hours so stale jobs do not linger.
 - Builds a static Astro + Tailwind CSS site with live client-side search, shareable search URLs (`?q=&platform=&role=&region=`), the results grid directly under the search box, filtering, pagination, programmatic SEO pages for roles, locations, companies and popular search keywords, plus an RSS feed at `/feed.xml`.
-- Regenerates the README fresh job table first (Top 25 Highest-Paying Engineering & Coding roles), followed by the live badges, platform pay/hub table, and developer feed section on every 30-minute sync.
+- Regenerates the README fresh job table first (Top 25 Highest-Paying Engineering & Coding roles), followed by the live badges, platform pay/hub table, and developer feed section on every 60-minute sync.
 - Publishes a weekly GitHub Release digest of the top 15 highest-paying jobs every Monday at 09:00 UTC.
-- Runs on GitHub Actions on a `*/30 * * * *` schedule (every 30 minutes), commits refreshed data and README, and deploys `dist/` to GitHub Pages.
+- Runs on GitHub Actions on a `52 * * * *` schedule (every 60 minutes), commits refreshed data and README, and deploys `dist/` to GitHub Pages.
 
 ## Repository layout
 
@@ -142,7 +142,7 @@ See `scraper/config.py` for API URLs, page sizes, sample counts, and timeouts.
 - **JSON feed:** `src/data/jobs.json` is committed on every sync and available raw at `https://raw.githubusercontent.com/<owner>/<repo>/main/src/data/jobs.json`.
 - **RSS feed:** `src/pages/feed.xml.ts` builds `/feed.xml` with the latest 100 active jobs, and every page links it via `<link rel="alternate" type="application/rss+xml">`.
 - **README job table (first section):** regenerated between `<!-- JOBS:START -->` and `<!-- JOBS:END -->` directly below the README title, with the Top 25 highest-paying `engineering-coding` roles ranked by hourly-equivalent pay and direct tracked `[Apply →]` links.
-- **README distribution block:** regenerated between `<!-- README:TOP:START -->` and `<!-- README:TOP:END -->` right after the job table, with live shields badges (Active Jobs, Updated Every 12h, Free JSON/RSS Feed, README Refresh Every 30m), a Platform Pay Rates & Quick Apply table linking to GitHub Pages company hubs, and a Free Developer JSON & RSS Feeds section.
+- **README distribution block:** regenerated between `<!-- README:TOP:START -->` and `<!-- README:TOP:END -->` right after the job table, with live shields badges (Active Jobs, Updated Every 12h, Free JSON/RSS Feed, README Refresh Every 60m), a Platform Pay Rates & Quick Apply table linking to GitHub Pages company hubs, and a Free Developer JSON & RSS Feeds section.
 - **Affiliate coverage:** every apply link, company website link, company hub visit link, README job link, and stored `source_url` carries the platform's affiliate parameters. No vanilla links to platform sites remain.
 - **Weekly digest:** `.github/workflows/weekly-digest.yml` runs every Monday at 09:00 UTC (and on manual dispatch), builds a top-15 Markdown digest with `scraper/weekly_digest.py`, and publishes or updates a GitHub Release tagged `weekly-digest-YYYY-MM-DD` using `gh release create` so watchers get notified.
 
@@ -254,7 +254,7 @@ SITE_URL=https://yourname.github.io BASE_PATH=/your-repo npm run build
 
 1. Push this project to a GitHub repository whose default branch is `main`.
 2. In the repository settings, open **Pages** and set the source to **GitHub Actions**.
-3. Run the **Sync jobs and deploy to GitHub Pages** workflow once manually, or wait for the next 30-minute sync.
+3. Run the **Sync jobs and deploy to GitHub Pages** workflow once manually, or wait for the next hourly sync.
 4. The workflow scrapes listings, commits `src/data/jobs.json` and `README.md` when they change, builds with Node 20, and deploys `dist/` using `actions/deploy-pages@v4`.
 
 If you use a custom domain, set a repository variable or workflow environment override named `WEB_APP_URL` so the README links use the custom domain.
