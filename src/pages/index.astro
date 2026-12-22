@@ -8,6 +8,7 @@ import {
   REGIONS,
   type Job,
   countBySlug,
+  countJobsByCategory,
   formatDateTime,
   latestUpdatedAt,
   sortJobs,
@@ -16,7 +17,7 @@ import {
 
 const jobs = sortJobs(jobsData as Job[]);
 const platformCounts = countBySlug(jobs, 'platform_slug');
-const categoryCounts = countBySlug(jobs, 'category_slug');
+const categoryCounts = countJobsByCategory(jobs);
 const regionCounts = countBySlug(jobs, 'region_slug');
 const lastUpdated = latestUpdatedAt(jobs);
 const totalJobs = jobs.length;
@@ -324,7 +325,11 @@ const totalJobs = jobs.length;
 
       return cards.filter((card) => {
         if (platform && card.dataset.platform !== platform) return false;
-        if (category && card.dataset.category !== category) return false;
+        if (category === 'one-time') {
+          if (card.dataset.payType !== 'one-time') return false;
+        } else if (category && card.dataset.category !== category) {
+          return false;
+        }
         if (region && card.dataset.region !== region) return false;
         if (terms.length) {
           const haystack = (card.dataset.search || '').toLowerCase();

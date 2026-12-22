@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import JobCard from '../../components/JobCard.astro';
 import jobsData from '../../data/jobs.json';
-import { CATEGORIES, type CategoryMeta, type Job, sortJobs, withBase } from '../../utils/taxonomy';
+import { CATEGORIES, type CategoryMeta, type Job, jobsForCategory, sortJobs, withBase } from '../../utils/taxonomy';
 
 const jobs = jobsData as Job[];
 
@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { category } = Astro.props as Props;
-const categoryJobs = sortJobs(jobs.filter((job) => job.category_slug === category.slug));
+const categoryJobs = sortJobs(jobsForCategory(jobs, category.slug));
 const platformsHiring = new Set(categoryJobs.map((job) => job.platform_slug)).size;
 const relatedCategories = CATEGORIES.filter((item) => item.slug !== category.slug);
 ---

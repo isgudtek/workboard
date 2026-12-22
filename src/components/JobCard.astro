@@ -4,6 +4,7 @@ import {
   getCategory,
   getPlatform,
   getRegion,
+  isOneTimeJob,
   jobSearchText,
   withBase,
   type Job,
@@ -16,6 +17,8 @@ interface Props {
 const { job } = Astro.props;
 const platform = getPlatform(job.platform_slug);
 const category = getCategory(job.category_slug);
+const oneTimeCategory = getCategory('one-time');
+const oneTime = isOneTimeJob(job);
 const region = getRegion(job.region_slug);
 const searchText = jobSearchText(job);
 ---
@@ -24,6 +27,7 @@ const searchText = jobSearchText(job);
   data-job-card
   data-platform={job.platform_slug}
   data-category={job.category_slug}
+  data-pay-type={oneTime ? 'one-time' : ''}
   data-region={job.region_slug}
   data-search={searchText}
   class="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-900/[0.03] transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-900/[0.06]"
@@ -68,6 +72,14 @@ const searchText = jobSearchText(job);
     >
       {category.name}
     </a>
+    {oneTime && (
+      <a
+        href={withBase('/roles/one-time/')}
+        class={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset transition hover:brightness-95 ${oneTimeCategory.pillClass}`}
+      >
+        One-Time
+      </a>
+    )}
     <a
       href={withBase(`/location/${region.slug}/`)}
       class={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset transition hover:brightness-95 ${region.pillClass}`}

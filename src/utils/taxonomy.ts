@@ -38,7 +38,10 @@ export interface CategoryMeta {
   metaDescription: string;
   pillClass: string;
   softClass: string;
+  transversal?: boolean;
 }
+
+export const ONE_TIME_CATEGORY_SLUG = 'one-time';
 
 export interface RegionMeta {
   slug: string;
@@ -200,6 +203,20 @@ export const CATEGORIES: CategoryMeta[] = [
       'Find entry-level remote AI annotation jobs: rate AI responses, label data, write prompts, and evaluate search results. Flexible hourly work, no experience needed.',
     pillClass: 'bg-blue-50 text-blue-700 ring-blue-200',
     softClass: 'bg-blue-50/70 border-blue-100',
+  },
+  {
+    slug: 'one-time',
+    name: 'One-Time',
+    description:
+      'Fixed-fee AI training, expert interview, survey, and annotation projects paid one time across every role category.',
+    longDescription:
+      'One-time roles pay a single fixed fee per interview, survey, micro-project, or annotation task instead of an hourly or per-task rate. These opportunities are cross-cutting: you will find them in engineering, healthcare, finance, legal, language, design, and general annotation. They suit experts who want short commitments with quick payouts. Before applying, confirm the deliverables, estimated time, and payout terms listed in the offer.',
+    metaTitle: 'One-Time AI Training Jobs – Fixed-Fee Remote Projects',
+    metaDescription:
+      'Find remote one-time AI training, expert interview, survey, and annotation jobs with fixed-fee pay across engineering, medical, finance, legal, language, and design.',
+    pillClass: 'bg-orange-50 text-orange-700 ring-orange-200',
+    softClass: 'bg-orange-50/70 border-orange-100',
+    transversal: true,
   },
 ];
 
@@ -414,8 +431,25 @@ export function jobsByPlatform(jobs: Job[], slug: string): Job[] {
   return jobs.filter((job) => job.platform_slug === slug);
 }
 
-export function jobsByCategory(jobs: Job[], slug: string): Job[] {
+export function isOneTimeJob(job: Job): boolean {
+  return /\bone[-\s]?time\b/i.test(String(job.pay || ''));
+}
+
+export function jobsForCategory(jobs: Job[], slug: string): Job[] {
+  if (slug === ONE_TIME_CATEGORY_SLUG) {
+    return jobs.filter((job) => isOneTimeJob(job));
+  }
   return jobs.filter((job) => job.category_slug === slug);
+}
+
+export function countJobsByCategory(jobs: Job[]): Record<string, number> {
+  const counts = countBySlug(jobs, 'category_slug');
+  counts[ONE_TIME_CATEGORY_SLUG] = jobs.filter((job) => isOneTimeJob(job)).length;
+  return counts;
+}
+
+export function jobsByCategory(jobs: Job[], slug: string): Job[] {
+  return jobsForCategory(jobs, slug);
 }
 
 export function jobsByRegion(jobs: Job[], slug: string): Job[] {
@@ -488,6 +522,7 @@ export function jobSearchText(job: Job): string {
     region.name,
     job.category,
     job.region,
+    isOneTimeJob(job) ? 'one time one-time' : '',
   ]
     .join(' ')
     .toLowerCase();
@@ -516,7 +551,15 @@ function keywordTermPattern(term: string): RegExp | null {
 
 export function jobMatchesKeyword(job: Job, keyword: SearchKeyword): boolean {
   const haystack = normalizeSearchText(
-    [job.title, job.description || '', job.category, job.category_slug, job.platform, job.region].join(' '),
+    [
+      job.title,
+      job.description || '',
+      job.category,
+      job.category_slug,
+      job.platform,
+      job.region,
+      isOneTimeJob(job) ? 'one time one-time' : '',
+    ].join(' '),
   );
   const terms = [keyword.query, ...(keyword.aliases || [])];
   return terms.some((term) => {

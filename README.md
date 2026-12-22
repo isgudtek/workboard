@@ -210,6 +210,8 @@ Each listing is also assigned one region slug:
 
 Rules are keyword-based and live in `scraper/scraper.py`. Jobs are deduplicated by `(platform, title, url)`. Category detection prefers title keywords before falling back to the full description.
 
+A transversal **One-Time** category (`/roles/one-time/`) cross-lists every role whose pay explicitly has a `one-time` frequency, without changing its primary role category. It appears in the role dropdown, quick-browse counts, job cards, and job detail pages.
+
 ## Freshness rules
 
 - Micro1 rejects GitHub-hosted runner IPs on its API and sitemap. When direct access is blocked, the scraper fetches the live sitemap through the Internet Archive save/latest endpoint and reads each job page through the Google Translate proxy as a fallback.

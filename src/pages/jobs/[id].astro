@@ -7,6 +7,7 @@ import {
   getCategory,
   getPlatform,
   getRegion,
+  isOneTimeJob,
   sortJobs,
   withBase,
   type Job,
@@ -28,6 +29,8 @@ interface Props {
 const { job } = Astro.props as Props;
 const platform = getPlatform(job.platform_slug);
 const category = getCategory(job.category_slug);
+const oneTimeCategory = getCategory('one-time');
+const oneTime = isOneTimeJob(job);
 const region = getRegion(job.region_slug);
 const related = sortJobs(
   jobs.filter(
@@ -120,6 +123,14 @@ const jsonLdHtml = JSON.stringify(jobPosting).replace(/</g, '\\u003c');
             >
               {region.name}
             </a>
+            {oneTime && (
+              <a
+                href={withBase('/roles/one-time/')}
+                class={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${oneTimeCategory.pillClass}`}
+              >
+                One-Time
+              </a>
+            )}
           </div>
         </div>
 
@@ -201,6 +212,16 @@ const jsonLdHtml = JSON.stringify(jobPosting).replace(/</g, '\\u003c');
             <dt class="text-slate-500">Pay</dt>
             <dd class="text-right font-semibold text-slate-800">{job.pay}</dd>
           </div>
+          {oneTime && (
+            <div class="flex items-center justify-between gap-3">
+              <dt class="text-slate-500">Pay type</dt>
+              <dd>
+                <a href={withBase('/roles/one-time/')} class="font-semibold text-orange-700 hover:text-orange-900">
+                  One-Time
+                </a>
+              </dd>
+            </div>
+          )}
           <div class="flex items-center justify-between gap-3">
             <dt class="text-slate-500">Posted</dt>
             <dd class="font-semibold text-slate-800">{formatDate(postedIso)}</dd>
