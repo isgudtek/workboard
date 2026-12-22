@@ -1,0 +1,19 @@
+name: Probe macos labels
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-13, macos-14, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Probe
+        shell: bash
+        run: |
+          echo "OS=${{ matrix.os }}"
+          curl -sS -L --max-time 20 -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" -o /tmp/sitemap.out -w 'sitemap status=%{http_code} size=%{size_download}\n' https://jobs.micro1.ai/sitemap.xml || true
+          curl -sS --max-time 20 -X POST "https://prod-api.micro1.ai/api/v1/job/portal?page=1&limit=5&keyword=" -H "Content-Type: application/json" -A "Mozilla/5.0" --data '{"action":"get_all_jobs","filters":{"type":["EXPERT"]}}' -o /tmp/api.out -w 'api status=%{http_code} size=%{size_download}\n' || true
