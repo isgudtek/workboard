@@ -1,4 +1,4 @@
-# AI Training Jobs
+# WorkBoard
 
 <!-- JOBS:START -->
 ### Top 25 Highest-Paying Remote Engineering & Coding Jobs
