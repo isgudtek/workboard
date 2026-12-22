@@ -23,6 +23,8 @@ jobs:
           probe_get "www opportunities json" https://www.micro1.ai/experts/opportunities.json
           probe_get "www sitemap" https://www.micro1.ai/sitemap.xml
           probe_get "www jobs page" https://www.micro1.ai/jobs
+          probe_get "translate sitemap" "https://jobs-micro1-ai.translate.goog/sitemap.xml?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=en"
+          probe_get "translate job page" "https://jobs-micro1-ai.translate.goog/post/de5a5600-34ed-4d8b-bb23-730ae39b2a6c?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=en"
           probe_get "jina reader sitemap" https://r.jina.ai/https://jobs.micro1.ai/sitemap.xml
           probe_get "allorigins sitemap" "https://api.allorigins.win/raw?url=https%3A%2F%2Fjobs.micro1.ai%2Fsitemap.xml"
           probe_get "corsproxy sitemap" "https://corsproxy.io/?url=https%3A%2F%2Fjobs.micro1.ai%2Fsitemap.xml"
