@@ -47,12 +47,12 @@ A zero-cost, fully automated job board for remote AI training, data annotation, 
 
 ## Platform Pay Rates & Quick Apply
 
-| Platform | Typical pay | Open roles | Company hub |
-| --- | --- | --- | --- |
-| **Mercor** | $20–$100+/hr | 10 | [View Mercor roles →](https://isgudtek.github.io/workboard/company/mercor/) |
-| **Micro1** | $15–$80/hr | 385 | [View Micro1 roles →](https://isgudtek.github.io/workboard/company/micro1/) |
-| **Begun** | $18–$75/hr | 65 | [View Begun roles →](https://isgudtek.github.io/workboard/company/begun/) |
-| **Terac** | $20–$200/hr | 49 | [View Terac roles →](https://isgudtek.github.io/workboard/company/terac/) |
+| Platform | Typical pay | Open roles | Company hub | Quick apply |
+| --- | --- | --- | --- | --- |
+| **Mercor** | $20–$100+/hr | 10 | [View Mercor roles →](https://isgudtek.github.io/workboard/company/mercor/) | [Apply on Mercor →](https://mercor.com/?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
+| **Micro1** | $15–$80/hr | 385 | [View Micro1 roles →](https://isgudtek.github.io/workboard/company/micro1/) | [Apply on Micro1 →](https://micro1.ai/?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral) |
+| **Begun** | $18–$75/hr | 65 | [View Begun roles →](https://isgudtek.github.io/workboard/company/begun/) | [Apply on Begun →](https://app.begun.com/refer/4pwfp1djufvv) |
+| **Terac** | $20–$200/hr | 49 | [View Terac roles →](https://isgudtek.github.io/workboard/company/terac/) | [Apply on Terac →](https://terac.com/refer/56cf2446) |
 
 ## Free Developer JSON & RSS Feeds
 
@@ -82,6 +82,7 @@ Last sync: Dec 22, 2026 06:12 UTC · 509 active jobs across 4 platforms.
 - Stores all listings in `src/data/jobs.json` with no database or paid infrastructure, ordered **newest first** using a preserved `posted_at` timestamp.
 - Drops listings that have not been re-verified for 72 hours so stale jobs do not linger.
 - Publishes the newest jobs to Bluesky at every update (when new listings exist) with clickable short links on the site (`/j/<code>/`) that redirect to the tracked affiliate apply URL.
+- Follows up to 25 new relevant AI-work experts on Bluesky per 60-minute run (configurable, skips already-followed/noise accounts, and saves progress in `src/data/bsky_follow_state.json`).
 - Builds a static Astro + Tailwind CSS site with live client-side search, shareable search URLs (`?q=&platform=&role=&region=`), the results grid directly under the search box, filtering, pagination, programmatic SEO pages for roles, locations, companies and popular search keywords, plus an RSS feed at `/feed.xml`.
 - Regenerates the README fresh job table first (Top 25 Highest-Paying Engineering & Coding roles), followed by the live badges, platform pay/hub table, and developer feed section on every 60-minute sync.
 - Publishes a weekly GitHub Release digest of the top 15 highest-paying jobs every Monday at 09:00 UTC.
@@ -92,14 +93,17 @@ Last sync: Dec 22, 2026 06:12 UTC · 509 active jobs across 4 platforms.
 ```text
 .github/workflows/sync-and-deploy.yml   Scheduled scrape, Bluesky post, commit, build, deploy
 .github/workflows/bsky-post.yml         Manual Bluesky post test (force / dry-run inputs)
+.github/workflows/bsky-follow.yml       Manual Bluesky follow test (count / dry-run inputs)
 .github/workflows/weekly-digest.yml     Monday top-15 release digest via gh release create
 scraper/config.py                       Platform, endpoint, feed, and affiliate configuration
 scraper/scraper.py                      Scrapers, normalization, newest ordering, README generator
 scraper/bsky_post.py                    Newest-jobs Bluesky poster with facets + state
+scraper/bsky_follow.py                  Scores and follows relevant Bluesky experts
 scraper/weekly_digest.py                Builds the Markdown release digest
 scraper/requirements.txt                Python dependencies
 src/data/jobs.json                      Flat JSON job store (newest first)
 src/data/bsky_state.json                IDs already posted to Bluesky
+src/data/bsky_follow_state.json         Bluesky follow progress and attempted DIDs
 src/layouts/BaseLayout.astro            Shared navigation, SEO, affiliate disclosure, footer
 src/pages/index.astro                   Homepage with search, filters, and quick browse
 src/pages/feed.xml.ts                   Static RSS 2.0 feed of the latest jobs
@@ -147,7 +151,7 @@ See `scraper/config.py` for API URLs, page sizes, sample counts, and timeouts.
 - **JSON feed:** `src/data/jobs.json` is committed on every sync and available raw at `https://raw.githubusercontent.com/<owner>/<repo>/main/src/data/jobs.json`.
 - **RSS feed:** `src/pages/feed.xml.ts` builds `/feed.xml` with the latest 100 active jobs, and every page links it via `<link rel="alternate" type="application/rss+xml">`.
 - **README job table (first section):** regenerated between `<!-- JOBS:START -->` and `<!-- JOBS:END -->` directly below the README title, with the Top 25 highest-paying `engineering-coding` roles ranked by hourly-equivalent pay and direct tracked `[Apply →]` links.
-- **README distribution block:** regenerated between `<!-- README:TOP:START -->` and `<!-- README:TOP:END -->` right after the job table, with live shields badges (Active Jobs, Updated Every 12h, Free JSON/RSS Feed, README Refresh Every 60m), a Platform Pay Rates & Quick Apply table linking to GitHub Pages company hubs, and a Free Developer JSON & RSS Feeds section.
+- **README distribution block:** regenerated between `<!-- README:TOP:START -->` and `<!-- README:TOP:END -->` right after the job table, with live shields badges (Active Jobs, Updated Every 12h, Free JSON/RSS Feed, README Refresh Every 60m), a Platform Pay Rates & Quick Apply table linking to GitHub Pages company hubs with direct tracked quick-apply links, and a Free Developer JSON & RSS Feeds section.
 - **Affiliate coverage:** every apply link, company website link, company hub visit link, README job link, and stored `source_url` carries the platform's affiliate parameters. No vanilla links to platform sites remain.
 - **Weekly digest:** `.github/workflows/weekly-digest.yml` runs every Monday at 09:00 UTC (and on manual dispatch), builds a top-15 Markdown digest with `scraper/weekly_digest.py`, and publishes or updates a GitHub Release tagged `weekly-digest-YYYY-MM-DD` using `gh release create` so watchers get notified.
 
@@ -157,11 +161,14 @@ See `scraper/config.py` for API URLs, page sizes, sample counts, and timeouts.
 - `src/data/jobs.json`, the homepage, category/region/company pages, and keyword pages all sort newest first by `posted_at`.
 - `src/pages/j/[code].astro` generates short redirect URLs (`https://isgudtek.github.io/workboard/j/<code>/`) that land on the affiliate-tracked `apply_url`; these are the links used in Bluesky posts so every click still carries tracking.
 - `scraper/bsky_post.py` publishes up to 3 of the newest unposted jobs as a formatted Bluesky post with clickable link facets, an external card to the live board, and a "All N roles" link. It maintains `src/data/bsky_state.json` to avoid reposting the same jobs.
-- The sync workflow runs the Bluesky poster on every update (skips when there are no new jobs). Credentials live only in repository secrets `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD`.
+- The sync workflow runs the Bluesky poster on every update (skips when there are no new jobs), then follows up to 25 new experts (`BSKY_FOLLOW_COUNT`, default 25) after each data publish. Credentials live only in repository secrets `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD`.
+- The follow routine searches targeted AI-work queries, filters out companies/journalists/anti-AI/generic accounts, requires relevant bio signals + activity, scores candidates, and skips accounts already followed via the API or previous attempts. It saves progress in `src/data/bsky_follow_state.json` and sleeps between follow writes.
 - Manual triggers for all automation:
-  - `.github/workflows/sync-and-deploy.yml` (`workflow_dispatch`) — full scrape, Bluesky update, commit, deploy.
+  - `.github/workflows/sync-and-deploy.yml` (`workflow_dispatch` with `bsky_follow_count` and `bsky_follow_dry_run` inputs) — full scrape, Bluesky post + follow, commit, deploy.
   - `.github/workflows/bsky-post.yml` (`workflow_dispatch` with `force` and `dry_run`) — test the Bluesky post any time without redeploying.
+  - `.github/workflows/bsky-follow.yml` (`workflow_dispatch` with `count` and `dry_run`) — preview or run the follow shortlist any time.
   - `.github/workflows/weekly-digest.yml` (`workflow_dispatch`) — publish/update this week's top-15 release immediately.
+  - The 60-minute cadence is configured in `.github/workflows/sync-and-deploy.yml` (`cron: '52 * * * *'`).
 
 ```bash
 # Local Bluesky preview without publishing

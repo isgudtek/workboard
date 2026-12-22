@@ -79,10 +79,13 @@ const platformCounts = countBySlug(jobs, 'platform_slug');
                 <span aria-hidden="true">→</span>
               </a>
               <a
-                href="#open-roles"
-                class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700"
+                href={platform.website}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700"
               >
-                View open roles
+                View open roles on {platform.name}
+                <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>

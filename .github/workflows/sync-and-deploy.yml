@@ -7,6 +7,15 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      bsky_follow_count:
+        description: 'Number of new experts to follow this run'
+        type: string
+        default: '25'
+      bsky_follow_dry_run:
+        description: 'Preview the follow shortlist without following'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -46,19 +55,11 @@ jobs:
       - name: Scrape and normalize jobs
         run: python scraper/scraper.py
 
-      - name: Post newest jobs to Bluesky
-        continue-on-error: true
-        env:
-          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
-          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
-        run: python scraper/bsky_post.py
-
       - name: Commit updated jobs.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/jobs.json README.md
-          if [ -f src/data/bsky_state.json ]; then git add src/data/bsky_state.json; fi
           if git diff --cached --quiet; then
             echo "No job listing changes to commit."
             exit 0
@@ -74,6 +75,50 @@ jobs:
             sleep 5
           done
           echo "Failed to push updated job files after retries" >&2
+          exit 1
+
+      - name: Post newest jobs to Bluesky
+        continue-on-error: true
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: python scraper/bsky_post.py
+
+      - name: Follow relevant experts on Bluesky
+        continue-on-error: true
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          BSKY_FOLLOW_COUNT: ${{ inputs.bsky_follow_count || '25' }}
+          BSKY_FOLLOW_DRY_RUN: ${{ inputs.bsky_follow_dry_run || 'false' }}
+        run: python scraper/bsky_follow.py
+
+      - name: Commit Bluesky state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          STATE_FILES=""
+          for file in src/data/bsky_state.json src/data/bsky_follow_state.json; do
+            if [ -f "$file" ]; then
+              git add "$file"
+              STATE_FILES="$STATE_FILES $file"
+            fi
+          done
+          if git diff --cached --quiet; then
+            echo "No Bluesky state changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update Bluesky state [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "Pushed Bluesky state:$STATE_FILES"
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed; retrying..."
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "Failed to push Bluesky state after retries" >&2
           exit 1
 
   deploy:

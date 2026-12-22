@@ -49,6 +49,7 @@ try:
         PLAYWRIGHT_EXECUTABLE_PATH,
         RAW_JOBS_URL_FALLBACK,
         README_PLATFORM_RATES,
+        README_PLATFORM_TRACKED_URLS,
         README_TOP_MARKER_END,
         README_TOP_MARKER_START,
         README_CATEGORY_NAME,
@@ -94,6 +95,7 @@ except ImportError:  # pragma: no cover - allows `python -m scraper.scraper`
         PLAYWRIGHT_EXECUTABLE_PATH,
         RAW_JOBS_URL_FALLBACK,
         README_PLATFORM_RATES,
+        README_PLATFORM_TRACKED_URLS,
         README_TOP_MARKER_END,
         README_TOP_MARKER_START,
         README_CATEGORY_NAME,
@@ -2559,15 +2561,19 @@ def build_readme_top_block(jobs: list[dict[str, Any]], web_url: str, raw_jobs_ur
         "",
         "## Platform Pay Rates & Quick Apply",
         "",
-        "| Platform | Typical pay | Open roles | Company hub |",
-        "| --- | --- | --- | --- |",
+        "| Platform | Typical pay | Open roles | Company hub | Quick apply |",
+        "| --- | --- | --- | --- | --- |",
     ]
     for key in active_platforms:
         platform = PLATFORMS[key]
         name = markdown_escape_text(platform["name"])
         rate = markdown_escape_text(README_PLATFORM_RATES.get(key, "Varies by role"))
         hub = markdown_url(f"{web_url}company/{platform['slug']}/")
-        lines.append(f"| **{name}** | {rate} | {counts.get(key, 0)} | [View {name} roles →]({hub}) |")
+        tracked_url = markdown_url(README_PLATFORM_TRACKED_URLS.get(key, platform.get("homepage", "")))
+        lines.append(
+            f"| **{name}** | {rate} | {counts.get(key, 0)} | [View {name} roles →]({hub}) | "
+            f"[Apply on {name} →]({tracked_url}) |"
+        )
 
     lines.extend(
         [
