@@ -11,15 +11,18 @@ Search every open role and filter by platform, role category, and region on GitH
 
 | Role | Platform | Pay | Apply |
 | --- | --- | --- | --- |
+| [Infrastructure / Site Reliability Engineer (SRE)](https://work.mercor.com/jobs/list_AAABoRePE1qiY1-aJqFLRrSi?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $200/hr | [Apply →](https://work.mercor.com/jobs/list_AAABoRePE1qiY1-aJqFLRrSi?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
 | [Insurance Agency Software Survey – 10 Minutes, Paid](https://work.mercor.com/jobs/list_AAABod-cr6QtycCt_RVO8K85?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $69–$118/hr | [Apply →](https://work.mercor.com/jobs/list_AAABod-cr6QtycCt_RVO8K85?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
-| [AI Engineer](https://app.begun.com/refer/4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/refer/4pwfp1djufvv) |
-| [Analytics Leader](https://app.begun.com/refer/4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/refer/4pwfp1djufvv) |
+| [Machine Learning Engineer Talent Network](https://work.mercor.com/jobs/list_AAABnJzIt-SOsdwOeF5Ebarf?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) | Mercor | $70–$250/hr | [Apply →](https://work.mercor.com/jobs/list_AAABnJzIt-SOsdwOeF5Ebarf?referralCode=6c8d92ea-ea9e-c6d8-55e4-50b9d979aec4&utm_campaign=platform&utm_medium=info_modal&utm_source=referral) |
 | [Applied Scientist](https://app.begun.com/refer/4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/refer/4pwfp1djufvv) |
-| [B2B Product Marketing Manager](https://app.begun.com/refer/4pwfp1djufvv) | Begun | $115/hr | [Apply →](https://app.begun.com/refer/4pwfp1djufvv) |
-| [Backend Engineer](https://app.begun.com/refer/4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/refer/4pwfp1djufvv) |
+| [Customer/User Researcher](https://app.begun.com/refer/4pwfp1djufvv) | Begun | $70/hr | [Apply →](https://app.begun.com/refer/4pwfp1djufvv) |
+| [Data Scientist](https://app.begun.com/refer/4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/refer/4pwfp1djufvv) |
 | [Developer Advocate](https://app.begun.com/refer/4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/refer/4pwfp1djufvv) |
 | [Engineering / Manufacturing & Technical Ops](https://app.begun.com/refer/4pwfp1djufvv) | Begun | $90/hr | [Apply →](https://app.begun.com/refer/4pwfp1djufvv) |
-| [Full Stack Engineer](https://app.begun.com/refer/4pwfp1djufvv) | Begun | $200/hr | [Apply →](https://app.begun.com/refer/4pwfp1djufvv) |
+| [Freight Data Engineer](https://app.begun.com/refer/4pwfp1djufvv) | Begun | $125/hr | [Apply →](https://app.begun.com/refer/4pwfp1djufvv) |
+| [Machine Learning Engineer](https://app.begun.com/refer/4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/refer/4pwfp1djufvv) |
+| [Platform and Infrastructure Engineer](https://app.begun.com/refer/4pwfp1djufvv) | Begun | $150–175/hr | [Apply →](https://app.begun.com/refer/4pwfp1djufvv) |
+| [Sales Engineer / Solutions Consultant](https://app.begun.com/refer/4pwfp1djufvv) | Begun | $80/hr | [Apply →](https://app.begun.com/refer/4pwfp1djufvv) |
 | [Software / AI / IT & Data Generalist](https://app.begun.com/refer/4pwfp1djufvv) | Begun | $80/hr | [Apply →](https://app.begun.com/refer/4pwfp1djufvv) |
 | [Agentic Life Science Expert](https://work.turing.com/r/EFXGo4N5hT) | Turing | $280/task | [Apply →](https://work.turing.com/r/EFXGo4N5hT) |
 | [Agentic Life Sciences Expert](https://work.turing.com/r/EFXGo4N5hT) | Turing | $80/task | [Apply →](https://work.turing.com/r/EFXGo4N5hT) |
@@ -33,11 +36,8 @@ Search every open role and filter by platform, role category, and region on GitH
 | [Broadcast & AV Technician](https://work.turing.com/r/EFXGo4N5hT) | Turing | $80/hr | [Apply →](https://work.turing.com/r/EFXGo4N5hT) |
 | [C/C++ Developer – AI Training & Code Evaluation](https://work.turing.com/r/EFXGo4N5hT) | Turing | $502/hr | [Apply →](https://work.turing.com/r/EFXGo4N5hT) |
 | [CAD & Simulation Engineer (Aerospace / Mechanical / Electrical)](https://work.turing.com/r/EFXGo4N5hT) | Turing | $19.14/hr | [Apply →](https://work.turing.com/r/EFXGo4N5hT) |
-| [CAD & Simulation Engineer (Aerospace / Mechanical / Electrical)](https://work.turing.com/r/EFXGo4N5hT) | Turing | $19/hr | [Apply →](https://work.turing.com/r/EFXGo4N5hT) |
-| [Capital Markets Expert](https://work.turing.com/r/EFXGo4N5hT) | Turing | $72.50/hr | [Apply →](https://work.turing.com/r/EFXGo4N5hT) |
-| [Content Analyst](https://work.turing.com/r/EFXGo4N5hT) | Turing | $5/hr | [Apply →](https://work.turing.com/r/EFXGo4N5hT) |
 
-Showing the 25 most recently updated of 214 open engineering & coding roles. [See all 214 roles →](https://isgudtek.github.io/workboard/#jobs)
+Showing the 25 most recently updated of 217 open engineering & coding roles. [See all 217 roles →](https://isgudtek.github.io/workboard/#jobs)
 
 _Apply links may be affiliate links. They cost you nothing extra and help keep this board free._
 <!-- JOBS:END -->
