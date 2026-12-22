@@ -1379,6 +1379,52 @@ def mercor_item_to_raw(item: Any) -> dict[str, str] | None:
         "url": f"https://work.mercor.com/jobs/{listing_id}",
         "pay": pay,
         "description": description,
+        "posted_at": item.get("postedAt") or item.get("createdAt") or "",
+    }
+
+
+def mercor_explore_to_raw(item: Any) -> dict[str, str] | None:
+    if not isinstance(item, dict):
+        return None
+    if item.get("deletedAt") or item.get("isPrivate") is True or item.get("disableApplications") is True:
+        return None
+    status = normalize_text(item.get("status")).lower()
+    if status and status not in ("active", "open", "published"):
+        return None
+    title = clean_title(item.get("title"))
+    listing_id = normalize_text(item.get("listingId") or item.get("id"))
+    if not title or not re.fullmatch(r"list_[A-Za-z0-9_-]+", listing_id):
+        return None
+    pay = format_range_pay(
+        item.get("rateMin"),
+        item.get("rateMax"),
+        suffix_for_frequency(item.get("payRateFrequency")),
+    )
+    if not pay:
+        pay = extract_pay(item.get("title"))
+    description = normalize_text(item.get("description") or "")[:1400]
+    location_parts: list[str] = []
+    for key in ("location", "workArrangement", "locationType"):
+        value = normalize_text(item.get(key))
+        if value:
+            location_parts.append(value)
+    eligible = item.get("eligibleLocation") or item.get("eligibleResidenceLocation")
+    if isinstance(eligible, list):
+        values = [str(value).strip() for value in eligible if str(value).strip()]
+        if len(values) >= 20:
+            location_parts.append("Worldwide")
+        else:
+            location_parts.extend(values)
+    elif isinstance(eligible, str) and eligible.strip():
+        location_parts.append(eligible.strip())
+    location = normalize_text(" ".join(location_parts))[:300]
+    return {
+        "title": title,
+        "url": f"https://work.mercor.com/jobs/{listing_id}",
+        "pay": pay,
+        "description": description,
+        "location": location,
+        "posted_at": item.get("postedAt") or item.get("createdAt") or "",
     }
 
 
@@ -1407,55 +1453,137 @@ def mercor_jobs_from_payloads(payloads: list[Any]) -> list[dict[str, str]]:
     return raw
 
 
+def mercor_explore_parse(listings: list[Any]) -> list[dict[str, str]]:
+    raw: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for item in listings:
+        converted = mercor_explore_to_raw(item)
+        if converted and converted["url"] not in seen:
+            seen.add(converted["url"])
+            raw.append(converted)
+    return raw
+
+
+def mercor_homepage_fallback(page: Any) -> list[dict[str, str]]:
+    if not navigate(page, "https://www.mercor.com/", wait_ms=4000):
+        return []
+    try:
+        page.wait_for_selector("#__NEXT_DATA__", state="attached", timeout=8000)
+    except Exception:
+        pass
+    next_data = page.evaluate(
+        """() => {
+            const el = document.getElementById('__NEXT_DATA__');
+            if (!el || !el.textContent) return null;
+            try { return JSON.parse(el.textContent); } catch (e) { return null; }
+        }"""
+    )
+    build_id = next_data.get("buildId") if isinstance(next_data, dict) else None
+    payloads: list[Any] = []
+    if isinstance(next_data, dict):
+        payloads.append(next_data)
+    if isinstance(build_id, str) and build_id:
+        for route in ("experts", "index"):
+            data = page.evaluate(
+                """async ({ buildId, route }) => {
+                    try {
+                        const res = await fetch('/_next/data/' + buildId + '/' + route + '.json', {
+                            headers: { accept: 'application/json' }
+                        });
+                        if (!res.ok) return null;
+                        return await res.json();
+                    } catch (e) {
+                        return null;
+                    }
+                }""",
+                {"buildId": build_id, "route": route},
+            )
+            if isinstance(data, dict):
+                payloads.append(data)
+    return mercor_jobs_from_payloads(payloads)
+
+
 def scrape_mercor(context: Any) -> list[dict[str, str]]:
     raw: list[dict[str, str]] = []
+    listings: list[Any] = []
+    captured: list[list[Any]] = []
     page = new_page(context)
+
+    def on_response(response: Any) -> None:
+        try:
+            if "listings-explore-page" not in response.url or response.status != 200:
+                return
+            payload = response.json()
+            items = payload.get("listings") if isinstance(payload, dict) else None
+            if isinstance(items, list) and items:
+                captured.append(items)
+        except Exception:
+            return
+
+    page.on("response", on_response)
     try:
-        if navigate(page, "https://www.mercor.com/", wait_ms=4000):
-            try:
-                page.wait_for_selector("#__NEXT_DATA__", state="attached", timeout=8000)
-            except Exception:
-                pass
-            next_data = page.evaluate(
-                """() => {
-                    const el = document.getElementById('__NEXT_DATA__');
-                    if (!el || !el.textContent) return null;
-                    try { return JSON.parse(el.textContent); } catch (e) { return null; }
-                }"""
-            )
-            build_id = next_data.get("buildId") if isinstance(next_data, dict) else None
-            payloads: list[Any] = []
-            if isinstance(next_data, dict):
-                payloads.append(next_data)
-            if isinstance(build_id, str) and build_id:
-                for route in ("experts", "index"):
-                    data = page.evaluate(
-                        """async ({ buildId, route }) => {
-                            try {
-                                const res = await fetch('/_next/data/' + buildId + '/' + route + '.json', {
-                                    headers: { accept: 'application/json' }
-                                });
-                                if (!res.ok) return null;
-                                return await res.json();
-                            } catch (e) {
-                                return null;
-                            }
-                        }""",
-                        {"buildId": build_id, "route": route},
-                    )
-                    if isinstance(data, dict):
-                        payloads.append(data)
-            raw = mercor_jobs_from_payloads(payloads)
-            LOGGER.info("Mercor: parsed %d jobs from Next.js data payloads", len(raw))
-            if len(raw) < 5:
-                auto_scroll(page, MAX_SCROLL_STEPS)
-                dom_raw = collect_dom_links(
-                    page,
-                    host_pattern=r"(?:^|\.)mercor\.com$",
-                    path_pattern=r"^/jobs/list_[A-Za-z0-9_-]+",
+        if navigate(page, "https://work.mercor.com/explore", wait_ms=4000):
+            for _ in range(14):
+                if captured:
+                    break
+                page.wait_for_timeout(500)
+            if not captured:
+                fetched = page.evaluate(
+                    """async () => {
+                        try {
+                            const res = await fetch('https://aws.api.mercor.com/work/listings-explore-page', {
+                                headers: { accept: 'application/json', 'x-requested-with': 'XMLHttpRequest' }
+                            });
+                            if (!res.ok) return null;
+                            return await res.json();
+                        } catch (e) {
+                            return null;
+                        }
+                    }"""
                 )
-                if dom_raw:
-                    raw.extend(dom_raw)
+                items = fetched.get("listings") if isinstance(fetched, dict) else None
+                if isinstance(items, list) and items:
+                    captured.append(items)
+            if captured:
+                listings = max(captured, key=len)
+                raw = mercor_explore_parse(listings)
+                LOGGER.info(
+                    "Mercor: explore API returned %d listings, parsed %d jobs",
+                    len(listings),
+                    len(raw),
+                )
+
+        homepage_raw: list[dict[str, str]] = []
+        if len(raw) < 5:
+            homepage_raw = mercor_homepage_fallback(page)
+            LOGGER.info("Mercor: homepage fallback parsed %d jobs", len(homepage_raw))
+            if navigate(page, "https://work.mercor.com/explore", wait_ms=4500):
+                for _ in range(12):
+                    latest_len = max((len(items) for items in captured), default=0)
+                    if latest_len > len(listings):
+                        break
+                    page.wait_for_timeout(500)
+                latest = max(captured, key=len) if captured else []
+                if len(latest) > len(listings):
+                    listings = latest
+                    raw = mercor_explore_parse(listings)
+                    LOGGER.info(
+                        "Mercor: explore API retry returned %d listings, parsed %d jobs",
+                        len(listings),
+                        len(raw),
+                    )
+            if len(raw) < 5 and homepage_raw:
+                raw.extend(homepage_raw)
+
+        if len(raw) < 5:
+            auto_scroll(page, MAX_SCROLL_STEPS)
+            dom_raw = collect_dom_links(
+                page,
+                host_pattern=r"(?:^|\.)mercor\.com$",
+                path_pattern=r"^/jobs/list_[A-Za-z0-9_-]+",
+            )
+            if dom_raw:
+                raw.extend(dom_raw)
     finally:
         page.close()
     return raw
