@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import json
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -45,13 +47,19 @@ def main() -> int:
         headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": USER_AGENT},
         method="POST",
     )
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            print(f"IndexNow ping: HTTP {response.status} ({len(urls)} URLs)", flush=True)
-            return 0 if response.status < 400 else 1
-    except Exception as exc:
-        print(f"IndexNow ping failed: {exc}", flush=True)
-        return 1
+    for attempt in range(1, 4):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                print(f"IndexNow ping: HTTP {response.status} ({len(urls)} URLs)", flush=True)
+                return 0 if response.status < 400 else 1
+        except urllib.error.HTTPError as exc:
+            body = exc.read()[:300].decode("utf-8", errors="replace")
+            print(f"IndexNow ping attempt {attempt} failed: HTTP {exc.code} {body}", flush=True)
+        except Exception as exc:
+            print(f"IndexNow ping attempt {attempt} failed: {exc}", flush=True)
+        if attempt < 3:
+            time.sleep(8)
+    return 1
 
 
 if __name__ == "__main__":
