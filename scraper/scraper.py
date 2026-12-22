@@ -782,6 +782,21 @@ def extract_pay(text: Any) -> str:
     return ""
 
 
+def extract_pay_from_description(text: Any) -> str:
+    """Extract pay only from explicit compensation lines, not marketing figures."""
+    if not text:
+        return ""
+    for match in re.finditer(
+        r"(?:compensation|salary|hourly rate|pay rate|pay)\s*[:\-–—]\s*([^.\n]{0,120})",
+        str(text),
+        re.IGNORECASE,
+    ):
+        pay = extract_pay(match.group(0))
+        if pay:
+            return pay
+    return ""
+
+
 def keyword_in_text(text: str, keyword: str, allow_suffix: bool) -> bool:
     suffix = r"(?:s|es|ing|ed)?" if allow_suffix else ""
     pattern = r"\b" + re.escape(keyword) + suffix + r"\b"
@@ -1771,7 +1786,7 @@ def begun_items_to_raw(items: Any) -> list[dict[str, str]]:
         pay = (
             extract_pay(item.get("public_subtitle"))
             or extract_pay(item.get("title"))
-            or extract_pay(description)
+            or extract_pay_from_description(description)
         )
         raw.append(
             {
@@ -2206,7 +2221,7 @@ def build_job(platform_key: str, raw: dict[str, Any], now: str) -> tuple[dict[st
 
     category_slug = detect_category_for_job(title, text_for_tags)
     region_slug = detect_region(text_for_tags)
-    pay = normalize_pay(raw.get("pay")) or extract_pay(description) or PAY_FALLBACK
+    pay = normalize_pay(raw.get("pay")) or extract_pay_from_description(description) or PAY_FALLBACK
     brief = brief_description(description)
     apply_url, stored_source_url = apply_affiliate(source_url, platform_key)
 
